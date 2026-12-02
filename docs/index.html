@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mike Abecina Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a teacher-engineer's portfolio: editorial, warm, exact
+   IDEA the classroom greenboard and the exam paper: chalk on slate up top, paper below
+   PICTURE a chalk timeline of the career to scale, with the five projects pinned where they happened
+   COLOUR slate green board, stone grey ground, white paper, chalk white and lime chalk, one deep green for links
+   TYPE Instrument Serif for display, Schibsted Grotesk for text, Caveat for chalk and margin notes
+   LAYOUT board band across the top; each project is media large on one side, role notes on the other, alternating; phone stacks title, media, notes */
+:root{color-scheme:light dark;--bg:light-dark(#e8eae6,#111513);--paper:light-dark(#fbfbf9,#1a1f1c);--ink:light-dark(#141815,#e6eae7);--mute:light-dark(#58615a,#9ca79f);--line:light-dark(#d2d7d1,#2c3530);--green:light-dark(#1d6a48,#73d7a4);--board:light-dark(#22392f,#18261f);--chalk:#eef2ea;--chalk2:#b8c6bb;--lime:#c9ec7d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.58 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.px{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.add{color:var(--green);border-bottom:1.5px dashed currentColor;font-weight:500}
+.draft{font-size:13px;color:var(--chalk2);background:var(--board);border-bottom:1px solid #ffffff1a;padding-block:9px}
+.draft b{color:var(--lime);font-weight:600}
+.board{background-color:var(--board);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),radial-gradient(ellipse 60% 50% at 20% 30%,#ffffff0d,transparent 70%),radial-gradient(ellipse 50% 40% at 85% 70%,#ffffff0a,transparent 70%);color:var(--chalk)}
+.hero{display:grid;gap:28px 64px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"t s" "f f"}
+.t{grid-area:t}
+.s{grid-area:s;align-self:end}
+.tl{grid-area:f}
+h1{font:400 clamp(60px,9.5vw,124px)/.92 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0 0 20px}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.45;margin:0 0 22px;max-width:28em;color:var(--chalk)}
+.links{display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:500}
+.links .add,.foot .add{color:var(--lime)}
+.lab{font:600 24px/1 Caveat,cursive;color:var(--lime);margin:0 0 6px}
+.pr{list-style:none;margin:0;padding:0}
+.pr li{padding:12px 0;border-top:1px solid #ffffff24}
+.pr b{display:block;font-weight:600}
+.pr span{font-size:15px;color:var(--chalk2)}
+.fig{position:relative;height:200px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:500 15px "Schibsted Grotesk",system-ui,sans-serif}
+.tl .bl{fill:var(--chalk);font-weight:600}
+.tl .bl2{fill:#1c2e26;font-weight:600}
+.tl .pin{font:600 21px Caveat,cursive;fill:var(--chalk);paint-order:stroke;stroke:var(--board);stroke-width:5px}
+.tl a:hover .pin,.tl a:focus .pin{fill:var(--lime)}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.grow{animation:none}}
+.nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.nav .wrap{display:flex;gap:2px;overflow-x:auto;padding-block:6px}
+.nav a{flex:none;text-decoration:none;font-size:15px;font-weight:500;padding:0 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--line)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.sec+.sec{border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+h2{font:400 clamp(40px,5.4vw,64px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.sh p{margin:0;color:var(--mute);max-width:46ch}
+.case{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.case+.case{margin-top:clamp(56px,7vw,96px)}
+.case.flip .media{order:2}
+.frame{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -28px #0b1a1270}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame video,.frame>img{width:100%;height:auto;background:#000}
+.frame>img{background:var(--paper)}
+.note{font:600 23px/1.1 Caveat,cursive;color:var(--green);margin:12px 0 0;display:flex;align-items:center;gap:8px}
+.note svg{width:34px;height:26px;flex:none}
+.cap{font-size:15px;line-height:1.5;color:var(--mute);margin:10px 0 0;max-width:68ch}
+.slots.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.thumbs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.th{all:unset;cursor:zoom-in;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper);aspect-ratio:16/10;position:relative}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .3s}
+.th:hover img{transform:scale(1.03)}
+.th:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.ctx{font-size:15px;color:var(--mute);margin:0 0 6px}
+h3{font:400 clamp(34px,3.8vw,46px)/1.02 "Instrument Serif",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
+.what{margin:0 0 18px;max-width:58ch}
+.rh{font:700 26px/1 Caveat,cursive;color:var(--green);margin:0 0 6px}
+.sub{font-weight:600;margin:16px 0 2px}
+.role{list-style:none;margin:0 0 18px;padding:0}
+.role li{position:relative;padding:5px 0 5px 30px;border-bottom:1px dashed var(--line)}
+.role li::before{content:"";position:absolute;left:2px;top:10px;width:18px;height:15px;background:var(--green);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'><path d='M2 11 Q6 13 9 18 Q14 7 22 2' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center/contain;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'><path d='M2 11 Q6 13 9 18 Q14 7 22 2' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center/contain}
+.demo{font-size:15px;color:var(--mute);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 18px}
+.demo b{color:var(--ink);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);white-space:nowrap}
+.btn.go{background:var(--board);border-color:var(--board);color:var(--chalk)}
+.btn.go:hover{background:var(--green);border-color:var(--green)}
+.btn:not(.go):hover{background:var(--paper)}
+.btn.ph{border-style:dashed;border-color:var(--green);color:var(--green)}
+.quiet{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.chips li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute);background:var(--paper)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.slot{aspect-ratio:16/10;border:1.5px dashed var(--green);border-radius:10px;display:grid;place-items:center;color:var(--green);font:600 22px Caveat,cursive;background:var(--paper)}
+.slot.big{grid-column:1/-1;aspect-ratio:16/8}
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.also li{border-top:2px solid var(--ink);padding-top:12px}
+.also b{display:block;font:400 26px/1.1 "Instrument Serif",Georgia,serif;margin-bottom:4px}
+.also .m{font-size:15px;color:var(--mute);display:block;margin-bottom:8px}
+.also a{color:var(--green);font-weight:600;font-size:15px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.foot h2{color:var(--chalk);max-width:16ch}
+.foot p{margin:0;color:var(--chalk2)}
+.lb{position:fixed;inset:0;background:#0b120ee6;z-index:20;display:grid;place-items:center;padding:56px 16px 16px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1400px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px}
+.lb img{max-height:calc(100svh - 120px);width:auto;margin:0 auto;border-radius:8px;background:#fff}
+.lb figcaption{color:var(--chalk);text-align:center;font-size:15px}
+.lbx{position:absolute;top:10px;right:12px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--chalk);background:transparent;color:var(--chalk);font:600 15px "Schibsted Grotesk",sans-serif;cursor:pointer}
+@media(max-width:980px){.case,.case.flip{grid-template-columns:minmax(0,1fr)}.case.flip .media{order:0}.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "f" "s"}.sh,.foot{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:600px) and (max-width:980px){.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}}
+@media(max-width:640px){.also{grid-template-columns:minmax(0,1fr)}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.slot.big{aspect-ratio:16/9}.slot{font-size:19px}.thumbs{gap:8px}.fig{height:200px}}
+</style>
+</head>
+<body>
+<div class="draft px"><div class="wrap">Draft. Anything in <b>dashed lines</b> is still to add.</div></div>
+
+<header class="board band"><div class="wrap hero">
+  <div class="t">
+    <h1>Mike Abecina</h1>
+    <p class="lead">Maths teacher turned AI engineer. Here are five things I've built, with what I did on each.</p>
+    <div class="links"><a href="mailto:mabecina1@gmail.com">mabecina1@gmail.com</a><a href="https://www.linkedin.com/in/mike-abecina/">LinkedIn</a><a href="https://github.com/Mike-Abecina">GitHub</a><a href="https://github.com/mike-a-31416">GitHub (work)</a></div>
+  </div>
+  <div class="s">
+    <p class="lab">How I build for schools</p>
+    <ul class="pr">
+      <li><b>Student privacy first</b><span>Every demo on this page runs on synthetic, anonymised data.</span></li>
+      <li><b>Teachers stay in the conversation</b><span>Tools that start a conversation with a student, not replace it.</span></li>
+      <li><b>Check the maths</b><span>Every Swap Seats answer passes a SymPy check.</span></li>
+    </ul>
+  </div>
+  <div class="tl"><div class="fig" role="img" aria-label="Career to scale: 12 years in the classroom, then 6 years in AI and data, with the five projects pinned along it"><svg id="tl"></svg></div></div>
+</div></header>
+
+<nav class="nav px" aria-label="Projects"><div class="wrap"><a href="#anyway">Anyway</a><a href="#subject">Subject Selection Advisor</a><a href="#qual">Qualitative Analysis Tool</a><a href="#quest">Maths Quest</a><a href="#swap">Swap Seats</a></div></nav>
+
+<main>
+<section class="band sec" id="anyway"><div class="wrap">
+  <div class="sh"><h2>In production</h2><p>Where I work now: AI that's live with secondary students in Australia and the US.</p></div>
+  <article class="case">
+    <div class="media">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>How I rebuilt Blinky's &ldquo;where can I study?&rdquo;</span></div>
+        <video controls preload="metadata" playsinline poster="media/anyway-blinky-poster.webp"><source src="media/anyway-blinky.mp4" type="video/mp4"></video>
+      </div>
+      <p class="note"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M30 22 C 24 8, 14 4, 4 6 M4 6 L10 1 M4 6 L10 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>2-minute walkthrough, with narration</p>
+      <p class="cap">Rebuilt &ldquo;where can I study X?&rdquo; for Blinky to start from courses: hybrid search over course titles, majors, campuses and embeddings, and a stricter tool schema (subject, level, city, entry score). The right institutions in the top five rose from 33% to 95% and nDCG@10 from 0.34 to 0.96; entry scores backed by data rose from 0 of 4 to 54 of 56, for 47 ms of extra search time.</p>
+      <div class="slots two"><div class="slot">Video to add</div><div class="slot">Video to add</div></div>
+    </div>
+    <div>
+      <p class="ctx">Anyway (formerly Year13) · AI and data engineering</p>
+      <h3>Anyway and Blinky</h3>
+      <p class="what">AI career guidance for secondary students in Australia and the US. Blinky is the AI career coach inside it: an Azure OpenAI agent that calls search tools over course, institution and occupation data before it answers.</p>
+      <p class="rh">My role</p>
+      <p class="what">I'm the data and AI engineer on the product team (since October 2023). I work on Blinky's search, testing and safety; the Azure AI Search indexes behind Blinky and the app's search boxes; and the Databricks pipelines that fill those indexes for Australia and the US. Since November 2026 I'm also dev lead for search, coach improvements and our ISO/IEC 42001 AI management work.</p>
+      <p class="sub">Blinky</p>
+      <ul class="role">
+        <li>Prototyped function calling, so Blinky searches our data before it answers instead of guessing first</li>
+        <li>Built Blinky's first test harness, which grew into student-persona test suites scored by an LLM judge and run before every release</li>
+        <li>Ran the model-selection test (142 cases, 3 models) that kept a model calling the wrong tool 1 time in 10 out of production</li>
+        <li>Rebuilt &ldquo;where can I study X?&rdquo; to start from courses: the right institutions in the top five went from 33% to 95%</li>
+        <li>Shipped the crisis help card: Blinky spots a student in distress and shows support services, with a distress test suite run before every release</li>
+        <li>Added US admission GPAs to course cards, shown as averages, never as cut-offs</li>
+      </ul>
+      <p class="sub">Search</p>
+      <ul class="role">
+        <li>Designed the shared search index after testing 32 setups against 480 relevance ratings; semantic reranking helped most (precision@5 from 65% to 80%)</li>
+        <li>Built a hand-checked set of 214 searches and scored the search boxes before changing anything</li>
+        <li>Added hybrid keyword and vector search: jobs found in the top five went from 40% to 92%, institutions by name from 69% to 94%</li>
+        <li>Fine-tuned an embedding model on generated practice queries; in testing it beat the production model on top-1 accuracy, 0.59 to 0.81</li>
+        <li>Own the Databricks pipelines that build the indexes in both countries</li>
+      </ul>
+      <div class="acts"><span class="btn ph">Try it</span><span class="quiet">Code walkthrough on request</span></div>
+      <ul class="chips"><li>Azure OpenAI</li><li>Function calling</li><li>Azure AI Search</li><li>Embeddings</li><li>LLM-as-judge evals</li><li>Databricks</li></ul>
+    </div>
+  </article>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <div class="sh"><h2>Data and machine learning</h2><p>Two tools I built before AI coding assistants, rebuilt this year as public demos so you can see them working. The role notes describe the originals.</p></div>
+
+  <article class="case flip" id="subject">
+    <div class="media">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Subject Selection Advisor</span></div>
+        <video controls preload="metadata" playsinline poster="media/subj-poster.webp"><source src="media/subj-tour.mp4" type="video/mp4"></video>
+      </div>
+      <p class="note"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M30 22 C 24 8, 14 4, 4 6 M4 6 L10 1 M4 6 L10 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>74-second tour, with narration</p>
+      <div class="thumbs">
+        <button class="th" data-cap="Predicted HSC marks and ATAR contribution for one Year 10 student"><img src="media/subj-predictions.webp" alt="Predictions table for one student" loading="lazy"></button>
+        <button class="th" data-cap="A recommended pattern of study, and a student's own combination to compare"><img src="media/subj-recommended.webp" alt="Recommended subjects" loading="lazy"></button>
+        <button class="th" data-cap="Academic vector and k-means learner profiles"><img src="media/subj-profiles.webp" alt="Academic vector and learner profiles" loading="lazy"></button>
+      </div>
+    </div>
+    <div>
+      <p class="ctx">Built at WCC as Head of Data Strategy · Power BI</p>
+      <h3>Subject Selection Advisor</h3>
+      <p class="what">Uses a student's Year 7 to 10 report grades to predict their HSC marks, what each course would add to their ATAR, and a pattern of study that fits NSW rules. It's there to support subject selection conversations, not replace them.</p>
+      <p class="rh">My role</p>
+      <ul class="role">
+        <li>Came up with the idea</li>
+        <li>Built the data pipeline from report grades</li>
+        <li>Brought the predictions into Power BI</li>
+        <li>Shared it with staff and ran the reporting</li>
+        <li>Defined the metrics</li>
+        <li>Used it in subject selection conversations with students</li>
+      </ul>
+      <p class="demo"><b>This demo</b> was rebuilt in 2026 from my original approach with AI coding tools, on synthetic, anonymised data. On a held-out synthetic cohort, its ATAR estimates from Year 10 were within about 5 points on average, against 11.7 for a simple baseline.</p>
+      <div class="acts"><a class="btn go" href="https://github.com/Mike-Abecina/education-apps/tree/main/apps/atar-subject-advisor">Code on GitHub</a><a class="btn" href="https://github.com/Mike-Abecina/student_academic_vectors">Original approach</a></div>
+      <ul class="chips"><li>Python</li><li>XGBoost quantile models</li><li>k-means</li><li>Streamlit</li><li>Power BI (original)</li></ul>
+    </div>
+  </article>
+
+  <article class="case" id="qual">
+    <div class="media">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Qualitative Analysis Tool</span></div>
+        <video controls preload="metadata" playsinline poster="media/qual-poster.webp"><source src="media/qual-tour.mp4" type="video/mp4"></video>
+      </div>
+      <p class="note"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M30 22 C 24 8, 14 4, 4 6 M4 6 L10 1 M4 6 L10 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>37-second tour, with narration</p>
+      <div class="thumbs two">
+        <button class="th" data-cap="Topic modelling groups comments into themes, with the comments behind each one"><img src="media/qual-topics.webp" alt="Topics view" loading="lazy"></button>
+        <button class="th" data-cap="Comments labelled against the researcher's own categories, then scored for sentiment"><img src="media/qual-results.webp" alt="Labelled data and sentiment" loading="lazy"></button>
+      </div>
+    </div>
+    <div>
+      <p class="ctx">Built at McCrindle · AWS EC2 · Dropbox</p>
+      <h3>Qualitative Analysis Tool</h3>
+      <p class="what">Researchers upload open-ended survey comments. The tool groups them into themes with topic modelling, labels each comment against the researcher's own categories with a zero-shot model, and scores sentiment with a fine-tuned T5 model, ready for reporting.</p>
+      <p class="rh">My role</p>
+      <ul class="role">
+        <li>Fine-tuned and trained the models, including the sentiment model</li>
+        <li>Set up the cloud infrastructure on AWS EC2</li>
+        <li>Containerised the app, with automatic start-up and shut-down</li>
+        <li>Connected Dropbox for saved results and evaluations</li>
+        <li>Tested it, refined the interface and improved accuracy</li>
+        <li>Retrained the models on new data</li>
+      </ul>
+      <p class="demo"><b>This demo</b> is an unbranded rebuild of the core logic on sample comments, without Dropbox or EC2. The screenshots run lightweight local models; the original used BERTopic, a zero-shot classifier and T5.</p>
+      <div class="acts"><a class="btn go" href="https://github.com/Mike-Abecina/education-apps/tree/main/apps/qualitative-analysis-tool">Code on GitHub</a><span class="quiet">The rebuild is public; the original stays with McCrindle</span></div>
+      <ul class="chips"><li>BERTopic</li><li>Zero-shot classification</li><li>Fine-tuned T5</li><li>Containers</li><li>AWS EC2</li><li>Streamlit</li></ul>
+    </div>
+  </article>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <div class="sh"><h2>Built with AI, for maths classrooms</h2><p>I set the idea, the teaching approach and the design, built each one with AI coding tools, and tested it. Both are live, so click straight in.</p></div>
+
+  <article class="case flip" id="quest">
+    <div class="media">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Maths Quest 7–10</span></div><img src="media/quest-home.webp" alt="Maths Quest 7 to 10 home screen, with missions and chapters" loading="lazy"></div>
+      <div class="thumbs">
+        <button class="th" data-cap="Syllabus map: every Stage 4 and 5 focus area by year, with what each one builds on and leads to"><img src="media/quest-map.webp" alt="Syllabus map" loading="lazy"></button>
+        <button class="th" data-cap="Boss battles across Years 7 to 10, plus the Exam Beast"><img src="media/quest-bosses.webp" alt="Boss battles" loading="lazy"></button>
+        <button class="th" data-cap="Labs: hands-on simulations with a challenge each"><img src="media/quest-labs.webp" alt="Labs" loading="lazy"></button>
+      </div>
+    </div>
+    <div>
+      <p class="ctx">Built with AI coding tools · NSW maths MCP · 2026</p>
+      <h3>Maths Quest 7–10</h3>
+      <p class="what">A gamified revision course for NSW maths, Years 7 to 10: 73 stops across 57 syllabus topics, 26 hands-on labs, 9 boss battles, flashcards and a cheat sheet. A syllabus map shows what each topic builds on and leads to. It was built from an NSW maths MCP server.</p>
+      <p class="rh">My role</p>
+      <ul class="role">
+        <li>The idea and the game structure</li>
+        <li>The maths content and order of topics</li>
+        <li>Design direction and testing</li>
+        <li>Built with AI coding tools, on an NSW maths MCP</li>
+      </ul>
+      <div class="acts"><a class="btn go" href="https://claude.ai/artifact/GaZ9U2EY2ertVX8RepMNKi">Play it</a></div>
+      <ul class="chips"><li>MCP</li><li>AI-assisted build</li><li>HTML and JavaScript</li></ul>
+    </div>
+  </article>
+
+  <article class="case" id="swap">
+    <div class="media">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Swap Seats</span></div><img src="media/swap-dial.webp" alt="Swap Seats dial view" loading="lazy"></div>
+      <div class="thumbs">
+        <button class="th" data-cap="Ghost Student: find the line with the mistake"><img src="media/swap-ghost.webp" alt="Ghost student working" loading="lazy"></button>
+        <button class="th" data-cap="Choose a course and topic, from Standard to Extension 2"><img src="media/swap-papers.webp" alt="Choose a paper" loading="lazy"></button>
+        <button class="th" data-cap="A printed practice paper, with marking guidelines to match"><img src="media/swap-print.webp" alt="Printed practice paper" loading="lazy"></button>
+      </div>
+    </div>
+    <div>
+      <p class="ctx">Built with AI on an MCP server · 2026</p>
+      <h3>Swap Seats</h3>
+      <p class="what">Senior maths students sit in the examiner's chair. They turn a dial to see one question asked many ways, watch a ghost student make a mistake and circle it, plant a bug in a correct solution, then print a practice paper with marking guidelines. Claude writes questions from the MCP's recipes and SymPy checks every answer.</p>
+      <p class="rh">My role</p>
+      <ul class="role">
+        <li>The idea, and the I do, we do, you do sequence</li>
+        <li>The marking and error-spotting activities</li>
+        <li>Built with AI coding tools on an MCP server, with SymPy checks</li>
+        <li>Testing and refinement</li>
+      </ul>
+      <p class="demo"><b>Honest label:</b> question sets are machine-checked and marked as not yet teacher-reviewed.</p>
+      <div class="acts"><a class="btn go" href="https://claude.ai/artifact/7c5sBWsn6NY17VZP1nCBmG">Open it</a></div>
+      <ul class="chips"><li>MCP</li><li>Claude</li><li>SymPy</li><li>KaTeX</li></ul>
+    </div>
+  </article>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <div class="sh"><h2>Also</h2><p>Writing and talks.</p></div>
+  <ul class="also">
+    <li><b>How ChatGPT will impact the future of education</b><span class="m">My article for McCrindle, January 2023. Still their most-read.</span><a href="https://mccrindle.com.au/article/how-chatgpt-will-impact-the-future-of-education/">Read the article</a></li>
+    <li><b>How AI will impact jobs of the future</b><span class="m">My episode of McCrindle's The Future Report podcast, May 2023. Their most-watched.</span><a href="https://open.spotify.com/episode/38Le75yJS5S3rXiDOleqwW">Listen on Spotify</a></li>
+    <li><b>Mathellaneous</b><span class="m">Problems I wrote for the Mathematical Association of NSW's column.</span><a href="https://www.academia.edu/3636963/USING_HSC_COMBINATORICS_TO_PROVE">Read on Academia.edu</a></li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="board band"><div class="wrap foot">
+  <h2>Happy to walk through any of it in interview.</h2>
+  <div class="links"><a href="mailto:mabecina1@gmail.com">mabecina1@gmail.com</a><a href="https://www.linkedin.com/in/mike-abecina/">LinkedIn</a><a href="https://github.com/Mike-Abecina">github.com/Mike-Abecina</a></div>
+</div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot"><button class="lbx" id="lbx">Close</button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure></div>
+
+<script>
+{
+const tl=document.getElementById('tl');
+let sd=7;
+const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const j=a=>(rnd()-.5)*a;
+const rough=(x1,y1,x2,y2,a=1.6)=>{const mx=(x1+x2)/2+j(a*2),my=(y1+y2)/2+j(a*2);return `M${(x1+j(a)).toFixed(1)} ${(y1+j(a)).toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${(x2+j(a)).toFixed(1)} ${(y2+j(a)).toFixed(1)}`};
+const box=(x,y,w,h)=>rough(x,y,x+w,y)+rough(x+w,y,x+w,y+h)+rough(x+w,y+h,x,y+h)+rough(x,y+h,x,y);
+const drawTL=()=>{
+  sd=7;
+  const W=tl.clientWidth,H=tl.clientHeight;
+  if(!W||!H)return;
+  const nar=W<560,L=4,R=4,x=t=>L+t/18*(W-L-R);
+  const top=6,bh=56,bot=top+bh;
+  let g='';
+  let hatch='';
+  for(let k=-bh;k<x(12)-x(0);k+=11){hatch+=rough(x(0)+k,bot,x(0)+k+bh,top,.8)}
+  g+=`<clipPath id="cc"><rect x="${x(0)}" y="${top}" width="${x(12)-x(0)-4}" height="${bh}"/></clipPath>`;
+  g+=`<path d="${hatch}" clip-path="url(#cc)" stroke="#ffffff" stroke-opacity=".13" stroke-width="2" fill="none"/>`;
+  g+=`<path d="${box(x(0),top,x(12)-x(0)-4,bh)}" stroke="var(--chalk)" stroke-opacity=".85" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  g+=`<rect class="grow" x="${x(12)+4}" y="${top}" width="${x(18)-x(12)-4}" height="${bh}" rx="3" fill="var(--lime)"/>`;
+  g+=`<path d="${box(x(12)+4,top,x(18)-x(12)-4,bh)}" stroke="var(--lime)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  g+=`<text class="bl" x="${x(0)+16}" y="${top+bh/2+6}">${nar?'Classroom · 12 yrs':'In the classroom · 12 years'}</text>`;
+  g+=`<text class="bl2" x="${x(12)+18}" y="${top+bh/2+6}">${x(18)-x(12)>200?'AI and data · 6 years':'AI · 6 yrs'}</text>`;
+  const pins=[[12,nar?'Subject advisor':'Subject Selection Advisor','#subject'],[14,nar?'Survey analysis tool':'Qualitative Analysis Tool','#qual'],[18,'Anyway, live now','#anyway'],[18,'Maths Quest, Swap Seats','#quest']];
+  pins.forEach(([t,lab,href],i)=>{
+    const px=t===18?x(18)-14:x(t),y=bot+34+i*31;
+    g+=`<path d="${rough(px,bot+4,px,y-7,.7)}${rough(px,y-7,px-10,y-7,.4)}" stroke="var(--chalk)" stroke-opacity=".7" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+    g+=`<a href="${href}"><text class="pin" x="${px-14}" y="${y}" text-anchor="end">${lab}</text></a>`;
+  });
+  [...new Set(pins.map(p=>p[0]))].forEach(t=>{const px=t===18?x(18)-14:x(t);g+=`<circle cx="${px}" cy="${bot}" r="6" fill="var(--board)" stroke="var(--chalk)" stroke-width="2"/>`});
+  tl.innerHTML=g;
+};
+const ro=new ResizeObserver(drawTL);
+ro.observe(tl);
+
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap'),lbx=document.getElementById('lbx');
+let last=null;
+const close=()=>{lb.hidden=true;lbimg.removeAttribute('src');if(last)last.focus()};
+document.querySelectorAll('.th').forEach(b=>b.addEventListener('click',()=>{last=b;const im=b.querySelector('img');lbimg.src=im.getAttribute('src');lbimg.alt=im.alt;lbcap.textContent=b.dataset.cap||'';lb.hidden=false;lbx.focus()}));
+lbx.addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
+}
+</script>
+</body>
+</html>

@@ -10,6 +10,10 @@ Apps and tools for maths classrooms, schools and researchers.
 | **Swap Seats** | "Sit in the examiner's chair": senior maths students mark worked answers, spot planted errors and print practice papers, across Standard, Advanced and Extension topics. | [Open](https://claude.ai/artifact/7c5sBWsn6NY17VZP1nCBmG) | [`apps/swap-seats`](apps/swap-seats) |
 | **Qualitative Analysis Tool** | Analyses open-ended survey comments: topic modelling, zero-shot labelling against your own categories, and T5 sentiment scoring. Clean rebuild on made-up sample comments. | Run locally | [`apps/qualitative-analysis-tool`](apps/qualitative-analysis-tool) |
 
+## Portfolio
+
+My project portfolio is in [`docs/`](docs/index.html). With GitHub Pages switched on (branch `main`, folder `/docs`), it's live at https://mike-abecina.github.io/education-apps/
+
 ## Layout
 
 Each app lives in its own folder under `apps/`, with its own README describing how to run it.
