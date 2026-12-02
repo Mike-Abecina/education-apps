@@ -1,0 +1,10 @@
+streamlit>=1.35
+pandas
+openpyxl
+plotly
+scikit-learn
+# real models (optional; app falls back to demo mode without them)
+transformers
+torch
+sentencepiece
+# bertopic   # optional, for BERTopic topics instead of TF-IDF/NMF

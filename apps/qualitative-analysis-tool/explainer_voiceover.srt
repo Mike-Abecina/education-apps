@@ -1,0 +1,76 @@
+1
+00:00:00,800 --> 00:00:03,580
+This tool analyses open-ended survey comments,
+
+2
+00:00:03,600 --> 00:00:04,908
+using topic modelling,
+
+3
+00:00:04,928 --> 00:00:07,480
+classification and sentiment analysis.
+
+4
+00:00:08,100 --> 00:00:09,420
+You upload a spreadsheet,
+
+5
+00:00:09,440 --> 00:00:10,257
+and it detects which
+
+6
+00:00:10,277 --> 00:00:12,020
+column holds the comments.
+
+7
+00:00:12,667 --> 00:00:14,304
+Topic modelling groups the
+
+8
+00:00:14,324 --> 00:00:15,880
+comments into themes,
+
+9
+00:00:15,900 --> 00:00:16,456
+and you can read the
+
+10
+00:00:16,476 --> 00:00:18,160
+comments behind each one.
+
+11
+00:00:18,736 --> 00:00:19,520
+Next,
+
+12
+00:00:19,540 --> 00:00:21,440
+you enter your own coding categories,
+
+13
+00:00:21,460 --> 00:00:23,148
+and a zero-shot model labels
+
+14
+00:00:23,168 --> 00:00:24,740
+each comment against them,
+
+15
+00:00:24,760 --> 00:00:26,920
+without needing any training data.
+
+16
+00:00:27,820 --> 00:00:29,660
+A T5 model then scores
+
+17
+00:00:29,680 --> 00:00:31,260
+the sentiment of each comment,
+
+18
+00:00:31,280 --> 00:00:32,098
+and the results can be
+
+19
+00:00:32,118 --> 00:00:34,020
+downloaded as a CSV.
+
