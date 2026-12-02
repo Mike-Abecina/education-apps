@@ -98,6 +98,7 @@ h3{font:400 clamp(34px,3.8vw,46px)/1.02 "Instrument Serif",Georgia,serif;margin:
 .btn:not(.go):hover{background:var(--paper)}
 .btn.ph{border-style:dashed;border-color:var(--green);color:var(--green)}
 .quiet{font-size:14px;color:var(--mute)}
+.vmsg{font-size:14px;color:var(--green);font-weight:600;margin:8px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
 .chips li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute);background:var(--paper)}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -150,12 +151,12 @@ h3{font:400 clamp(34px,3.8vw,46px)/1.02 "Instrument Serif",Georgia,serif;margin:
   <article class="case">
     <div class="media">
       <div class="frame"><div class="bar"><i></i><i></i><i></i><span>How I rebuilt Blinky's &ldquo;where can I study?&rdquo;</span></div>
-        <video controls preload="metadata" playsinline poster="media/anyway-blinky-poster.webp"><source src="media/anyway-blinky.mp4" type="video/mp4"></video>
+        <video controls preload="metadata" playsinline poster="media/anyway-blinky-poster.webp" src="media/anyway-blinky.mp4"></video>
       </div>
       <p class="note"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M30 22 C 24 8, 14 4, 4 6 M4 6 L10 1 M4 6 L10 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>2-minute walkthrough, with narration</p>
       <p class="cap">Rebuilt &ldquo;where can I study X?&rdquo; for Blinky to start from courses: hybrid search over course titles, majors, campuses and embeddings, and a stricter tool schema (subject, level, city, entry score). The right institutions in the top five rose from 33% to 95% and nDCG@10 from 0.34 to 0.96; entry scores backed by data rose from 0 of 4 to 54 of 56, for 47 ms of extra search time.</p>
       <div class="frame" style="margin-top:32px"><div class="bar"><i></i><i></i><i></i><span>How I fine-tuned search embeddings for student slang</span></div>
-        <video controls preload="metadata" playsinline poster="media/anyway-embeddings-poster.webp"><source src="media/anyway-embeddings.mp4" type="video/mp4"></video>
+        <video controls preload="metadata" playsinline poster="media/anyway-embeddings-poster.webp" src="media/anyway-embeddings.mp4"></video>
       </div>
       <p class="note"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M30 22 C 24 8, 14 4, 4 6 M4 6 L10 1 M4 6 L10 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>90-second walkthrough, with narration</p>
       <p class="cap">Fine-tuned BGE-base embeddings for occupation search with no hand labels. GPT-5 tagged 1,016 occupations against a 94-category taxonomy and generated about 20,000 synthetic student searches; contrastive training (multiple negatives ranking loss) lifted top-1 accuracy from 0.59 (production ada-002) to 0.81 on a 175-query test, with no regression in any of 14 query types. Served on Azure Container Apps as a custom Azure AI Search vectorizer; a research prototype, not yet switched on in the app.</p>
@@ -196,7 +197,7 @@ h3{font:400 clamp(34px,3.8vw,46px)/1.02 "Instrument Serif",Georgia,serif;margin:
   <article class="case flip" id="subject">
     <div class="media">
       <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Subject Selection Advisor</span></div>
-        <video controls preload="metadata" playsinline poster="media/subj-poster.webp"><source src="media/subj-tour.mp4" type="video/mp4"></video>
+        <video controls preload="metadata" playsinline poster="media/subj-poster.webp" src="media/subj-tour.mp4"></video>
       </div>
       <p class="note"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M30 22 C 24 8, 14 4, 4 6 M4 6 L10 1 M4 6 L10 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>74-second tour, with narration</p>
       <div class="thumbs">
@@ -227,7 +228,7 @@ h3{font:400 clamp(34px,3.8vw,46px)/1.02 "Instrument Serif",Georgia,serif;margin:
   <article class="case" id="qual">
     <div class="media">
       <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Qualitative Analysis Tool</span></div>
-        <video controls preload="metadata" playsinline poster="media/qual-poster.webp"><source src="media/qual-tour.mp4" type="video/mp4"></video>
+        <video controls preload="metadata" playsinline poster="media/qual-poster.webp" src="media/qual-tour.mp4"></video>
       </div>
       <p class="note"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M30 22 C 24 8, 14 4, 4 6 M4 6 L10 1 M4 6 L10 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>37-second tour, with narration</p>
       <div class="thumbs two">
@@ -370,6 +371,28 @@ document.querySelectorAll('.th').forEach(b=>b.addEventListener('click',()=>{last
 lbx.addEventListener('click',close);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
+
+document.querySelectorAll('video[src]').forEach(v=>{
+  const src=v.getAttribute('src');
+  let tried=false;
+  const msg=document.createElement('p');msg.className='vmsg';msg.hidden=true;
+  (v.closest('.frame')||v).after(msg);
+  v.addEventListener('error',()=>{
+    msg.hidden=false;
+    if(tried){msg.textContent='This video could not play here. Try another browser.';return}
+    tried=true;msg.textContent='Loading video…';
+    fetch(src).then(r=>{
+      if(!r.ok||!r.body)throw new Error('http');
+      const total=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
+      const pump=()=>rd.read().then(({done,value})=>{
+        if(done){v.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));v.load();msg.textContent='Ready: press play.';setTimeout(()=>{msg.hidden=true},5000);return}
+        parts.push(value);got+=value.length;
+        msg.textContent='Loading video… '+(total?Math.round(got/total*100)+'%':(got/1048576).toFixed(1)+' MB');
+        return pump()});
+      return pump()})
+    .catch(()=>{msg.textContent='This video could not load here. Try another browser.'})
+  });
+});
 }
 </script>
 </body>
