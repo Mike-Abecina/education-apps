@@ -1,0 +1,12 @@
+# Education Apps
+
+Interactive learning apps for maths students and teachers.
+
+| App | What it does | Live version | Code |
+| --- | --- | --- | --- |
+| **Year 7 Maths Quest** | A gamified Year 7 maths adventure: work through chapters, earn XP and track progress. | [Play](https://claude.ai/artifact/Qco4qu7297fe8RJKK7dVed) | [`apps/year-7-maths-quest`](apps/year-7-maths-quest) |
+| **Swap Seats** | "Sit in the examiner's chair": senior maths students mark worked answers, spot planted errors and print practice papers, across Standard, Advanced and Extension topics. | [Open](https://claude.ai/artifact/7c5sBWsn6NY17VZP1nCBmG) | [`apps/swap-seats`](apps/swap-seats) |
+
+## Layout
+
+Each app lives in its own folder under `apps/`, with its own README describing how to run it.
