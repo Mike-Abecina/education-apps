@@ -1,0 +1,766 @@
+{
+  "id": "std2-normal-distribution",
+  "course": "standard-2",
+  "courseName": "Mathematics Standard 2",
+  "topic": "The normal distribution",
+  "outcome": "MST-12-S2-10",
+  "questionNumber": 7,
+  "moveOrder": [
+    "direct",
+    "reverse",
+    "parameter",
+    "show-that",
+    "context",
+    "graph",
+    "explain",
+    "error",
+    "multiple-choice",
+    "harder",
+    "easier",
+    "hence",
+    "decide",
+    "prove",
+    "combine"
+  ],
+  "base": {
+    "move": "direct",
+    "stem": "The volume of juice in bottles filled by a machine is normally distributed with a mean of 375 mL and a standard deviation of 5 mL.",
+    "parts": [
+      {
+        "label": "(a)",
+        "text": "Find the z-score of a bottle containing 385 mL.",
+        "marks": 1
+      },
+      {
+        "label": "(b)",
+        "text": "What percentage of bottles contain between 380 mL and 385 mL?",
+        "marks": 1
+      },
+      {
+        "label": "(c)",
+        "text": "In a batch of 2000 bottles, how many would be expected to contain less than 370 mL?",
+        "marks": 2
+      }
+    ],
+    "marks": 4,
+    "answerLines": 8,
+    "tags": {
+      "difficulty": "medium",
+      "demand": "routine",
+      "move": "direct",
+      "setting": "context",
+      "answer": "exact"
+    },
+    "uses": [
+      "z-score",
+      "empirical rule",
+      "expected count"
+    ],
+    "outcomes": [
+      "MST-12-S2-10"
+    ],
+    "answerTex": "\\text{(a) } z = 2 \\qquad \\text{(b) } 13.5\\% \\qquad \\text{(c) } 320 \\text{ bottles}",
+    "solution": [
+      {
+        "tex": "z = \\dfrac{385 - 375}{5} = 2",
+        "mark": "1 mark: $z = 2$"
+      },
+      {
+        "tex": "z_{380} = \\dfrac{380 - 375}{5} = 1,\\quad 47.5\\% - 34\\% = 13.5\\%",
+        "mark": "1 mark: 13.5%"
+      },
+      {
+        "tex": "z_{370} = \\dfrac{370 - 375}{5} = -1,\\quad 50\\% - 34\\% = 16\\% \\text{ below}",
+        "mark": "1 mark: $z = -1$ with 16% below it"
+      },
+      {
+        "tex": "0.16 \\times 2000 = 320 \\text{ bottles}",
+        "mark": "1 mark: 320 bottles"
+      }
+    ],
+    "verify": [
+      "Rational(385 - 375, 5) == 2",
+      "Rational(95, 2) - 34 == Rational(27, 2)",
+      "Rational(370 - 375, 5) == -1",
+      "(50 - 34)*2000/Integer(100) == 320"
+    ]
+  },
+  "versions": {
+    "reverse": {
+      "move": "reverse",
+      "stem": "The waiting times at a café counter are normally distributed with a mean of 6.5 minutes. About 2.5% of customers wait more than 9.5 minutes.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the standard deviation of the waiting times.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "About 16% of customers wait less than $T$ minutes. Find the value of $T$.",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "reverse",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "empirical rule",
+        "one-tail percentage",
+        "reverse z-score"
+      ],
+      "outcomes": [
+        "MST-12-S2-10"
+      ],
+      "answerTex": "\\text{(a) } \\sigma = 1.5 \\text{ minutes} \\qquad \\text{(b) } T = 5",
+      "solution": [
+        {
+          "tex": "2.5\\% \\text{ above} \\Rightarrow z = 2",
+          "mark": "1 mark: $z = 2$ from the 2.5% upper tail"
+        },
+        {
+          "tex": "\\dfrac{9.5 - 6.5}{\\sigma} = 2 \\Rightarrow \\sigma = 1.5 \\text{ minutes}",
+          "mark": "1 mark: $\\sigma = 1.5$"
+        },
+        {
+          "tex": "16\\% \\text{ below} \\Rightarrow z = -1,\\quad T = 6.5 - 1 \\times 1.5 = 5",
+          "mark": "1 mark: $T = 5$"
+        }
+      ],
+      "verify": [
+        "solve((Rational(19, 2) - Rational(13, 2))/k - 2, k) == [Rational(3, 2)]",
+        "(100 - 68)/Integer(2) == 16",
+        "Rational(13, 2) - Rational(3, 2) == 5"
+      ]
+    },
+    "parameter": {
+      "move": "parameter",
+      "stem": "A machine fills bags of rice. The masses of the bags are normally distributed with a standard deviation of 4 g. The mean mass, $m$ grams, can be set on the machine. Each bag is labelled 500 g.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the value of $m$ for which about 0.15% of bags weigh less than 500 g.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "With the machine set to this value of $m$, what percentage of bags weigh more than 520 g?",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "parameter",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "empirical rule",
+        "one-tail percentage",
+        "reverse z-score"
+      ],
+      "outcomes": [
+        "MST-12-S2-10"
+      ],
+      "answerTex": "\\text{(a) } m = 512 \\qquad \\text{(b) } 2.5\\%",
+      "solution": [
+        {
+          "tex": "0.15\\% \\text{ below} \\Rightarrow z = -3",
+          "mark": "1 mark: $z = -3$ for the 0.15% lower tail"
+        },
+        {
+          "tex": "\\dfrac{500 - m}{4} = -3 \\Rightarrow m = 512",
+          "mark": "1 mark: $m = 512$"
+        },
+        {
+          "tex": "z = \\dfrac{520 - 512}{4} = 2 \\Rightarrow 2.5\\% \\text{ weigh more than 520 g}",
+          "mark": "1 mark: 2.5%"
+        }
+      ],
+      "verify": [
+        "(100 - Rational(997, 10))/2 == Rational(3, 20)",
+        "solve((500 - m)/4 + 3, m) == [512]",
+        "Rational(520 - 512, 4) == 2",
+        "(100 - 95)/Integer(2) == Rational(5, 2)"
+      ]
+    },
+    "show-that": {
+      "move": "show-that",
+      "stem": "Priya's class sat exams in Biology and Chemistry. The Biology marks had a mean of 62 and a standard deviation of 8. The Chemistry marks had a mean of 58 and a standard deviation of 5. Priya scored 74 in Biology and 66 in Chemistry.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that Priya's z-score in Biology is 1.5.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Hence determine in which subject Priya performed better relative to her class. Justify your answer.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "show-that",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "z-score",
+        "comparing z-scores"
+      ],
+      "outcomes": [
+        "MST-12-S2-10"
+      ],
+      "answerTex": "\\text{Chemistry, since } 1.6 > 1.5",
+      "solution": [
+        {
+          "tex": "z_{\\text{Bio}} = \\dfrac{74 - 62}{8} = \\dfrac{12}{8} = 1.5",
+          "mark": "1 mark: correct substitution reaching 1.5"
+        },
+        {
+          "tex": "z_{\\text{Chem}} = \\dfrac{66 - 58}{5} = 1.6",
+          "mark": "1 mark: Chemistry z-score"
+        },
+        {
+          "tex": "1.6 > 1.5 \\Rightarrow \\text{Priya performed better in Chemistry}",
+          "mark": "1 mark: decision justified by the z-scores"
+        }
+      ],
+      "verify": [
+        "Rational(74 - 62, 8) == Rational(3, 2)",
+        "Rational(66 - 58, 5) == Rational(8, 5)",
+        "bool(Rational(8, 5) > Rational(3, 2))"
+      ]
+    },
+    "context": {
+      "move": "context",
+      "stem": "A bakery makes 1200 loaves of bread each day. The masses of the loaves are normally distributed with a mean of 800 g and a standard deviation of 15 g. A loaf is rejected if it weighs less than 770 g or more than 845 g.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "What percentage of loaves are rejected?",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "How many loaves would be expected to be rejected each day? Give your answer to the nearest whole number.",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "context",
+        "setting": "context",
+        "answer": "rounded"
+      },
+      "uses": [
+        "z-score",
+        "empirical rule",
+        "events more extreme",
+        "expected count"
+      ],
+      "outcomes": [
+        "MST-12-S2-10"
+      ],
+      "answerTex": "\\text{(a) } 2.65\\% \\qquad \\text{(b) about } 32 \\text{ loaves}",
+      "solution": [
+        {
+          "tex": "z = \\dfrac{770 - 800}{15} = -2,\\quad z = \\dfrac{845 - 800}{15} = 3",
+          "mark": "1 mark: both z-scores"
+        },
+        {
+          "tex": "\\text{rejected} = 2.5\\% + 0.15\\% = 2.65\\%",
+          "mark": "1 mark: 2.65%"
+        },
+        {
+          "tex": "0.0265 \\times 1200 = 31.8 \\approx 32 \\text{ loaves}",
+          "mark": "1 mark: 32 loaves"
+        }
+      ],
+      "verify": [
+        "Rational(770 - 800, 15) == -2",
+        "Rational(845 - 800, 15) == 3",
+        "Rational(5, 2) + Rational(3, 20) == Rational(53, 20)",
+        "Rational(53, 20)/100*1200 == Rational(159, 5)",
+        "floor(Rational(159, 5) + Rational(1, 2)) == 32"
+      ]
+    },
+    "graph": {
+      "move": "graph",
+      "stem": "The run times, $t$ minutes, of a cordless drill on a full battery charge are normally distributed. In the diagram, the tick marks on the horizontal axis are one standard deviation apart, with the mean at the centre tick. Two of the tick marks are labelled. The shaded region starts and ends at tick marks.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the mean and the standard deviation of the run times.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "What percentage of run times lie in the shaded region?",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 6,
+      "diagram": "diagrams/graph.svg",
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "graph",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "reading a normal curve",
+        "mean and standard deviation from a graph",
+        "empirical rule"
+      ],
+      "outcomes": [
+        "MST-12-S2-10"
+      ],
+      "answerTex": "\\text{(a) } \\mu = 60,\\ \\sigma = 6 \\qquad \\text{(b) } 81.5\\%",
+      "solution": [
+        {
+          "tex": "48 \\text{ and } 66 \\text{ are 3 standard deviations apart: } 3\\sigma = 18,\\ \\sigma = 6",
+          "mark": "1 mark: $\\sigma = 6$"
+        },
+        {
+          "tex": "\\mu = 48 + 2 \\times 6 = 60",
+          "mark": "1 mark: $\\mu = 60$"
+        },
+        {
+          "tex": "\\text{shaded: } 54 \\text{ to } 72,\\ z = -1 \\text{ to } z = 2:\\ 34\\% + 47.5\\% = 81.5\\%",
+          "mark": "1 mark: 81.5%"
+        }
+      ],
+      "verify": [
+        "solve(3*k - (66 - 48), k) == [6]",
+        "48 + 2*6 == 60",
+        "Rational(54 - 60, 6) == -1",
+        "Rational(72 - 60, 6) == 2",
+        "34 + Rational(95, 2) == Rational(163, 2)"
+      ]
+    },
+    "explain": {
+      "move": "explain",
+      "stem": "The masses of tins of tomatoes from a cannery are normally distributed with a mean of 410 g and a standard deviation of 6 g.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Explain why the median mass of the tins is also about 410 g.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "A shop manager says that about 10 of her 60 tins will weigh more than 422 g. Is her claim reasonable? Justify your answer with a calculation.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "explain",
+        "setting": "context"
+      },
+      "uses": [
+        "features of normal data",
+        "z-score",
+        "expected count",
+        "judgement"
+      ],
+      "outcomes": [
+        "MST-12-S2-10"
+      ],
+      "answerTex": "\\text{(a) symmetric curve, so median} \\approx 410 \\text{ g} \\qquad \\text{(b) about } 1.5 \\text{ tins expected, so not reasonable}",
+      "solution": [
+        {
+          "tex": "\\text{normal} \\Rightarrow \\text{symmetric bell curve, so median} \\approx \\text{mean} = 410 \\text{ g}",
+          "mark": "1 mark: symmetry gives median ≈ mean"
+        },
+        {
+          "tex": "z = \\dfrac{422 - 410}{6} = 2 \\Rightarrow 2.5\\% \\text{ above}",
+          "mark": "1 mark: $z = 2$ and 2.5%"
+        },
+        {
+          "tex": "0.025 \\times 60 = 1.5 \\text{ tins, far fewer than 10, so the claim is not reasonable}",
+          "mark": "1 mark: expected count with the decision"
+        }
+      ],
+      "verify": [
+        "Rational(422 - 410, 6) == 2",
+        "Rational(5, 2)/100*60 == Rational(3, 2)",
+        "bool(Rational(3, 2) < 10)"
+      ]
+    },
+    "multiple-choice": {
+      "move": "multiple-choice",
+      "stem": "The reaction times of drivers in a braking test are normally distributed with a mean of 0.9 seconds and a standard deviation of 0.15 seconds. About what percentage of drivers have a reaction time longer than 0.6 seconds?",
+      "parts": [
+        {
+          "label": "A",
+          "text": "$2.5\\%$"
+        },
+        {
+          "label": "B",
+          "text": "$47.5\\%$"
+        },
+        {
+          "label": "C",
+          "text": "$95\\%$"
+        },
+        {
+          "label": "D",
+          "text": "$97.5\\%$"
+        }
+      ],
+      "marks": 1,
+      "answerLines": 2,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "multiple-choice",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "z-score",
+        "empirical rule"
+      ],
+      "outcomes": [
+        "MST-12-S2-10"
+      ],
+      "answerTex": "\\text{D}",
+      "solution": [
+        {
+          "tex": "z = \\dfrac{0.6 - 0.9}{0.15} = -2"
+        },
+        {
+          "tex": "\\text{above } z = -2:\\ 50\\% + 47.5\\% = 97.5\\% \\Rightarrow \\text{D}",
+          "mark": "1 mark: D (A is the wrong tail, B leaves out the 50% above the mean, C is the two-sided 95%)"
+        }
+      ],
+      "verify": [
+        "(Rational(6, 10) - Rational(9, 10))/Rational(15, 100) == -2",
+        "50 + Rational(95, 2) == Rational(195, 2)"
+      ]
+    },
+    "easier": {
+      "move": "easier",
+      "stem": "The volume of juice in bottles filled by a machine is normally distributed with a mean of 375 mL and a standard deviation of 5 mL. About 68% of bottles contain between 370 mL and 380 mL.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the z-score of a bottle containing 370 mL.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "What percentage of bottles contain less than 370 mL?",
+          "marks": 1
+        }
+      ],
+      "marks": 2,
+      "answerLines": 4,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "easier",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "z-score",
+        "empirical rule"
+      ],
+      "outcomes": [
+        "MST-12-S2-10"
+      ],
+      "answerTex": "\\text{(a) } z = -1 \\qquad \\text{(b) } 16\\%",
+      "solution": [
+        {
+          "tex": "z = \\dfrac{370 - 375}{5} = -1",
+          "mark": "1 mark: $z = -1$"
+        },
+        {
+          "tex": "\\dfrac{100\\% - 68\\%}{2} = 16\\%",
+          "mark": "1 mark: 16%"
+        }
+      ],
+      "verify": [
+        "Rational(370 - 375, 5) == -1",
+        "(100 - 68)/Integer(2) == 16"
+      ]
+    },
+    "harder": {
+      "move": "harder",
+      "stem": "The times taken by runners to complete a 5 km fun run are normally distributed. The fastest 2.5% of runners finish in under 21 minutes, and the slowest 16% take more than 33 minutes.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the mean and the standard deviation of the times.",
+          "marks": 3
+        },
+        {
+          "label": "(b)",
+          "text": "There were 640 runners. About how many took between 33 minutes and 41 minutes? Give your answer to the nearest whole number.",
+          "marks": 2
+        }
+      ],
+      "marks": 5,
+      "answerLines": 10,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "harder",
+        "setting": "context",
+        "answer": "rounded"
+      },
+      "uses": [
+        "z-score",
+        "empirical rule",
+        "mean and standard deviation from two facts",
+        "expected count"
+      ],
+      "outcomes": [
+        "MST-12-S2-10"
+      ],
+      "answerTex": "\\text{(a) } \\mu = 29,\\ \\sigma = 4 \\qquad \\text{(b) about } 101 \\text{ runners}",
+      "solution": [
+        {
+          "tex": "\\text{fastest } 2.5\\%:\\ z = -2;\\quad \\text{slowest } 16\\%:\\ z = 1",
+          "mark": "1 mark: both z-scores, with fastest as the lower tail"
+        },
+        {
+          "tex": "\\mu - 2\\sigma = 21,\\quad \\mu + \\sigma = 33 \\Rightarrow 3\\sigma = 12,\\ \\sigma = 4",
+          "mark": "1 mark: $\\sigma = 4$ from connected equations"
+        },
+        {
+          "tex": "\\mu = 33 - 4 = 29 \\text{ minutes}",
+          "mark": "1 mark: $\\mu = 29$"
+        },
+        {
+          "tex": "33 \\to z = 1,\\ 41 \\to z = 3:\\ 49.85\\% - 34\\% = 15.85\\%",
+          "mark": "1 mark: 15.85%"
+        },
+        {
+          "tex": "0.1585 \\times 640 = 101.44 \\approx 101 \\text{ runners}",
+          "mark": "1 mark: 101 runners"
+        }
+      ],
+      "verify": [
+        "solve([m - 2*k - 21, m + k - 33], [m, k]) == {m: 29, k: 4}",
+        "Rational(41 - 29, 4) == 3",
+        "Rational(997, 20) - 34 == Rational(317, 20)",
+        "Rational(317, 20)/100*640 == Rational(2536, 25)",
+        "floor(Rational(2536, 25) + Rational(1, 2)) == 101"
+      ]
+    }
+  },
+  "greyed": {
+    "hence": "The show-that version already hands its Biology z-score forward to a hence comparison, so a separate hence version would repeat it.",
+    "decide": "The judgement call on whether a claimed count is reasonable is already the top mark of the explain version, so a decide version would repeat it.",
+    "prove": "Standard 2 asks students to apply z-scores and the empirical rule rather than prove results, so there is nothing to prove in this question.",
+    "combine": "This question works inside a single dataset, and combining it with another topic would need a second Standard 2 context that the family does not set up."
+  },
+  "ghost": {
+    "stem": "A student was asked to find about how many of 400 watermelons weigh more than 3.0 kg, given that the masses are normally distributed with a mean of 4.2 kg and a standard deviation of 0.6 kg. Their working is shown.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "z = \\dfrac{3.0 - 4.2}{0.6}"
+      },
+      {
+        "tex": "z = -2"
+      },
+      {
+        "tex": "\\text{Above } z = -2:\\ \\dfrac{95\\%}{2} = 47.5\\%"
+      },
+      {
+        "tex": "0.475 \\times 400 = 190"
+      },
+      {
+        "tex": "\\text{About } 190 \\text{ watermelons weigh more than } 3.0 \\text{ kg.}"
+      }
+    ],
+    "badLine": 2,
+    "errorName": "Forgetting to halve a tail, or the 50\\% on the other side of the mean",
+    "wrongCircleNote": "That line follows correctly from the one above it.",
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Finds the percentage above $z = -2$, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Finds the z-score of 3.0 kg, or equivalent merit"
+      }
+    ],
+    "awarded": 1,
+    "markerNote": "The z-score earned 1 mark, but the 50% of watermelons heavier than the mean was left out, so the 97.5% mark and the count mark were both lost.",
+    "fix": [
+      {
+        "line": 2,
+        "tex": "\\text{Above } z = -2:\\ 47.5\\% + 50\\% = 97.5\\%"
+      },
+      {
+        "line": 3,
+        "tex": "0.975 \\times 400 = 390"
+      },
+      {
+        "line": 4,
+        "tex": "\\text{About } 390 \\text{ watermelons weigh more than } 3.0 \\text{ kg.}"
+      }
+    ],
+    "verify": [
+      "Rational(30 - 42, 6) == -2",
+      "Rational(95, 2)/100*400 == 190",
+      "(Rational(95, 2) + 50)/100*400 == 390"
+    ]
+  },
+  "plant": {
+    "stem": "The times taken by students to run 400 m are normally distributed with a mean of 80 seconds and a standard deviation of 6 seconds. Of the 800 students who ran, about how many ran faster than 68 seconds or slower than 86 seconds?",
+    "marks": 4,
+    "lines": [
+      {
+        "tex": "z = \\dfrac{68 - 80}{6} = -2,\\quad z = \\dfrac{86 - 80}{6} = 1",
+        "mark": "1 mark: both z-scores"
+      },
+      {
+        "tex": "\\text{faster than 68 s: below } z = -2:\\ \\dfrac{100\\% - 95\\%}{2} = 2.5\\%",
+        "mark": "1 mark: 2.5% in the lower tail"
+      },
+      {
+        "tex": "\\text{slower than 86 s: above } z = 1:\\ \\dfrac{100\\% - 68\\%}{2} = 16\\%",
+        "mark": "1 mark: 16% in the upper tail"
+      },
+      {
+        "tex": "(2.5\\% + 16\\%) \\times 800 = 0.185 \\times 800 = 148 \\text{ students}",
+        "mark": "1 mark: 148 students"
+      }
+    ],
+    "finalLine": 3,
+    "options": [
+      {
+        "line": 1,
+        "errorName": "Forgetting to halve a tail, or the 50\\% on the other side of the mean",
+        "brokenTex": "\\text{faster than 68 s: below } z = -2:\\ 100\\% - 95\\% = 5\\%",
+        "followOn": [
+          {
+            "line": 3,
+            "tex": "(5\\% + 16\\%) \\times 800 = 0.21 \\times 800 = 168 \\text{ students}"
+          }
+        ],
+        "finals": [
+          "144 \\text{ students}",
+          "148 \\text{ students}",
+          "168 \\text{ students}",
+          "692 \\text{ students}"
+        ],
+        "finalsCorrect": 2,
+        "markerQuote": "Only half of the 5% outside $z = \\pm 2$ is below $-2$.",
+        "awarded": 2,
+        "markerNote": "The 2.5% mark and the final mark were lost, because the 5% outside $z = \\pm 2$ was not halved for the lower tail.",
+        "verify": [
+          "(100 - 95)/Integer(2) == Rational(5, 2)",
+          "(5 + 16)/Integer(100)*800 == 168"
+        ]
+      },
+      {
+        "line": 1,
+        "errorName": "Treating a z-score as a probability or a percentage",
+        "brokenTex": "\\text{faster than 68 s: below } z = -2:\\ 2\\%",
+        "followOn": [
+          {
+            "line": 3,
+            "tex": "(2\\% + 16\\%) \\times 800 = 0.18 \\times 800 = 144 \\text{ students}"
+          }
+        ],
+        "finals": [
+          "144 \\text{ students}",
+          "148 \\text{ students}",
+          "168 \\text{ students}",
+          "692 \\text{ students}"
+        ],
+        "finalsCorrect": 0,
+        "markerQuote": "$-2$ is a z-score, not a percentage.",
+        "awarded": 2,
+        "markerNote": "The 2.5% mark and the final mark were lost, because the z-score $-2$ was read as 2% instead of using the empirical rule.",
+        "verify": [
+          "Rational(68 - 80, 6) == -2",
+          "(2 + 16)/Integer(100)*800 == 144"
+        ]
+      },
+      {
+        "line": 2,
+        "errorName": "lower and upper tails confused (\"fastest\" means smallest times)",
+        "brokenTex": "\\text{slower than 86 s: below } z = 1:\\ 50\\% + 34\\% = 84\\%",
+        "followOn": [
+          {
+            "line": 3,
+            "tex": "(2.5\\% + 84\\%) \\times 800 = 0.865 \\times 800 = 692 \\text{ students}"
+          }
+        ],
+        "finals": [
+          "144 \\text{ students}",
+          "148 \\text{ students}",
+          "168 \\text{ students}",
+          "692 \\text{ students}"
+        ],
+        "finalsCorrect": 3,
+        "markerQuote": "Slower means longer times: you need the area above $z = 1$.",
+        "awarded": 2,
+        "markerNote": "The 16% mark and the final mark were lost, because slower runners have longer times, so the upper tail above $z = 1$ was needed.",
+        "verify": [
+          "50 + 34 == 84",
+          "(Rational(5, 2) + 84)/100*800 == 692"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "marks": 4,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 3,
+        "text": "Finds both tail percentages, or equivalent merit"
+      },
+      {
+        "marks": 2,
+        "text": "Finds both z-scores and one correct tail percentage, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Finds both z-scores, or equivalent merit"
+      }
+    ],
+    "verify": [
+      "Rational(68 - 80, 6) == -2",
+      "Rational(86 - 80, 6) == 1",
+      "(100 - 68)/Integer(2) == 16",
+      "(Rational(5, 2) + 16)/100*800 == 148"
+    ]
+  }
+}

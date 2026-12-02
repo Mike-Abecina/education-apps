@@ -1,0 +1,699 @@
+{
+  "id": "adv-trigonometric-identities",
+  "course": "advanced",
+  "courseName": "Mathematics Advanced",
+  "topic": "Trigonometric identities and equations",
+  "outcome": "MAV-11-05",
+  "questionNumber": 7,
+  "moveOrder": [
+    "direct",
+    "reverse",
+    "parameter",
+    "show-that",
+    "context",
+    "graph",
+    "explain",
+    "error",
+    "multiple-choice",
+    "harder",
+    "easier",
+    "hence",
+    "decide",
+    "prove",
+    "combine"
+  ],
+  "base": {
+    "move": "direct",
+    "stem": "Solve $2\\cos^2x+3\\sin x-3=0$ for $0\\le x\\le2\\pi$.",
+    "marks": 3,
+    "answerLines": 8,
+    "tags": {
+      "difficulty": "medium",
+      "demand": "routine",
+      "move": "direct",
+      "setting": "pure",
+      "answer": "exact"
+    },
+    "uses": [
+      "Pythagorean identity",
+      "quadratic in sin x",
+      "restricted domain"
+    ],
+    "outcomes": [
+      "MAV-11-05"
+    ],
+    "expectFlag": false,
+    "answerTex": "x=\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{2},\\ \\dfrac{5\\pi}{6}",
+    "solution": [
+      {
+        "tex": "2(1-\\sin^2x)+3\\sin x-3=0 \\ \\Rightarrow\\ 2\\sin^2x-3\\sin x+1=0",
+        "mark": "1 mark: uses $\\cos^2x=1-\\sin^2x$ to form a quadratic in $\\sin x$"
+      },
+      {
+        "tex": "(2\\sin x-1)(\\sin x-1)=0 \\ \\Rightarrow\\ \\sin x=\\tfrac12 \\text{ or } \\sin x=1",
+        "mark": "1 mark: factorises and finds both values of $\\sin x$"
+      },
+      {
+        "tex": "x=\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{2},\\ \\dfrac{5\\pi}{6}",
+        "mark": "1 mark: all three solutions in the domain"
+      }
+    ],
+    "verify": [
+      "set(solve(2*(1-m**2)+3*m-3, m)) == {Rational(1,2), 1}",
+      "simplify(2*cos(pi/6)**2+3*sin(pi/6)-3) == 0",
+      "simplify(2*cos(pi/2)**2+3*sin(pi/2)-3) == 0",
+      "simplify(2*cos(5*pi/6)**2+3*sin(5*pi/6)-3) == 0"
+    ]
+  },
+  "versions": {
+    "reverse": {
+      "move": "reverse",
+      "stem": "The equation $2\\sin^2x+k\\cos x-1=0$ has $x=\\dfrac{2\\pi}{3}$ as one of its solutions. Find the value of $k$ and all the other solutions for $0\\le x\\le2\\pi$.",
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "reverse",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "exact values",
+        "Pythagorean identity",
+        "quadratic in cos x",
+        "restricted domain"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "k=1;\\quad x=0,\\ \\dfrac{4\\pi}{3},\\ 2\\pi",
+      "solution": [
+        {
+          "tex": "2\\left(\\tfrac34\\right)+k\\left(-\\tfrac12\\right)-1=0 \\ \\Rightarrow\\ k=1",
+          "mark": "1 mark: substitutes $x=\\dfrac{2\\pi}{3}$ and finds $k$"
+        },
+        {
+          "tex": "2(1-\\cos^2x)+\\cos x-1=0 \\ \\Rightarrow\\ (2\\cos x+1)(\\cos x-1)=0",
+          "mark": "1 mark: forms and factorises the quadratic in $\\cos x$"
+        },
+        {
+          "tex": "\\cos x=-\\tfrac12 \\text{ or } \\cos x=1 \\ \\Rightarrow\\ \\text{other solutions } x=0,\\ \\dfrac{4\\pi}{3},\\ 2\\pi",
+          "mark": "1 mark: all the other solutions"
+        }
+      ],
+      "verify": [
+        "solve(2*sin(2*pi/3)**2 + k*cos(2*pi/3) - 1, k) == [1]",
+        "set(solve(2*(1-m**2)+m-1, m)) == {Rational(-1,2), 1}",
+        "simplify(2*sin(0)**2+cos(0)-1) == 0",
+        "simplify(2*sin(4*pi/3)**2+cos(4*pi/3)-1) == 0",
+        "simplify(2*sin(2*pi)**2+cos(2*pi)-1) == 0"
+      ]
+    },
+    "parameter": {
+      "move": "parameter",
+      "stem": "Find the values of the constant $k$ for which the equation $\\sec^2x=k\\tan x$ has exactly two solutions for $0\\le x\\le2\\pi$.",
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "parameter",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "Pythagorean identity",
+        "quadratic in tan x",
+        "discriminant",
+        "number of solutions"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "k=\\pm2",
+      "solution": [
+        {
+          "tex": "1+\\tan^2x=k\\tan x \\ \\Rightarrow\\ \\tan^2x-k\\tan x+1=0",
+          "mark": "1 mark: uses $\\sec^2x=1+\\tan^2x$ to form a quadratic in $\\tan x$"
+        },
+        {
+          "tex": "\\text{Each value of } \\tan x \\text{ (never } 0 \\text{ here) gives two angles, so one repeated root is needed: } k^2-4=0",
+          "mark": "1 mark: links two solutions to a zero discriminant"
+        },
+        {
+          "tex": "k=\\pm2 \\quad (\\tan x=1 \\text{ or } \\tan x=-1, \\text{ two angles each})",
+          "mark": "1 mark: both values of $k$"
+        }
+      ],
+      "verify": [
+        "set(solve(discriminant(m**2 - k*m + 1, m), k)) == {-2, 2}",
+        "simplify(sec(pi/4)**2 - 2*tan(pi/4)) == 0",
+        "simplify(sec(5*pi/4)**2 - 2*tan(5*pi/4)) == 0",
+        "simplify(sec(3*pi/4)**2 + 2*tan(3*pi/4)) == 0"
+      ]
+    },
+    "show-that": {
+      "move": "show-that",
+      "stem": "Consider the expression $\\dfrac{\\cos x}{1-\\sin x}-\\tan x$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that $\\dfrac{\\cos x}{1-\\sin x}-\\tan x=\\sec x$.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "Hence solve $\\dfrac{\\cos x}{1-\\sin x}-\\tan x=2$ for $0\\le x\\le2\\pi$.",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 9,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "show-that",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "common denominator",
+        "Pythagorean identity",
+        "reciprocal ratios",
+        "restricted domain"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "x=\\dfrac{\\pi}{3},\\ \\dfrac{5\\pi}{3}",
+      "solution": [
+        {
+          "tex": "\\text{LHS}=\\dfrac{\\cos x}{1-\\sin x}-\\dfrac{\\sin x}{\\cos x}=\\dfrac{\\cos^2x-\\sin x+\\sin^2x}{\\cos x\\,(1-\\sin x)}",
+          "mark": "1 mark: writes the left side over a common denominator"
+        },
+        {
+          "tex": "=\\dfrac{1-\\sin x}{\\cos x\\,(1-\\sin x)}=\\dfrac{1}{\\cos x}=\\sec x=\\text{RHS}",
+          "mark": "1 mark: uses $\\sin^2x+\\cos^2x=1$ and completes the proof from one side"
+        },
+        {
+          "tex": "\\sec x=2 \\ \\Rightarrow\\ \\cos x=\\tfrac12 \\ \\Rightarrow\\ x=\\dfrac{\\pi}{3},\\ \\dfrac{5\\pi}{3}",
+          "mark": "1 mark: both solutions"
+        }
+      ],
+      "verify": [
+        "expand(b**2 - a*(1-a) - (1-a)) == expand(a**2 + b**2 - 1)",
+        "simplify(cos(pi/3)/(1-sin(pi/3)) - tan(pi/3) - 2) == 0",
+        "simplify(cos(5*pi/3)/(1-sin(5*pi/3)) - tan(5*pi/3) - 2) == 0",
+        "simplify(sec(pi/3) - 2) == 0"
+      ]
+    },
+    "context": {
+      "move": "context",
+      "stem": "The depth of water at the end of a jetty is modelled by $h=5+2\\cos\\dfrac{\\pi t}{6}$, where $h$ is the depth in metres and $t$ is the time in hours after midnight, for $0\\le t\\le12$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the times at which the depth of the water is exactly 4 metres.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "A boat can only tie up at the jetty when the depth is at least 4 metres. For how many hours in this period is the boat unable to tie up?",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "routine",
+        "move": "context",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "trig equation on a restricted domain",
+        "multiple angle domain",
+        "exact values"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "t=4 \\text{ and } t=8 \\ (\\text{4 am and 8 am});\\quad 4 \\text{ hours}",
+      "solution": [
+        {
+          "tex": "5+2\\cos\\dfrac{\\pi t}{6}=4 \\ \\Rightarrow\\ \\cos\\dfrac{\\pi t}{6}=-\\dfrac12",
+          "mark": "1 mark: isolates the cosine"
+        },
+        {
+          "tex": "0\\le\\dfrac{\\pi t}{6}\\le2\\pi:\\quad \\dfrac{\\pi t}{6}=\\dfrac{2\\pi}{3},\\ \\dfrac{4\\pi}{3} \\ \\Rightarrow\\ t=4,\\ 8",
+          "mark": "1 mark: both times, from the adjusted domain"
+        },
+        {
+          "tex": "h<4 \\text{ for } 4<t<8, \\text{ so the boat cannot tie up for } 8-4=4 \\text{ hours}",
+          "mark": "1 mark: the length of time"
+        }
+      ],
+      "verify": [
+        "simplify(5 + 2*cos(pi*4/6) - 4) == 0",
+        "simplify(5 + 2*cos(pi*8/6) - 4) == 0",
+        "simplify(5 + 2*cos(pi*6/6) - 3) == 0",
+        "8 - 4 == 4"
+      ]
+    },
+    "graph": {
+      "move": "graph",
+      "stem": "The diagram shows the graph of $y=\\cos x$ for $0\\le x\\le2\\pi$ and the line $y=-\\dfrac12$. The line meets the curve at the points $A$ and $B$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the $x$-coordinates of $A$ and $B$.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "The equation $2\\cos^2x+3\\cos x+1=0$ can be written as $(2\\cos x+1)(\\cos x+1)=0$. Use the graph to state the number of solutions of this equation for $0\\le x\\le2\\pi$, giving a reason.",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "diagram": "diagrams/graph.svg",
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "graph",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "graph of cos x",
+        "exact values",
+        "number of solutions",
+        "quadratic in cos x"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "x=\\dfrac{2\\pi}{3},\\ \\dfrac{4\\pi}{3};\\quad 3 \\text{ solutions}",
+      "solution": [
+        {
+          "tex": "\\cos x=-\\tfrac12:\\ \\text{related angle } \\dfrac{\\pi}{3},\\ \\text{second and third quadrants}",
+          "mark": "1 mark: related angle and correct quadrants"
+        },
+        {
+          "tex": "x_A=\\dfrac{2\\pi}{3},\\quad x_B=\\dfrac{4\\pi}{3}",
+          "mark": "1 mark: both $x$-coordinates"
+        },
+        {
+          "tex": "\\cos x=-\\tfrac12 \\text{ at } A \\text{ and } B;\\ \\cos x=-1 \\text{ only at the minimum } x=\\pi:\\ 3 \\text{ solutions}",
+          "mark": "1 mark: three solutions with a reason from the graph"
+        }
+      ],
+      "verify": [
+        "simplify(cos(2*pi/3) + Rational(1,2)) == 0",
+        "simplify(cos(4*pi/3) + Rational(1,2)) == 0",
+        "set(solve(2*m**2 + 3*m + 1, m)) == {-1, Rational(-1,2)}",
+        "simplify(2*cos(pi)**2 + 3*cos(pi) + 1) == 0"
+      ]
+    },
+    "explain": {
+      "move": "explain",
+      "stem": "A student says: \"The equation $2\\sin^2x-5\\sin x+2=0$ is a quadratic in $\\sin x$ with two roots, and each root gives two angles, so it has four solutions for $0\\le x\\le2\\pi$.\" Is the student correct? Explain your answer.",
+      "marks": 2,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "explain",
+        "setting": "pure"
+      },
+      "uses": [
+        "quadratic in sin x",
+        "range of sin x",
+        "number of solutions"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{No: } \\sin x=2 \\text{ is impossible, so there are only two solutions, } x=\\dfrac{\\pi}{6},\\ \\dfrac{5\\pi}{6}",
+      "solution": [
+        {
+          "tex": "(2\\sin x-1)(\\sin x-2)=0 \\ \\Rightarrow\\ \\sin x=\\tfrac12 \\text{ or } \\sin x=2",
+          "mark": "1 mark: finds both values of $\\sin x$"
+        },
+        {
+          "tex": "\\text{Not correct: } -1\\le\\sin x\\le1 \\text{ so } \\sin x=2 \\text{ has no solutions; only } x=\\dfrac{\\pi}{6},\\ \\dfrac{5\\pi}{6}",
+          "mark": "1 mark: rejects $\\sin x=2$ with the reason and concludes there are two solutions"
+        }
+      ],
+      "verify": [
+        "set(solve(2*m**2 - 5*m + 2, m)) == {Rational(1,2), 2}",
+        "simplify(2*sin(pi/6)**2 - 5*sin(pi/6) + 2) == 0",
+        "simplify(2*sin(5*pi/6)**2 - 5*sin(5*pi/6) + 2) == 0"
+      ]
+    },
+    "multiple-choice": {
+      "move": "multiple-choice",
+      "stem": "Which of the following is equivalent to $\\dfrac{\\sec^2x-1}{\\sec^2x}$?",
+      "parts": [
+        {
+          "label": "A",
+          "text": "$\\cos^2x$",
+          "marks": 1
+        },
+        {
+          "label": "B",
+          "text": "$\\sin^2x$",
+          "marks": 1
+        },
+        {
+          "label": "C",
+          "text": "$\\tan^2x$",
+          "marks": 1
+        },
+        {
+          "label": "D",
+          "text": "$\\operatorname{cosec}^2x$",
+          "marks": 1
+        }
+      ],
+      "marks": 1,
+      "answerLines": 0,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "multiple-choice",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "Pythagorean identity",
+        "reciprocal ratios"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{B}",
+      "solution": [
+        {
+          "tex": "\\dfrac{\\sec^2x-1}{\\sec^2x}=1-\\dfrac{1}{\\sec^2x}=1-\\cos^2x=\\sin^2x",
+          "mark": "1 mark: B"
+        },
+        {
+          "tex": "\\text{A stops at } \\tfrac{1}{\\sec^2x};\\ \\text{C simplifies only the numerator};\\ \\text{D inverts the result}"
+        }
+      ],
+      "verify": [
+        "simplify((1/b**2 - 1)/(1/b**2) - (1 - b**2)) == 0",
+        "simplify((sec(pi/3)**2 - 1)/sec(pi/3)**2 - sin(pi/3)**2) == 0"
+      ]
+    },
+    "easier": {
+      "move": "easier",
+      "stem": "Solve $(2\\sin x-1)(\\sin x-1)=0$ for $0\\le x\\le2\\pi$.",
+      "marks": 2,
+      "answerLines": 5,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "easier",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "factorised trig equation",
+        "exact values",
+        "restricted domain"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "x=\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{2},\\ \\dfrac{5\\pi}{6}",
+      "solution": [
+        {
+          "tex": "\\sin x=\\tfrac12 \\text{ or } \\sin x=1",
+          "mark": "1 mark: both values of $\\sin x$"
+        },
+        {
+          "tex": "x=\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{2},\\ \\dfrac{5\\pi}{6}",
+          "mark": "1 mark: all three solutions"
+        }
+      ],
+      "verify": [
+        "simplify((2*sin(pi/6)-1)*(sin(pi/6)-1)) == 0",
+        "simplify((2*sin(pi/2)-1)*(sin(pi/2)-1)) == 0",
+        "simplify((2*sin(5*pi/6)-1)*(sin(5*pi/6)-1)) == 0"
+      ]
+    },
+    "harder": {
+      "move": "harder",
+      "stem": "Solve $\\cos2x+3\\sin x=2$ for $0\\le x\\le2\\pi$.",
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "harder",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "sum, difference and double angle formulas",
+        "quadratic in sin x",
+        "restricted domain"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": true,
+      "answerTex": "x=\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{2},\\ \\dfrac{5\\pi}{6}",
+      "solution": [
+        {
+          "tex": "(1-2\\sin^2x)+3\\sin x-2=0 \\ \\Rightarrow\\ 2\\sin^2x-3\\sin x+1=0",
+          "mark": "1 mark: uses $\\cos2x=1-2\\sin^2x$ to form a quadratic in $\\sin x$"
+        },
+        {
+          "tex": "(2\\sin x-1)(\\sin x-1)=0 \\ \\Rightarrow\\ \\sin x=\\tfrac12 \\text{ or } \\sin x=1",
+          "mark": "1 mark: factorises and finds both values of $\\sin x$"
+        },
+        {
+          "tex": "x=\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{2},\\ \\dfrac{5\\pi}{6}",
+          "mark": "1 mark: all three solutions"
+        }
+      ],
+      "verify": [
+        "expand((1 - 2*m**2) + 3*m - 2 + (2*m - 1)*(m - 1)) == 0",
+        "simplify(cos(2*pi/6) + 3*sin(pi/6) - 2) == 0",
+        "simplify(cos(2*pi/2) + 3*sin(pi/2) - 2) == 0",
+        "simplify(cos(2*5*pi/6) + 3*sin(5*pi/6) - 2) == 0"
+      ]
+    }
+  },
+  "greyed": {
+    "hence": "The show-that version already carries the 'hence' step, so a separate hence seat would repeat it.",
+    "decide": "The equation forces which identity to use, so there is no real choice of method or model for the student to decide between.",
+    "prove": "The show-that version already asks for a full identity proof, so a prove seat would be the same question again.",
+    "combine": "The natural partners are Year 12 calculus and modelling topics, which sit outside this Year 11 question."
+  },
+  "ghost": {
+    "stem": "A student was asked to solve $2\\cos^2x=\\sqrt3\\cos x$ for $0\\le x\\le2\\pi$. Their working is shown.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "2\\cos^2x=\\sqrt3\\cos x"
+      },
+      {
+        "tex": "2\\cos x=\\sqrt3"
+      },
+      {
+        "tex": "\\cos x=\\dfrac{\\sqrt3}{2}"
+      },
+      {
+        "tex": "x=\\dfrac{\\pi}{6},\\ \\dfrac{11\\pi}{6}"
+      }
+    ],
+    "badLine": 1,
+    "errorName": "Dividing by a trig factor that could be zero",
+    "wrongCircleNote": "That line follows correctly from the one above it.",
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Obtains both $\\cos x=0$ and $\\cos x=\\dfrac{\\sqrt3}{2}$, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Finds the solutions from one of the two equations, or equivalent merit"
+      }
+    ],
+    "awarded": 1,
+    "markerNote": "Dividing by $\\cos x$ threw away the solutions of $\\cos x=0$, so only the mark for solving $\\cos x=\\dfrac{\\sqrt3}{2}$ is earned.",
+    "fix": [
+      {
+        "line": 1,
+        "tex": "\\cos x\\,(2\\cos x-\\sqrt3)=0"
+      },
+      {
+        "line": 2,
+        "tex": "\\cos x=0 \\ \\text{ or } \\ \\cos x=\\dfrac{\\sqrt3}{2}"
+      },
+      {
+        "line": 3,
+        "tex": "x=\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{2},\\ \\dfrac{3\\pi}{2},\\ \\dfrac{11\\pi}{6}"
+      }
+    ],
+    "verify": [
+      "simplify(2*cos(pi/6)**2 - sqrt(3)*cos(pi/6)) == 0",
+      "simplify(2*cos(pi/2)**2 - sqrt(3)*cos(pi/2)) == 0",
+      "simplify(2*cos(3*pi/2)**2 - sqrt(3)*cos(3*pi/2)) == 0",
+      "simplify(2*cos(11*pi/6)**2 - sqrt(3)*cos(11*pi/6)) == 0"
+    ]
+  },
+  "plant": {
+    "stem": "Solve $2\\sin^22x=\\sin2x$ for $0\\le x\\le\\pi$.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "2\\sin^22x-\\sin2x=0"
+      },
+      {
+        "tex": "\\sin2x\\,(2\\sin2x-1)=0",
+        "mark": "1 mark: factorises"
+      },
+      {
+        "tex": "\\sin2x=0 \\ \\text{ or } \\ \\sin2x=\\tfrac12"
+      },
+      {
+        "tex": "0\\le2x\\le2\\pi:\\quad 2x=0,\\ \\tfrac{\\pi}{6},\\ \\tfrac{5\\pi}{6},\\ \\pi,\\ 2\\pi",
+        "mark": "1 mark: adjusts the domain and solves for $2x$"
+      },
+      {
+        "tex": "x=0,\\ \\tfrac{\\pi}{12},\\ \\tfrac{5\\pi}{12},\\ \\tfrac{\\pi}{2},\\ \\pi",
+        "mark": "1 mark: all five solutions"
+      }
+    ],
+    "finalLine": 4,
+    "options": [
+      {
+        "line": 1,
+        "errorName": "Dividing by a trig factor that could be zero",
+        "brokenTex": "2\\sin2x-1=0",
+        "followOn": [
+          {
+            "line": 2,
+            "tex": "\\sin2x=\\tfrac12"
+          },
+          {
+            "line": 3,
+            "tex": "0\\le2x\\le2\\pi:\\quad 2x=\\tfrac{\\pi}{6},\\ \\tfrac{5\\pi}{6}"
+          },
+          {
+            "line": 4,
+            "tex": "x=\\tfrac{\\pi}{12},\\ \\tfrac{5\\pi}{12}"
+          }
+        ],
+        "finals": [
+          "x=\\tfrac{\\pi}{6},\\ \\tfrac{5\\pi}{6}",
+          "x=\\tfrac{\\pi}{12},\\ \\tfrac{5\\pi}{12}",
+          "x=0,\\ \\tfrac{\\pi}{12},\\ \\tfrac{5\\pi}{12},\\ \\tfrac{\\pi}{2},\\ \\pi",
+          "x=\\tfrac{\\pi}{12},\\ \\tfrac{5\\pi}{12},\\ \\tfrac{13\\pi}{12},\\ \\tfrac{17\\pi}{12}"
+        ],
+        "finalsCorrect": 1,
+        "markerQuote": "You divided by $\\sin2x$. What if $\\sin2x=0$?",
+        "awarded": 2,
+        "markerNote": "The factorising mark is lost because dividing by $\\sin2x$ discards the solutions of $\\sin2x=0$; the domain and the remaining solutions are handled correctly.",
+        "verify": [
+          "simplify(2*sin(2*pi/12) - 1) == 0",
+          "simplify(2*sin(2*5*pi/12) - 1) == 0",
+          "simplify(2*sin(2*pi/2)**2 - sin(2*pi/2)) == 0"
+        ]
+      },
+      {
+        "line": 3,
+        "errorName": "Not adjusting the domain for multiple or shifted angles, so solutions are missed (or extra ones kept)",
+        "brokenTex": "0\\le2x\\le\\pi:\\quad 2x=0,\\ \\tfrac{\\pi}{6},\\ \\tfrac{5\\pi}{6},\\ \\pi",
+        "followOn": [
+          {
+            "line": 4,
+            "tex": "x=0,\\ \\tfrac{\\pi}{12},\\ \\tfrac{5\\pi}{12},\\ \\tfrac{\\pi}{2}"
+          }
+        ],
+        "finals": [
+          "x=0,\\ \\tfrac{\\pi}{12},\\ \\tfrac{5\\pi}{12},\\ \\tfrac{\\pi}{2},\\ \\pi",
+          "x=0,\\ \\tfrac{\\pi}{6},\\ \\tfrac{5\\pi}{6},\\ \\pi",
+          "x=0,\\ \\tfrac{\\pi}{12},\\ \\tfrac{5\\pi}{12},\\ \\tfrac{\\pi}{2}",
+          "x=\\tfrac{\\pi}{12},\\ \\tfrac{5\\pi}{12}"
+        ],
+        "finalsCorrect": 2,
+        "markerQuote": "If $0\\le x\\le\\pi$, what is the domain for $2x$?",
+        "awarded": 2,
+        "markerNote": "The domain mark is lost: $2x$ runs from $0$ to $2\\pi$, so $2x=2\\pi$ (that is, $x=\\pi$) is missed.",
+        "verify": [
+          "simplify(2*sin(2*pi)**2 - sin(2*pi)) == 0",
+          "simplify(2*sin(2*pi/2)**2 - sin(2*pi/2)) == 0"
+        ]
+      },
+      {
+        "line": 3,
+        "errorName": "Answering in degrees when the domain is in radians, or the reverse",
+        "brokenTex": "0^\\circ\\le2x\\le360^\\circ:\\quad 2x=0^\\circ,\\ 30^\\circ,\\ 150^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+        "followOn": [
+          {
+            "line": 4,
+            "tex": "x=0^\\circ,\\ 15^\\circ,\\ 75^\\circ,\\ 90^\\circ,\\ 180^\\circ"
+          }
+        ],
+        "finals": [
+          "x=0^\\circ,\\ 15^\\circ,\\ 75^\\circ,\\ 90^\\circ,\\ 180^\\circ",
+          "x=0,\\ \\tfrac{\\pi}{12},\\ \\tfrac{5\\pi}{12},\\ \\tfrac{\\pi}{2},\\ \\pi",
+          "x=0^\\circ,\\ 30^\\circ,\\ 150^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+          "x=15^\\circ,\\ 75^\\circ"
+        ],
+        "finalsCorrect": 0,
+        "markerQuote": "The domain is given in radians, so work and answer in radians.",
+        "awarded": 2,
+        "markerNote": "The final mark is lost: the angles are the right size but the working switches to degrees when the domain $0\\le x\\le\\pi$ is in radians.",
+        "verify": [
+          "pi/12*180/pi == 15",
+          "5*pi/12*180/pi == 75",
+          "pi/2*180/pi == 90"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Solves $\\sin2x=0$ or $\\sin2x=\\tfrac12$ over a correctly adjusted domain, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Factorises, or obtains $\\sin2x=\\tfrac12$, or adjusts the domain for $2x$, or equivalent merit"
+      }
+    ],
+    "verify": [
+      "set(solve(2*m**2 - m, m)) == {0, Rational(1,2)}",
+      "simplify(2*sin(2*0)**2 - sin(2*0)) == 0",
+      "simplify(2*sin(2*pi/12)**2 - sin(2*pi/12)) == 0",
+      "simplify(2*sin(2*5*pi/12)**2 - sin(2*5*pi/12)) == 0",
+      "simplify(2*sin(2*pi/2)**2 - sin(2*pi/2)) == 0",
+      "simplify(2*sin(2*pi)**2 - sin(2*pi)) == 0"
+    ]
+  }
+}

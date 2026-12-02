@@ -1,0 +1,690 @@
+{
+ "id": "adv-intcalc",
+ "course": "advanced",
+ "courseName": "Mathematics Advanced",
+ "topic": "Integral calculus",
+ "outcome": "MAV-12-05",
+ "questionNumber": 7,
+ "moveOrder": [
+  "direct",
+  "reverse",
+  "parameter",
+  "show-that",
+  "context",
+  "graph",
+  "explain",
+  "error",
+  "multiple-choice",
+  "harder",
+  "easier",
+  "hence",
+  "decide",
+  "prove",
+  "combine"
+ ],
+ "base": {
+  "move": "direct",
+  "stem": "Find the area of the region bounded by the curve $y = 3x^2 - 12$, the $x$-axis and the lines $x = -1$ and $x = 3$.",
+  "marks": 3,
+  "answerLines": 8,
+  "tags": {
+   "difficulty": "medium",
+   "demand": "routine",
+   "move": "direct",
+   "setting": "pure",
+   "answer": "exact"
+  },
+  "uses": [
+   "area between curve and x-axis",
+   "splitting at an x-intercept",
+   "definite integral"
+  ],
+  "outcomes": [
+   "MAV-12-05"
+  ],
+  "expectFlag": false,
+  "answerTex": "34 \\text{ square units}",
+  "solution": [
+   {
+    "tex": "3x^2 - 12 = 0 \\text{ at } x = 2 \\text{ in the interval, so split the integral at } x = 2",
+    "mark": "1 mark: splits the integral at $x = 2$"
+   },
+   {
+    "tex": "\\int_{-1}^{2}(3x^2-12)\\,dx = \\left[x^3-12x\\right]_{-1}^{2} = (8-24)-(-1+12) = -27",
+    "mark": "1 mark: one correct integral"
+   },
+   {
+    "tex": "\\int_{2}^{3}(3x^2-12)\\,dx = \\left[x^3-12x\\right]_{2}^{3} = (27-36)-(8-24) = 7",
+    "mark": ""
+   },
+   {
+    "tex": "A = |-27| + 7 = 34",
+    "mark": "1 mark: correct area"
+   }
+  ],
+  "verify": [
+   "integrate(3*x**2-12,(x,-1,2)) == -27",
+   "integrate(3*x**2-12,(x,2,3)) == 7",
+   "-integrate(3*x**2-12,(x,-1,2)) + integrate(3*x**2-12,(x,2,3)) == 34"
+  ]
+ },
+ "versions": {
+  "reverse": {
+   "move": "reverse",
+   "stem": "The region bounded by the curve $y = 6e^{3x}$, the $x$-axis, the $y$-axis and the line $x = a$, where $a > 0$, has an area of 14 square units. Find the exact value of $a$.",
+   "marks": 3,
+   "answerLines": 7,
+   "tags": {
+    "difficulty": "medium",
+    "demand": "reasoning",
+    "move": "reverse",
+    "setting": "pure",
+    "answer": "exact"
+   },
+   "uses": [
+    "integral of exponential",
+    "area between curve and x-axis",
+    "solving an exponential equation"
+   ],
+   "outcomes": [
+    "MAV-12-05"
+   ],
+   "expectFlag": false,
+   "answerTex": "a = \\ln 2",
+   "solution": [
+    {
+     "tex": "\\int_0^a 6e^{3x}\\,dx = \\left[2e^{3x}\\right]_0^a",
+     "mark": "1 mark: correct primitive"
+    },
+    {
+     "tex": "2e^{3a} - 2 = 14",
+     "mark": "1 mark: forms an equation in $a$"
+    },
+    {
+     "tex": "e^{3a} = 8 \\Rightarrow 3a = \\ln 8 = 3\\ln 2 \\Rightarrow a = \\ln 2",
+     "mark": "1 mark: $a = \\ln 2$"
+    }
+   ],
+   "verify": [
+    "simplify(integrate(6*exp(3*x),(x,0,log(2))) - 14) == 0",
+    "simplify(log(8)/3 - log(2)) == 0"
+   ]
+  },
+  "parameter": {
+   "move": "parameter",
+   "stem": "The curve $y = kx^2 - x^3$, where $k > 0$, and the $x$-axis enclose a region with an area of 108 square units. Find the value of $k$.",
+   "marks": 3,
+   "answerLines": 8,
+   "tags": {
+    "difficulty": "hard",
+    "demand": "reasoning",
+    "move": "parameter",
+    "setting": "pure",
+    "answer": "exact"
+   },
+   "uses": [
+    "x-intercepts",
+    "area between curve and x-axis",
+    "definite integral with a parameter"
+   ],
+   "outcomes": [
+    "MAV-12-05"
+   ],
+   "expectFlag": false,
+   "answerTex": "k = 6",
+   "solution": [
+    {
+     "tex": "kx^2 - x^3 = x^2(k-x) = 0 \\text{ at } x = 0,\\ x = k, \\text{ and } y \\ge 0 \\text{ for } 0 \\le x \\le k",
+     "mark": "1 mark: finds the intercepts $x = 0$ and $x = k$"
+    },
+    {
+     "tex": "\\int_0^k (kx^2-x^3)\\,dx = \\left[\\frac{kx^3}{3}-\\frac{x^4}{4}\\right]_0^k = \\frac{k^4}{12}",
+     "mark": "1 mark: area in terms of $k$"
+    },
+    {
+     "tex": "\\frac{k^4}{12} = 108 \\Rightarrow k^4 = 1296 \\Rightarrow k = 6 \\quad (k>0)",
+     "mark": "1 mark: $k = 6$"
+    }
+   ],
+   "verify": [
+    "simplify(integrate(k*x**2-x**3,(x,0,k)) - k**4/12) == 0",
+    "integrate(6*x**2-x**3,(x,0,6)) == 108"
+   ]
+  },
+  "show-that": {
+   "move": "show-that",
+   "stem": "The curve $y = 2\\cos x - 1$ crosses the $x$-axis at $x = \\frac{\\pi}{3}$ in the interval $0 \\le x \\le \\frac{\\pi}{2}$. Show that the total area of the regions bounded by the curve, the $x$-axis and the lines $x = 0$ and $x = \\frac{\\pi}{2}$ is $2\\sqrt{3} - 2 - \\frac{\\pi}{6}$.",
+   "marks": 3,
+   "answerLines": 9,
+   "tags": {
+    "difficulty": "medium",
+    "demand": "reasoning",
+    "move": "show-that",
+    "setting": "pure"
+   },
+   "uses": [
+    "integral of cos x",
+    "area below the x-axis",
+    "splitting at an x-intercept",
+    "exact trigonometric values"
+   ],
+   "outcomes": [
+    "MAV-12-05"
+   ],
+   "expectFlag": false,
+   "answerTex": "A = 2\\sqrt{3} - 2 - \\frac{\\pi}{6}",
+   "solution": [
+    {
+     "tex": "\\int_0^{\\pi/3}(2\\cos x-1)\\,dx = \\left[2\\sin x - x\\right]_0^{\\pi/3} = \\sqrt{3} - \\frac{\\pi}{3}",
+     "mark": "1 mark: correct primitive $2\\sin x - x$"
+    },
+    {
+     "tex": "\\int_{\\pi/3}^{\\pi/2}(2\\cos x-1)\\,dx = \\left(2-\\frac{\\pi}{2}\\right)-\\left(\\sqrt{3}-\\frac{\\pi}{3}\\right) = 2-\\sqrt{3}-\\frac{\\pi}{6} < 0",
+     "mark": "1 mark: both integrals evaluated"
+    },
+    {
+     "tex": "A = \\left(\\sqrt{3}-\\frac{\\pi}{3}\\right) - \\left(2-\\sqrt{3}-\\frac{\\pi}{6}\\right) = 2\\sqrt{3}-2-\\frac{\\pi}{6}",
+     "mark": "1 mark: subtracts the negative part to reach the printed result"
+    }
+   ],
+   "verify": [
+    "simplify(integrate(2*cos(x)-1,(x,0,pi/3)) - (sqrt(3) - pi/3)) == 0",
+    "simplify(integrate(2*cos(x)-1,(x,0,pi/3)) - integrate(2*cos(x)-1,(x,pi/3,pi/2)) - (2*sqrt(3) - 2 - pi/6)) == 0"
+   ]
+  },
+  "context": {
+   "move": "context",
+   "stem": "Water is pumped into an empty tank. The rate of flow is $R = 30e^{-0.1t}$ litres per minute, where $t$ is the time in minutes after the pump starts. Find the volume of water in the tank after 10 minutes, correct to the nearest litre.",
+   "marks": 2,
+   "answerLines": 5,
+   "tags": {
+    "difficulty": "medium",
+    "demand": "routine",
+    "move": "context",
+    "setting": "context",
+    "answer": "rounded"
+   },
+   "uses": [
+    "integrating a rate",
+    "integral of exponential",
+    "definite integral"
+   ],
+   "outcomes": [
+    "MAV-12-05"
+   ],
+   "expectFlag": false,
+   "answerTex": "190 \\text{ litres}",
+   "solution": [
+    {
+     "tex": "V = \\int_0^{10} 30e^{-0.1t}\\,dt = \\left[-300e^{-0.1t}\\right]_0^{10}",
+     "mark": "1 mark: correct integral and primitive"
+    },
+    {
+     "tex": "V = 300\\left(1-e^{-1}\\right) \\approx 190 \\text{ litres}",
+     "mark": "1 mark: 190 litres"
+    }
+   ],
+   "verify": [
+    "simplify(integrate(30*exp(-t/10),(t,0,10)) - 300*(1-exp(-1))) == 0",
+    "round(float(300*(1-exp(-1)))) == 190"
+   ]
+  },
+  "graph": {
+   "move": "graph",
+   "stem": "The diagram shows the curve $y = \\sqrt{x-1}$. The region bounded by the curve, the $x$-axis, the $y$-axis and the line $y = 2$ is shaded.",
+   "parts": [
+    {
+     "label": "(a)",
+     "text": "By integrating with respect to $y$, find the area of the shaded region.",
+     "marks": 2
+    },
+    {
+     "label": "(b)",
+     "text": "Hence find the value of $\\int_1^5 \\sqrt{x-1}\\,dx$.",
+     "marks": 1
+    }
+   ],
+   "marks": 3,
+   "answerLines": 8,
+   "diagram": "diagrams/graph.svg",
+   "tags": {
+    "difficulty": "medium",
+    "demand": "reasoning",
+    "move": "graph",
+    "setting": "pure",
+    "answer": "exact"
+   },
+   "uses": [
+    "area between curve and y-axis",
+    "integrating with respect to y",
+    "area of a rectangle"
+   ],
+   "outcomes": [
+    "MAV-12-05"
+   ],
+   "expectFlag": false,
+   "answerTex": "\\text{(a) } \\frac{14}{3} \\qquad \\text{(b) } \\frac{16}{3}",
+   "solution": [
+    {
+     "tex": "y = \\sqrt{x-1} \\Rightarrow x = y^2 + 1",
+     "mark": "1 mark: writes $x$ in terms of $y$"
+    },
+    {
+     "tex": "\\int_0^2 (y^2+1)\\,dy = \\left[\\frac{y^3}{3}+y\\right]_0^2 = \\frac{14}{3}",
+     "mark": "1 mark: shaded area $\\frac{14}{3}$"
+    },
+    {
+     "tex": "\\int_1^5\\sqrt{x-1}\\,dx = 5\\times 2 - \\frac{14}{3} = \\frac{16}{3}",
+     "mark": "1 mark: rectangle minus shaded area"
+    }
+   ],
+   "verify": [
+    "integrate(t**2+1,(t,0,2)) == Rational(14,3)",
+    "10 - Rational(14,3) == Rational(16,3)",
+    "simplify(integrate(sqrt(x-1),(x,1,5)) - Rational(16,3)) == 0"
+   ]
+  },
+  "explain": {
+   "move": "explain",
+   "stem": "Consider the integral $\\int_1^5 \\frac{1}{x}\\,dx$.",
+   "parts": [
+    {
+     "label": "(a)",
+     "text": "Use the trapezoidal rule with 4 subintervals to estimate the integral. Give your answer as an exact fraction.",
+     "marks": 2
+    },
+    {
+     "label": "(b)",
+     "text": "Explain why your estimate is greater than $\\ln 5$.",
+     "marks": 1
+    }
+   ],
+   "marks": 3,
+   "answerLines": 8,
+   "tags": {
+    "difficulty": "medium",
+    "demand": "reasoning",
+    "move": "explain",
+    "setting": "pure"
+   },
+   "uses": [
+    "trapezoidal rule",
+    "concavity",
+    "integral of 1/x"
+   ],
+   "outcomes": [
+    "MAV-12-05"
+   ],
+   "expectFlag": false,
+   "answerTex": "\\text{(a) } \\frac{101}{60} \\qquad \\text{(b) the curve is concave up, so each chord lies above it}",
+   "solution": [
+    {
+     "tex": "h = 1:\\quad \\frac{1}{2}\\left[1 + 2\\left(\\frac12+\\frac13+\\frac14\\right)+\\frac15\\right]",
+     "mark": "1 mark: correct function values in the rule"
+    },
+    {
+     "tex": "= \\frac{1}{2}\\times\\frac{101}{30} = \\frac{101}{60}",
+     "mark": "1 mark: $\\frac{101}{60}$"
+    },
+    {
+     "tex": "\\int_1^5\\frac{dx}{x} = \\ln 5, \\text{ and } y'' = \\frac{2}{x^3} > 0, \\text{ so each chord lies above the curve: an overestimate}",
+     "mark": "1 mark: concave up with the exact value $\\ln 5$"
+    }
+   ],
+   "verify": [
+    "Rational(1,2)*(1 + 2*(Rational(1,2)+Rational(1,3)+Rational(1,4)) + Rational(1,5)) == Rational(101,60)",
+    "simplify(integrate(1/x,(x,1,5)) - log(5)) == 0",
+    "simplify(diff(1/x,x,2) - 2/x**3) == 0",
+    "bool(Rational(101,60) > log(5))"
+   ]
+  },
+  "multiple-choice": {
+   "move": "multiple-choice",
+   "stem": "What is the value of $\\int_{-2}^{2}\\left(x^3 + 3x^2\\right)dx$?",
+   "parts": [
+    {
+     "label": "A",
+     "text": "$0$"
+    },
+    {
+     "label": "B",
+     "text": "$8$"
+    },
+    {
+     "label": "C",
+     "text": "$16$"
+    },
+    {
+     "label": "D",
+     "text": "$24$"
+    }
+   ],
+   "marks": 1,
+   "answerLines": 0,
+   "tags": {
+    "difficulty": "medium",
+    "demand": "reasoning",
+    "move": "multiple-choice",
+    "setting": "pure",
+    "answer": "exact"
+   },
+   "uses": [
+    "odd and even functions",
+    "symmetry in integrals",
+    "definite integral"
+   ],
+   "outcomes": [
+    "MAV-12-05"
+   ],
+   "expectFlag": false,
+   "answerTex": "\\text{C}",
+   "solution": [
+    {
+     "tex": "\\int_{-2}^{2}x^3\\,dx = 0 \\text{ since } x^3 \\text{ is odd}",
+     "mark": ""
+    },
+    {
+     "tex": "\\int_{-2}^{2}3x^2\\,dx = 2\\int_0^2 3x^2\\,dx = 2\\left[x^3\\right]_0^2 = 16",
+     "mark": "1 mark: C. A treats the whole integrand as odd; B forgets to double; D treats $x^3$ as even."
+    }
+   ],
+   "verify": [
+    "integrate(x**3+3*x**2,(x,-2,2)) == 16",
+    "integrate(x**3,(x,-2,2)) == 0",
+    "2*(integrate(x**3,(x,0,2)) + integrate(3*x**2,(x,0,2))) == 24"
+   ]
+  },
+  "easier": {
+   "move": "easier",
+   "stem": "Find the area of the region bounded by the curve $y = 3x^2 + 2$, the $x$-axis and the lines $x = 1$ and $x = 3$.",
+   "marks": 2,
+   "answerLines": 5,
+   "tags": {
+    "difficulty": "easy",
+    "demand": "routine",
+    "move": "easier",
+    "setting": "pure",
+    "answer": "exact"
+   },
+   "uses": [
+    "area between curve and x-axis",
+    "definite integral"
+   ],
+   "outcomes": [
+    "MAV-12-05"
+   ],
+   "expectFlag": false,
+   "answerTex": "30 \\text{ square units}",
+   "solution": [
+    {
+     "tex": "A = \\int_1^3 (3x^2+2)\\,dx = \\left[x^3+2x\\right]_1^3",
+     "mark": "1 mark: correct primitive"
+    },
+    {
+     "tex": "A = (27+6)-(1+2) = 30",
+     "mark": "1 mark: 30"
+    }
+   ],
+   "verify": [
+    "integrate(3*x**2+2,(x,1,3)) == 30"
+   ]
+  },
+  "harder": {
+   "move": "harder",
+   "stem": "Find the area of the region enclosed by the parabola $y = 3x^2 - 12$ and the line $y = 3x + 6$.",
+   "marks": 3,
+   "answerLines": 9,
+   "tags": {
+    "difficulty": "hard",
+    "demand": "reasoning",
+    "move": "harder",
+    "setting": "pure",
+    "answer": "exact"
+   },
+   "uses": [
+    "the area between two curves",
+    "points of intersection",
+    "definite integral"
+   ],
+   "outcomes": [
+    "MAV-12-05"
+   ],
+   "expectFlag": true,
+   "answerTex": "\\frac{125}{2} \\text{ square units}",
+   "solution": [
+    {
+     "tex": "3x^2-12 = 3x+6 \\Rightarrow x^2-x-6=0 \\Rightarrow x=-2,\\ x=3",
+     "mark": "1 mark: points of intersection"
+    },
+    {
+     "tex": "A = \\int_{-2}^{3}\\left[(3x+6)-(3x^2-12)\\right]dx = \\int_{-2}^{3}(18+3x-3x^2)\\,dx",
+     "mark": "1 mark: correct integral, line minus parabola"
+    },
+    {
+     "tex": "A = \\left[18x+\\frac{3x^2}{2}-x^3\\right]_{-2}^{3} = \\frac{81}{2}-(-22) = \\frac{125}{2}",
+     "mark": "1 mark: $\\frac{125}{2}$"
+    }
+   ],
+   "verify": [
+    "sorted(solve(3*x**2-12-(3*x+6), x)) == [-2, 3]",
+    "integrate((3*x+6)-(3*x**2-12),(x,-2,3)) == Rational(125,2)"
+   ]
+  }
+ },
+ "greyed": {
+  "hence": "A hence part needs a derivative found in an earlier part, which belongs to the Differential calculus family.",
+  "decide": "The area has a single value, so there is no choice between options or models for the student to judge.",
+  "prove": "An area is evaluated rather than proved, and the show-that version already covers the reasoning.",
+  "combine": "Combining with another topic would take the question outside the single Integral calculus topic this seat is set for."
+ },
+ "ghost": {
+  "stem": "A student was asked to find the area of the region bounded by the curve $y = 6\\sin 2x$, the $x$-axis and the lines $x = 0$ and $x = \\frac{\\pi}{3}$. Their working is shown.",
+  "marks": 3,
+  "lines": [
+   {
+    "tex": "A = \\int_0^{\\pi/3} 6\\sin 2x\\,dx"
+   },
+   {
+    "tex": "= \\left[3\\cos 2x\\right]_0^{\\pi/3}"
+   },
+   {
+    "tex": "= 3\\cos\\frac{2\\pi}{3} - 3\\cos 0"
+   },
+   {
+    "tex": "= -\\frac{3}{2} - 3"
+   },
+   {
+    "tex": "= -\\frac{9}{2}"
+   }
+  ],
+  "badLine": 1,
+  "errorName": "integrating $\\sin$ to $\\cos$",
+  "wrongCircleNote": "That line follows correctly from the one above it.",
+  "criteria": [
+   {
+    "marks": 3,
+    "text": "Provides correct solution"
+   },
+   {
+    "marks": 2,
+    "text": "Finds a correct primitive, or equivalent merit"
+   },
+   {
+    "marks": 1,
+    "text": "Writes a correct definite integral for the area, or equivalent merit"
+   }
+  ],
+  "awarded": 1,
+  "markerNote": "The primitive mark and the answer mark are lost because $\\sin 2x$ was integrated to $+\\cos 2x$ instead of $-\\cos 2x$, which gives a negative area.",
+  "fix": [
+   {
+    "line": 1,
+    "tex": "= \\left[-3\\cos 2x\\right]_0^{\\pi/3}"
+   },
+   {
+    "line": 2,
+    "tex": "= -3\\cos\\frac{2\\pi}{3} + 3\\cos 0"
+   },
+   {
+    "line": 3,
+    "tex": "= \\frac{3}{2} + 3"
+   },
+   {
+    "line": 4,
+    "tex": "= \\frac{9}{2}"
+   }
+  ],
+  "verify": [
+   "simplify(integrate(6*sin(2*x),(x,0,pi/3)) - Rational(9,2)) == 0",
+   "simplify(3*cos(2*pi/3) - 3*cos(0) + Rational(9,2)) == 0",
+   "simplify(diff(-3*cos(2*x),x) - 6*sin(2*x)) == 0"
+  ]
+ },
+ "plant": {
+  "stem": "Find the area of the region bounded by the curve $y = 3x^2 - 12$, the $x$-axis and the lines $x = -1$ and $x = 3$.",
+  "marks": 3,
+  "lines": [
+   {
+    "tex": "3x^2 - 12 = 0 \\Rightarrow x = \\pm 2, \\text{ so split the integral at } x = 2",
+    "mark": "1 mark: splits the integral at $x = 2$"
+   },
+   {
+    "tex": "\\int_{-1}^{2}(3x^2-12)\\,dx = \\left[x^3-12x\\right]_{-1}^{2}",
+    "mark": ""
+   },
+   {
+    "tex": "= (8-24) - (-1+12) = -27",
+    "mark": "1 mark: one correct integral"
+   },
+   {
+    "tex": "\\int_{2}^{3}(3x^2-12)\\,dx = \\left[x^3-12x\\right]_{2}^{3} = (27-36)-(8-24) = 7",
+    "mark": ""
+   },
+   {
+    "tex": "A = |-27| + 7",
+    "mark": ""
+   },
+   {
+    "tex": "A = 34",
+    "mark": "1 mark: correct area"
+   }
+  ],
+  "finalLine": 5,
+  "options": [
+   {
+    "line": 2,
+    "errorName": "forgetting brackets when substituting negative limits",
+    "brokenTex": "= (8-24) - (-1-12) = -3",
+    "followOn": [
+     {
+      "line": 4,
+      "tex": "A = |-3| + 7"
+     },
+     {
+      "line": 5,
+      "tex": "A = 10"
+     }
+    ],
+    "finals": [
+     "A = 4",
+     "A = 10",
+     "A = 20",
+     "A = 34"
+    ],
+    "finalsCorrect": 1,
+    "markerQuote": "$-12(-1) = +12$. Put brackets around the $-1$ when you substitute.",
+    "awarded": 2,
+    "markerNote": "The answer mark is lost because $-12(-1)$ was written as $-12$, but the split and the second integral are correct.",
+    "verify": [
+     "(8-24) - (-1-12) == -3",
+     "abs(-3) + 7 == 10"
+    ]
+   },
+   {
+    "line": 4,
+    "errorName": "Treating a signed integral as an area (and the reverse)",
+    "brokenTex": "A = -27 + 7",
+    "followOn": [
+     {
+      "line": 5,
+      "tex": "A = -20"
+     }
+    ],
+    "finals": [
+     "A = -20",
+     "A = 20",
+     "A = 27",
+     "A = 34"
+    ],
+    "finalsCorrect": 0,
+    "markerQuote": "An area cannot be negative. The part below the axis counts as $27$, not $-27$.",
+    "awarded": 2,
+    "markerNote": "The answer mark is lost because the signed values were added, which gives the value of the integral and not the area.",
+    "verify": [
+     "integrate(3*x**2-12,(x,-1,3)) == -20",
+     "-27 + 7 == -20"
+    ]
+   },
+   {
+    "line": 0,
+    "errorName": "not splitting the integral where the curve crosses the axis",
+    "brokenTex": "A = \\left|\\int_{-1}^{3}(3x^2-12)\\,dx\\right|",
+    "followOn": [
+     {
+      "line": 1,
+      "tex": "\\int_{-1}^{3}(3x^2-12)\\,dx = \\left[x^3-12x\\right]_{-1}^{3}"
+     },
+     {
+      "line": 2,
+      "tex": "= (27-36) - (-1+12) = -20"
+     },
+     {
+      "line": 3,
+      "tex": "\\text{The value is negative, so take the absolute value}"
+     },
+     {
+      "line": 4,
+      "tex": "A = |-20|"
+     },
+     {
+      "line": 5,
+      "tex": "A = 20"
+     }
+    ],
+    "finals": [
+     "A = -20",
+     "A = 20",
+     "A = 27",
+     "A = 34"
+    ],
+    "finalsCorrect": 1,
+    "markerQuote": "The curve crosses the axis at $x = 2$. Find the two parts separately.",
+    "awarded": 1,
+    "markerNote": "Only the primitive earns a mark because the integral was not split at $x = 2$, so the parts above and below the axis cancelled.",
+    "verify": [
+     "abs(integrate(3*x**2-12,(x,-1,3))) == 20",
+     "(27-36) - (-1+12) == -20"
+    ]
+   }
+  ],
+  "criteria": [
+   {
+    "marks": 3,
+    "text": "Provides correct solution"
+   },
+   {
+    "marks": 2,
+    "text": "Splits at $x = 2$ and evaluates one integral correctly, or equivalent merit"
+   },
+   {
+    "marks": 1,
+    "text": "Splits the integral at $x = 2$, or finds a correct primitive, or equivalent merit"
+   }
+  ],
+  "verify": [
+   "integrate(3*x**2-12,(x,-1,2)) == -27",
+   "integrate(3*x**2-12,(x,2,3)) == 7",
+   "-integrate(3*x**2-12,(x,-1,2)) + integrate(3*x**2-12,(x,2,3)) == 34"
+  ]
+ }
+}

@@ -1,0 +1,748 @@
+{
+  "id": "adv-diffcalc",
+  "course": "advanced",
+  "courseName": "Mathematics Advanced",
+  "topic": "Differential calculus",
+  "outcome": "MAV-12-04",
+  "questionNumber": 7,
+  "moveOrder": [
+    "direct",
+    "reverse",
+    "parameter",
+    "show-that",
+    "context",
+    "graph",
+    "explain",
+    "error",
+    "multiple-choice",
+    "harder",
+    "easier",
+    "hence",
+    "decide",
+    "prove",
+    "combine"
+  ],
+  "base": {
+    "move": "direct",
+    "stem": "Differentiate $y=(x^2+1)e^{-x}$.",
+    "marks": 2,
+    "answerLines": 4,
+    "tags": {
+      "difficulty": "easy",
+      "demand": "routine",
+      "move": "direct",
+      "setting": "pure",
+      "answer": "exact"
+    },
+    "uses": [
+      "product rule",
+      "chain rule",
+      "exponential function"
+    ],
+    "outcomes": [
+      "MAV-12-04"
+    ],
+    "expectFlag": false,
+    "answerTex": "\\frac{dy}{dx}=-(x-1)^2e^{-x}",
+    "solution": [
+      {
+        "tex": "\\frac{dy}{dx}=2x\\cdot e^{-x}+(x^2+1)\\cdot\\left(-e^{-x}\\right)",
+        "mark": "1 mark: product rule set up, with the chain rule on $e^{-x}$"
+      },
+      {
+        "tex": "=e^{-x}\\left(2x-x^2-1\\right)"
+      },
+      {
+        "tex": "=-(x-1)^2e^{-x}",
+        "mark": "1 mark: correct derivative"
+      }
+    ],
+    "verify": [
+      "simplify(diff((x**2+1)*exp(-x), x) - (-(x-1)**2*exp(-x))) == 0",
+      "simplify(diff((x**2+1)*exp(-x), x) - (2*x*exp(-x) + (x**2+1)*(-exp(-x)))) == 0",
+      "expand(exp(-x)*(2*x - x**2 - 1) + (x-1)**2*exp(-x)) == 0"
+    ]
+  },
+  "versions": {
+    "reverse": {
+      "move": "reverse",
+      "stem": "The tangent to the curve $y=(x^2+1)e^{-x}$ at the point $P$ is horizontal. Find the exact coordinates of $P$.",
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "routine",
+        "move": "reverse",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "product rule",
+        "horizontal tangent",
+        "exponential function"
+      ],
+      "outcomes": [
+        "MAV-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "P=\\left(1,\\dfrac{2}{e}\\right)",
+      "solution": [
+        {
+          "tex": "\\frac{dy}{dx}=2xe^{-x}-(x^2+1)e^{-x}=-(x-1)^2e^{-x}",
+          "mark": "1 mark: finds the derivative"
+        },
+        {
+          "tex": "e^{-x}>0,\\ \\text{so}\\ \\frac{dy}{dx}=0\\ \\text{only when}\\ x=1",
+          "mark": "1 mark: solves $\\frac{dy}{dx}=0$"
+        },
+        {
+          "tex": "y=(1^2+1)e^{-1}=\\dfrac{2}{e},\\ \\text{so}\\ P=\\left(1,\\dfrac{2}{e}\\right)",
+          "mark": "1 mark: coordinates of $P$"
+        }
+      ],
+      "verify": [
+        "simplify(diff((x**2+1)*exp(-x), x) + (x-1)**2*exp(-x)) == 0",
+        "solve(diff((x**2+1)*exp(-x), x), x) == [1]",
+        "simplify(((x**2+1)*exp(-x)).subs(x, 1) - 2/E) == 0"
+      ]
+    },
+    "parameter": {
+      "move": "parameter",
+      "stem": "Consider the curve $y=(x^2+k)e^{-x}$, where $k$ is a constant. Find the value of $k$ for which the curve has exactly one point at which the tangent is horizontal.",
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "parameter",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "product rule",
+        "horizontal tangent",
+        "discriminant"
+      ],
+      "outcomes": [
+        "MAV-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "k=1",
+      "solution": [
+        {
+          "tex": "\\frac{dy}{dx}=2xe^{-x}-(x^2+k)e^{-x}=-e^{-x}\\left(x^2-2x+k\\right)",
+          "mark": "1 mark: finds the derivative"
+        },
+        {
+          "tex": "e^{-x}>0,\\ \\text{so}\\ \\frac{dy}{dx}=0\\ \\text{when}\\ x^2-2x+k=0",
+          "mark": "1 mark: reduces the condition to a quadratic"
+        },
+        {
+          "tex": "\\text{One solution:}\\ \\Delta=(-2)^2-4k=0,\\ \\text{so}\\ k=1",
+          "mark": "1 mark: $k=1$"
+        }
+      ],
+      "verify": [
+        "simplify(diff((x**2+k)*exp(-x), x) + exp(-x)*(x**2 - 2*x + k)) == 0",
+        "discriminant(x**2 - 2*x + k, x) == 4 - 4*k",
+        "solve(discriminant(x**2 - 2*x + k, x), k) == [1]",
+        "solve(diff((x**2+1)*exp(-x), x), x) == [1]",
+        "len(solve(diff((x**2+Rational(1,2))*exp(-x), x), x)) == 2",
+        "solveset(diff((x**2+2)*exp(-x), x), x, S.Reals) == S.EmptySet"
+      ]
+    },
+    "show-that": {
+      "move": "show-that",
+      "stem": "Consider the curve $y=(x^2+1)e^{-x}$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that $\\dfrac{dy}{dx}=-(x-1)^2e^{-x}$.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "Hence, find the equation of the tangent to the curve at the point where $x=2$. Give your answer in exact form.",
+          "marks": 2
+        }
+      ],
+      "marks": 4,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "routine",
+        "move": "show-that",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "product rule",
+        "chain rule",
+        "equation of a tangent"
+      ],
+      "outcomes": [
+        "MAV-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{(b)}\\ \\ y=\\dfrac{7-x}{e^2}",
+      "solution": [
+        {
+          "tex": "\\frac{dy}{dx}=2xe^{-x}-(x^2+1)e^{-x}=-e^{-x}\\left(x^2-2x+1\\right)",
+          "mark": "1 mark: product rule with the chain rule on $e^{-x}$"
+        },
+        {
+          "tex": "=-(x-1)^2e^{-x},\\ \\text{as required}",
+          "mark": "1 mark: reaches the printed result"
+        },
+        {
+          "tex": "\\text{At}\\ x=2:\\ y=5e^{-2},\\ \\frac{dy}{dx}=-(2-1)^2e^{-2}=-e^{-2}",
+          "mark": "1 mark: point and gradient"
+        },
+        {
+          "tex": "y-\\dfrac{5}{e^2}=-\\dfrac{1}{e^2}(x-2),\\ \\text{so}\\ y=\\dfrac{7-x}{e^2}",
+          "mark": "1 mark: equation of the tangent"
+        }
+      ],
+      "verify": [
+        "simplify(diff((x**2+1)*exp(-x), x) + (x-1)**2*exp(-x)) == 0",
+        "expand(x**2 - 2*x + 1 - (x-1)**2) == 0",
+        "simplify(((x**2+1)*exp(-x)).subs(x, 2) - 5/E**2) == 0",
+        "simplify(diff((x**2+1)*exp(-x), x).subs(x, 2) + 1/E**2) == 0",
+        "simplify(((x**2+1)*exp(-x)).subs(x, 2) + diff((x**2+1)*exp(-x), x).subs(x, 2)*(x - 2) - (7 - x)/E**2) == 0"
+      ]
+    },
+    "context": {
+      "move": "context",
+      "stem": "The height of a waterslide is modelled by $h=4(x^2+1)e^{-x}$, for $0\\le x\\le 6$, where $h$ metres is the height of the slide above the ground and $x$ metres is the horizontal distance from the top of the slide. Find the angle that the slide makes with the horizontal at the point where $x=3$. Give your answer to the nearest degree.",
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "routine",
+        "move": "context",
+        "setting": "context",
+        "answer": "rounded"
+      },
+      "uses": [
+        "product rule",
+        "gradient of a tangent",
+        "angle of inclination"
+      ],
+      "outcomes": [
+        "MAV-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "39^\\circ",
+      "solution": [
+        {
+          "tex": "\\frac{dh}{dx}=4\\left(2xe^{-x}-(x^2+1)e^{-x}\\right)=-4(x-1)^2e^{-x}",
+          "mark": "1 mark: finds the derivative"
+        },
+        {
+          "tex": "\\text{At}\\ x=3:\\ \\frac{dh}{dx}=-4(2)^2e^{-3}=-16e^{-3}\\approx-0.797",
+          "mark": "1 mark: gradient at $x=3$"
+        },
+        {
+          "tex": "\\tan\\theta=16e^{-3},\\ \\text{so}\\ \\theta\\approx38.5^\\circ\\approx39^\\circ",
+          "mark": "1 mark: angle to the nearest degree"
+        }
+      ],
+      "verify": [
+        "simplify(diff(4*(x**2+1)*exp(-x), x) + 4*(x-1)**2*exp(-x)) == 0",
+        "simplify(diff(4*(x**2+1)*exp(-x), x).subs(x, 3) + 16*exp(-3)) == 0",
+        "abs(float(16*exp(-3)) - 0.797) < 0.0005",
+        "abs(float(atan(16*exp(-3))*180/pi) - 38.5) < 0.05",
+        "round(float(atan(16*exp(-3))*180/pi)) == 39"
+      ]
+    },
+    "graph": {
+      "move": "graph",
+      "stem": "The diagram shows the curve $y=(x^2+1)e^{-x}$, which meets the $y$-axis at $A$. The tangent to the curve at $A$ meets the $x$-axis at $B$, and the normal to the curve at $A$ meets the $x$-axis at $C$. Find the area of triangle $ABC$.",
+      "marks": 3,
+      "answerLines": 6,
+      "diagram": "diagrams/graph.svg",
+      "tags": {
+        "difficulty": "medium",
+        "demand": "routine",
+        "move": "graph",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "product rule",
+        "equation of a tangent",
+        "equation of a normal"
+      ],
+      "outcomes": [
+        "MAV-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "1\\ \\text{square unit}",
+      "solution": [
+        {
+          "tex": "A=(0,1),\\quad \\frac{dy}{dx}=-(x-1)^2e^{-x}=-1\\ \\text{at}\\ x=0",
+          "mark": "1 mark: gradient at $A$"
+        },
+        {
+          "tex": "\\text{Tangent:}\\ y=1-x,\\ \\text{so}\\ B=(1,0)"
+        },
+        {
+          "tex": "\\text{Normal:}\\ y=1+x,\\ \\text{so}\\ C=(-1,0)",
+          "mark": "1 mark: finds $B$ and $C$"
+        },
+        {
+          "tex": "\\text{Area}=\\tfrac{1}{2}\\times BC\\times OA=\\tfrac{1}{2}\\times2\\times1=1\\ \\text{square unit}",
+          "mark": "1 mark: area"
+        }
+      ],
+      "verify": [
+        "((x**2+1)*exp(-x)).subs(x, 0) == 1",
+        "diff((x**2+1)*exp(-x), x).subs(x, 0) == -1",
+        "(-1)*1 == -1",
+        "solve(((x**2+1)*exp(-x)).subs(x, 0) + diff((x**2+1)*exp(-x), x).subs(x, 0)*x, x) == [1]",
+        "solve(((x**2+1)*exp(-x)).subs(x, 0) - x/diff((x**2+1)*exp(-x), x).subs(x, 0), x) == [-1]",
+        "abs(Polygon(Point(0, 1), Point(1, 0), Point(-1, 0)).area) == 1"
+      ]
+    },
+    "explain": {
+      "move": "explain",
+      "stem": "For the curve $y=(x^2+1)e^{-x}$, it is given that $\\dfrac{dy}{dx}=-(x-1)^2e^{-x}$. A student claims that the tangent at every point on the curve has a negative gradient. Is the student correct? Give a reason.",
+      "marks": 2,
+      "answerLines": 4,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "explain",
+        "setting": "pure"
+      },
+      "uses": [
+        "derivative",
+        "sign of the gradient",
+        "exponential function"
+      ],
+      "outcomes": [
+        "MAV-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{No: at}\\ x=1,\\ \\dfrac{dy}{dx}=0",
+      "solution": [
+        {
+          "tex": "(x-1)^2\\ge0,\\ e^{-x}>0,\\ \\text{so}\\ \\frac{dy}{dx}=-(x-1)^2e^{-x}\\le0",
+          "mark": "1 mark: uses the signs of $(x-1)^2$ and $e^{-x}$"
+        },
+        {
+          "tex": "\\frac{dy}{dx}=0\\ \\text{at}\\ x=1,\\ \\text{so the student is not correct}",
+          "mark": "1 mark: the decision, with the reason"
+        }
+      ],
+      "verify": [
+        "simplify(diff((x**2+1)*exp(-x), x) + (x-1)**2*exp(-x)) == 0",
+        "diff((x**2+1)*exp(-x), x).subs(x, 1) == 0",
+        "(-(Symbol('u', real=True) - 1)**2*exp(-Symbol('u', real=True))).is_nonpositive == True",
+        "all(diff((x**2+1)*exp(-x), x).subs(x, v) < 0 for v in [-3, -1, 0, Rational(1, 2), Rational(3, 2), 2, 5, 10])"
+      ]
+    },
+    "multiple-choice": {
+      "move": "multiple-choice",
+      "stem": "What is the derivative of $(x^2+1)e^{-x}$?",
+      "parts": [
+        {
+          "label": "A",
+          "text": "$(x+1)^2e^{-x}$",
+          "error": "Forgetting the chain rule factor"
+        },
+        {
+          "label": "B",
+          "text": "$(1+2x-x^2)e^{-x}$",
+          "error": "Brackets in the product and quotient rules"
+        },
+        {
+          "label": "C",
+          "text": "$-(x-1)^2e^{-x}$"
+        },
+        {
+          "label": "D",
+          "text": "$2xe^{-x}-x(x^2+1)e^{-x-1}$",
+          "error": "treating $e$ as a variable"
+        }
+      ],
+      "marks": 1,
+      "answerLines": 0,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "multiple-choice",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "product rule",
+        "chain rule"
+      ],
+      "outcomes": [
+        "MAV-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{C:}\\ \\ -(x-1)^2e^{-x}",
+      "solution": [
+        {
+          "tex": "2xe^{-x}-(x^2+1)e^{-x}=-(x-1)^2e^{-x},\\ \\text{so C}",
+          "mark": "1 mark: C"
+        },
+        {
+          "tex": "\\text{A: chain rule factor forgotten,}\\ \\tfrac{d}{dx}e^{-x}\\to e^{-x}"
+        },
+        {
+          "tex": "\\text{B: brackets dropped,}\\ -(x^2+1)\\to-x^2+1"
+        },
+        {
+          "tex": "\\text{D:}\\ e\\ \\text{treated as a variable,}\\ \\tfrac{d}{dx}e^{-x}\\to-x\\,e^{-x-1}"
+        }
+      ],
+      "verify": [
+        "simplify(diff((x**2+1)*exp(-x), x) + (x-1)**2*exp(-x)) == 0",
+        "simplify(2*x*exp(-x) + (x**2+1)*exp(-x) - (x+1)**2*exp(-x)) == 0",
+        "expand((2*x - x**2 + 1)*exp(-x) - (1 + 2*x - x**2)*exp(-x)) == 0",
+        "simplify(2*x*exp(-x) + (x**2+1)*(-x)*exp(-x-1) - (2*x*exp(-x) - x*(x**2+1)*exp(-x-1))) == 0",
+        "all(simplify(w - diff((x**2+1)*exp(-x), x)) != 0 for w in [(x+1)**2*exp(-x), (1 + 2*x - x**2)*exp(-x), 2*x*exp(-x) - x*(x**2+1)*exp(-x-1)])"
+      ]
+    },
+    "harder": {
+      "move": "harder",
+      "stem": "The height of a waterslide is modelled by $h=4(x^2+1)e^{-x}$, for $0\\le x\\le 6$, where $h$ metres is the height of the slide above the ground and $x$ metres is the horizontal distance from the top of the slide. A rider goes down the slide. At the instant the rider is 2 metres horizontally from the top, the rider's height is decreasing at 1.5 metres per second. Find the exact horizontal speed of the rider at that instant, in metres per second.",
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "harder",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "related rates",
+        "chain rule",
+        "product rule"
+      ],
+      "outcomes": [
+        "MAV-12-04"
+      ],
+      "expectFlag": true,
+      "answerTex": "\\frac{dx}{dt}=\\dfrac{3e^2}{8}\\ \\text{m/s}",
+      "solution": [
+        {
+          "tex": "\\frac{dh}{dx}=-4(x-1)^2e^{-x},\\ \\text{so at}\\ x=2,\\ \\frac{dh}{dx}=-4e^{-2}",
+          "mark": "1 mark: $\\frac{dh}{dx}$ at $x=2$"
+        },
+        {
+          "tex": "\\frac{dh}{dt}=\\frac{dh}{dx}\\cdot\\frac{dx}{dt}:\\quad -1.5=-4e^{-2}\\,\\frac{dx}{dt}",
+          "mark": "1 mark: links the two rates with the chain rule"
+        },
+        {
+          "tex": "\\frac{dx}{dt}=\\dfrac{1.5e^2}{4}=\\dfrac{3e^2}{8}\\approx2.77\\ \\text{m/s}",
+          "mark": "1 mark: horizontal speed"
+        }
+      ],
+      "verify": [
+        "simplify(diff(4*(x**2+1)*exp(-x), x).subs(x, 2) + 4*exp(-2)) == 0",
+        "simplify(Rational(-3, 2)/diff(4*(x**2+1)*exp(-x), x).subs(x, 2) - 3*exp(2)/8) == 0",
+        "simplify(Rational(3, 2)*exp(2)/4 - 3*exp(2)/8) == 0",
+        "abs(float(3*exp(2)/8) - 2.77) < 0.005"
+      ]
+    },
+    "easier": {
+      "move": "easier",
+      "stem": "Consider $y=(x^2+1)e^{-x}$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find $\\dfrac{d}{dx}\\left(e^{-x}\\right)$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Hence, use the product rule to find $\\dfrac{dy}{dx}$.",
+          "marks": 1
+        }
+      ],
+      "marks": 2,
+      "answerLines": 4,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "easier",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "product rule",
+        "chain rule",
+        "exponential function"
+      ],
+      "outcomes": [
+        "MAV-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{(a)}\\ -e^{-x}\\qquad\\text{(b)}\\ \\frac{dy}{dx}=2xe^{-x}-(x^2+1)e^{-x}",
+      "solution": [
+        {
+          "tex": "\\frac{d}{dx}\\left(e^{-x}\\right)=-e^{-x}",
+          "mark": "1 mark: (a)"
+        },
+        {
+          "tex": "\\frac{dy}{dx}=2x\\cdot e^{-x}+(x^2+1)\\cdot\\left(-e^{-x}\\right)",
+          "mark": "1 mark: (b), the product rule"
+        },
+        {
+          "tex": "=2xe^{-x}-(x^2+1)e^{-x}"
+        }
+      ],
+      "verify": [
+        "diff(exp(-x), x) == -exp(-x)",
+        "simplify(diff((x**2+1)*exp(-x), x) - (2*x*exp(-x) - (x**2+1)*exp(-x))) == 0"
+      ]
+    }
+  },
+  "greyed": {
+    "hence": "The show-that version already hands its derivative to a Hence part, so a separate hence version would only repeat it.",
+    "decide": "Compare-and-decide questions weigh two real options, as in finance or statistics, and one curve gives nothing to choose between.",
+    "prove": "The 2024 proofs are general results such as the derivative of $\\ln x$, and there is nothing general to prove about this one curve.",
+    "combine": "This is a one-topic test on Differential calculus, so a question that joins a second topic belongs on a mixed paper."
+  },
+  "ghost": {
+    "stem": "A student was asked to find the equation of the tangent to the curve $y=x\\,2^x$ at the point where $x=1$. Their working is shown.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "u=x,\\quad v=2^x"
+      },
+      {
+        "tex": "u'=1,\\quad v'=2^x"
+      },
+      {
+        "tex": "\\frac{dy}{dx}=1\\cdot2^x+x\\cdot2^x"
+      },
+      {
+        "tex": "\\text{At}\\ x=1:\\ y=2,\\ \\frac{dy}{dx}=2+2=4"
+      },
+      {
+        "tex": "y-2=4(x-1)"
+      },
+      {
+        "tex": "y=4x-2"
+      }
+    ],
+    "badLine": 1,
+    "errorName": "the derivative of $a^x$ without $\\ln a$",
+    "wrongCircleNote": "That line follows correctly from the one above it.",
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Finds the gradient of the tangent at $x=1$, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Attempts to use the product rule, or equivalent merit"
+      }
+    ],
+    "awarded": 1,
+    "markerNote": "The product rule is set up, so 1 mark; the gradient mark is lost because $\\frac{d}{dx}\\left(2^x\\right)=2^x\\ln 2$, so the gradient is $2+2\\ln 2$, not 4.",
+    "fix": [
+      {
+        "line": 1,
+        "tex": "u'=1,\\quad v'=2^x\\ln 2"
+      },
+      {
+        "line": 2,
+        "tex": "\\frac{dy}{dx}=1\\cdot2^x+x\\cdot2^x\\ln 2"
+      },
+      {
+        "line": 3,
+        "tex": "\\text{At}\\ x=1:\\ y=2,\\ \\frac{dy}{dx}=2+2\\ln 2"
+      },
+      {
+        "line": 4,
+        "tex": "y-2=(2+2\\ln 2)(x-1)"
+      },
+      {
+        "line": 5,
+        "tex": "y=(2+2\\ln 2)x-2\\ln 2"
+      }
+    ],
+    "verify": [
+      "diff(2**x, x) == 2**x*log(2)",
+      "simplify(diff(x*2**x, x) - (2**x + x*2**x*log(2))) == 0",
+      "(x*2**x).subs(x, 1) == 2",
+      "simplify(diff(x*2**x, x).subs(x, 1) - (2 + 2*log(2))) == 0",
+      "expand((x*2**x).subs(x, 1) + diff(x*2**x, x).subs(x, 1)*(x - 1) - ((2 + 2*log(2))*x - 2*log(2))) == 0",
+      "diff(2**x, x) - 2**x != 0",
+      "(1*2**x + x*2**x).subs(x, 1) == 4",
+      "expand(2 + 4*(x - 1) - (4*x - 2)) == 0",
+      "simplify(((2 + 2*log(2))*x - 2*log(2)) - (4*x - 2)) != 0"
+    ]
+  },
+  "plant": {
+    "stem": "Find the equation of the tangent to the curve $y=(3-x)e^{2x}$ at the point where $x=1$.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "\\frac{dy}{dx}=-1\\cdot e^{2x}+(3-x)\\cdot2e^{2x}",
+        "mark": "1 mark: product rule with the chain rule on $e^{2x}$"
+      },
+      {
+        "tex": "\\frac{dy}{dx}=e^{2x}(-1+6-2x)=e^{2x}(5-2x)"
+      },
+      {
+        "tex": "\\text{At}\\ x=1:\\ \\frac{dy}{dx}=3e^2,\\ y=2e^2",
+        "mark": "1 mark: gradient at $x=1$"
+      },
+      {
+        "tex": "y-2e^2=3e^2(x-1)"
+      },
+      {
+        "tex": "y=3e^2x-e^2",
+        "mark": "1 mark: equation of the tangent"
+      }
+    ],
+    "finalLine": 4,
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Finds the gradient of the tangent at $x=1$, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Attempts to use the product rule, or equivalent merit"
+      }
+    ],
+    "options": [
+      {
+        "line": 0,
+        "errorName": "Forgetting the chain rule factor",
+        "brokenTex": "\\frac{dy}{dx}=-1\\cdot e^{2x}+(3-x)\\cdot e^{2x}",
+        "followOn": [
+          {
+            "line": 1,
+            "tex": "\\frac{dy}{dx}=e^{2x}(-1+3-x)=e^{2x}(2-x)"
+          },
+          {
+            "line": 2,
+            "tex": "\\text{At}\\ x=1:\\ \\frac{dy}{dx}=e^2,\\ y=2e^2"
+          },
+          {
+            "line": 3,
+            "tex": "y-2e^2=e^2(x-1)"
+          },
+          {
+            "line": 4,
+            "tex": "y=e^2x+e^2"
+          }
+        ],
+        "finals": [
+          "y=e^2x-e^2",
+          "y=e^2x+e^2",
+          "y=2e^2x",
+          "y=e^2x+3e^2"
+        ],
+        "finalsCorrect": 1,
+        "markerQuote": "$\\frac{d}{dx}e^{2x}=2e^{2x}$: the chain rule factor 2 is missing",
+        "awarded": 1,
+        "markerNote": "The product rule is set up, so 1 mark; the gradient mark is lost because $\\frac{d}{dx}e^{2x}$ lost its factor 2, giving $e^2$ instead of $3e^2$.",
+        "verify": [
+          "simplify(diff((3 - x)*exp(2*x), x) - exp(2*x)*(5 - 2*x)) == 0",
+          "simplify(diff((3 - x)*exp(2*x), x).subs(x, 1) - 3*exp(2)) == 0",
+          "simplify(((3 - x)*exp(2*x)).subs(x, 1) - 2*exp(2)) == 0",
+          "expand(((3 - x)*exp(2*x)).subs(x, 1) + diff((3 - x)*exp(2*x), x).subs(x, 1)*(x - 1) - (3*exp(2)*x - exp(2))) == 0",
+          "simplify(-exp(2*x) + (3 - x)*exp(2*x) - exp(2*x)*(2 - x)) == 0",
+          "(exp(2*x)*(2 - x)).subs(x, 1) == exp(2)",
+          "expand(2*exp(2) + exp(2)*(x - 1) - (exp(2)*x + exp(2))) == 0",
+          "simplify((exp(2)*x + exp(2)) - (3*exp(2)*x - exp(2))) != 0"
+        ]
+      },
+      {
+        "line": 1,
+        "errorName": "Brackets in the product and quotient rules",
+        "brokenTex": "\\frac{dy}{dx}=e^{2x}(-1+6-x)=e^{2x}(5-x)",
+        "followOn": [
+          {
+            "line": 2,
+            "tex": "\\text{At}\\ x=1:\\ \\frac{dy}{dx}=4e^2,\\ y=2e^2"
+          },
+          {
+            "line": 3,
+            "tex": "y-2e^2=4e^2(x-1)"
+          },
+          {
+            "line": 4,
+            "tex": "y=4e^2x-2e^2"
+          }
+        ],
+        "finals": [
+          "y=4e^2x+2e^2",
+          "y=5e^2x-3e^2",
+          "y=4e^2x-2e^2",
+          "y=4e^2x-6e^2"
+        ],
+        "finalsCorrect": 2,
+        "markerQuote": "$2(3-x)=6-2x$, not $6-x$",
+        "awarded": 1,
+        "markerNote": "The product rule line is right, so 1 mark; $2(3-x)$ was expanded as $6-x$, so the gradient is $4e^2$ instead of $3e^2$ and the second mark is lost.",
+        "verify": [
+          "simplify(diff((3 - x)*exp(2*x), x) - exp(2*x)*(5 - 2*x)) == 0",
+          "simplify(diff((3 - x)*exp(2*x), x).subs(x, 1) - 3*exp(2)) == 0",
+          "simplify(((3 - x)*exp(2*x)).subs(x, 1) - 2*exp(2)) == 0",
+          "expand(((3 - x)*exp(2*x)).subs(x, 1) + diff((3 - x)*exp(2*x), x).subs(x, 1)*(x - 1) - (3*exp(2)*x - exp(2))) == 0",
+          "expand(-1 + 2*(3 - x)) == 5 - 2*x",
+          "expand(-1 + (6 - x)) == 5 - x",
+          "(exp(2*x)*(5 - x)).subs(x, 1) == 4*exp(2)",
+          "expand(2*exp(2) + 4*exp(2)*(x - 1) - (4*exp(2)*x - 2*exp(2))) == 0",
+          "simplify((4*exp(2)*x - 2*exp(2)) - (3*exp(2)*x - exp(2))) != 0"
+        ]
+      },
+      {
+        "line": 3,
+        "errorName": "Equating a derivative to a function value when setting tangent conditions",
+        "brokenTex": "y-2e^2=2e^2(x-1)",
+        "followOn": [
+          {
+            "line": 4,
+            "tex": "y=2e^2x"
+          }
+        ],
+        "finals": [
+          "y=2e^2x+e^2",
+          "y=2e^2x",
+          "y=3e^2x-2e^2",
+          "y=2e^2x-4e^2"
+        ],
+        "finalsCorrect": 1,
+        "markerQuote": "The gradient is $3e^2$; $2e^2$ is the $y$-value",
+        "awarded": 2,
+        "markerNote": "The derivative and the gradient $3e^2$ are right, so 2 marks; the tangent uses the function value $2e^2$ as its gradient, so the last mark is lost.",
+        "verify": [
+          "simplify(diff((3 - x)*exp(2*x), x) - exp(2*x)*(5 - 2*x)) == 0",
+          "simplify(diff((3 - x)*exp(2*x), x).subs(x, 1) - 3*exp(2)) == 0",
+          "simplify(((3 - x)*exp(2*x)).subs(x, 1) - 2*exp(2)) == 0",
+          "expand(((3 - x)*exp(2*x)).subs(x, 1) + diff((3 - x)*exp(2*x), x).subs(x, 1)*(x - 1) - (3*exp(2)*x - exp(2))) == 0",
+          "((3 - x)*exp(2*x)).subs(x, 1) == 2*exp(2)",
+          "expand(2*exp(2) + 2*exp(2)*(x - 1) - 2*exp(2)*x) == 0",
+          "simplify(2*exp(2)*x - (3*exp(2)*x - exp(2))) != 0"
+        ]
+      }
+    ],
+    "verify": [
+      "simplify(diff((3 - x)*exp(2*x), x) - exp(2*x)*(5 - 2*x)) == 0",
+      "simplify(diff((3 - x)*exp(2*x), x).subs(x, 1) - 3*exp(2)) == 0",
+      "simplify(((3 - x)*exp(2*x)).subs(x, 1) - 2*exp(2)) == 0",
+      "expand(((3 - x)*exp(2*x)).subs(x, 1) + diff((3 - x)*exp(2*x), x).subs(x, 1)*(x - 1) - (3*exp(2)*x - exp(2))) == 0"
+    ]
+  }
+}

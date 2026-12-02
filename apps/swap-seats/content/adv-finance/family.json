@@ -1,0 +1,817 @@
+{
+  "id": "adv-finance",
+  "course": "advanced",
+  "courseName": "Mathematics Advanced",
+  "topic": "Financial mathematics",
+  "outcome": "MAV-12-08",
+  "questionNumber": 7,
+  "moveOrder": [
+    "direct",
+    "reverse",
+    "parameter",
+    "show-that",
+    "context",
+    "graph",
+    "explain",
+    "error",
+    "multiple-choice",
+    "harder",
+    "easier",
+    "hence",
+    "decide",
+    "prove",
+    "combine"
+  ],
+  "base": {
+    "move": "direct",
+    "stem": "Mai borrows \\$36 000 to buy a car. Interest of 0.5% per month is charged on the amount owing at the end of each month, and Mai then makes a repayment of \\$680. Let $A_n$ be the amount owing, in dollars, immediately after the $n$th repayment.",
+    "parts": [
+      {
+        "label": "(a)",
+        "text": "Find $A_1$.",
+        "marks": 1
+      },
+      {
+        "label": "(b)",
+        "text": "Use the sum of a geometric sequence to find the amount owing immediately after the 24th repayment, correct to the nearest cent.",
+        "marks": 2
+      },
+      {
+        "label": "(c)",
+        "text": "How many full repayments of \\$680 will Mai make?",
+        "marks": 2
+      }
+    ],
+    "marks": 5,
+    "answerLines": 14,
+    "tags": {
+      "difficulty": "medium",
+      "demand": "routine",
+      "move": "direct",
+      "setting": "context",
+      "answer": "rounded"
+    },
+    "uses": [
+      "reducing balance loan",
+      "geometric series sum",
+      "logarithms",
+      "integer decision"
+    ],
+    "outcomes": [
+      "MAV-12-08"
+    ],
+    "expectFlag": false,
+    "answerTex": "A_1 = \\$35\\,500,\\quad A_{24} \\approx \\$23\\,284.02,\\quad 61 \\text{ full repayments}",
+    "solution": [
+      {
+        "tex": "A_1 = 36\\,000(1.005) - 680 = 35\\,500",
+        "mark": "1 mark: (a) adds the interest, then subtracts the repayment"
+      },
+      {
+        "tex": "A_{24} = 36\\,000(1.005)^{24} - 680(1 + 1.005 + \\dots + 1.005^{23})",
+        "mark": "1 mark: (b) lump sum minus a geometric series with 24 terms"
+      },
+      {
+        "tex": "A_{24} = 36\\,000(1.005)^{24} - 680 \\cdot \\dfrac{1.005^{24} - 1}{0.005} \\approx \\$23\\,284.02",
+        "mark": "1 mark: (b) applies the sum formula and evaluates"
+      },
+      {
+        "tex": "A_n = 136\\,000 - 100\\,000(1.005)^n = 0 \\Rightarrow n = \\dfrac{\\ln 1.36}{\\ln 1.005} \\approx 61.65",
+        "mark": "1 mark: (c) solves $A_n = 0$ using logarithms"
+      },
+      {
+        "tex": "\\text{Mai makes } 61 \\text{ full repayments (then one smaller repayment)}",
+        "mark": "1 mark: (c) takes the number of full repayments"
+      }
+    ],
+    "verify": [
+      "36000*Rational(201,200) - 680 == 35500",
+      "abs(36000*1.005**24 - 680*(1.005**24 - 1)/0.005 - 23284.02) < 0.01",
+      "floor(log(1.36)/log(1.005)) == 61"
+    ]
+  },
+  "versions": {
+    "reverse": {
+      "move": "reverse",
+      "stem": "Mai borrows \\$36 000. Interest of 0.5% per month is charged on the amount owing at the end of each month, and Mai then makes a repayment of $M$ dollars. Immediately after her second repayment, Mai owes \\$34 997.50. Find the value of $M$.",
+      "marks": 2,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "reverse",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "reducing balance loan",
+        "balance term by term",
+        "solving a linear equation"
+      ],
+      "outcomes": [
+        "MAV-12-08"
+      ],
+      "expectFlag": false,
+      "answerTex": "M = 680",
+      "solution": [
+        {
+          "tex": "A_2 = 36\\,000(1.005)^2 - M(1.005) - M = 34\\,997.50",
+          "mark": "1 mark: writes the amount owing after two repayments in terms of $M$"
+        },
+        {
+          "tex": "2.005M = 36\\,360.90 - 34\\,997.50 = 1363.40 \\Rightarrow M = 680",
+          "mark": "1 mark: solves for $M$"
+        }
+      ],
+      "verify": [
+        "solve(36000*Rational(201,200)**2 - m*(Rational(201,200) + 1) - Rational(69995,2), m) == [680]"
+      ]
+    },
+    "parameter": {
+      "move": "parameter",
+      "stem": "Mai borrows \\$36 000. Interest of 0.5% per month is charged on the amount owing at the end of each month, and Mai then makes a repayment of $M$ dollars. Let $A_n$ be the amount owing, in dollars, immediately after the $n$th repayment.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the value of $M$ for which the amount owing never changes.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Find the value of $M$, correct to the nearest cent, for which the loan is repaid by exactly 60 equal repayments.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 9,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "parameter",
+        "setting": "context",
+        "answer": "rounded"
+      },
+      "uses": [
+        "reducing balance loan",
+        "geometric series sum",
+        "equal periodic repayment"
+      ],
+      "outcomes": [
+        "MAV-12-08"
+      ],
+      "expectFlag": false,
+      "answerTex": "M = 180;\\quad M \\approx 695.98",
+      "solution": [
+        {
+          "tex": "36\\,000(1.005) - M = 36\\,000 \\Rightarrow M = 180",
+          "mark": "1 mark: (a) repayment equal to one month's interest"
+        },
+        {
+          "tex": "A_{60} = 36\\,000(1.005)^{60} - M \\cdot \\dfrac{1.005^{60} - 1}{0.005} = 0",
+          "mark": "1 mark: (b) sets the amount owing after 60 repayments to zero"
+        },
+        {
+          "tex": "M = \\dfrac{36\\,000(0.005)(1.005)^{60}}{1.005^{60} - 1} \\approx 695.98",
+          "mark": "1 mark: (b) solves for $M$"
+        }
+      ],
+      "verify": [
+        "solve(36000*Rational(201,200) - m - 36000, m) == [180]",
+        "abs(36000*0.005*1.005**60/(1.005**60 - 1) - 695.98) < 0.01"
+      ]
+    },
+    "show-that": {
+      "move": "show-that",
+      "stem": "Mai borrows \\$36 000. Interest of 0.5% per month is charged on the amount owing at the end of each month, and Mai then makes a repayment of \\$680. Let $A_n$ be the amount owing, in dollars, immediately after the $n$th repayment.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that $A_3 = 36\\,000(1.005)^3 - 680(1 + 1.005 + 1.005^2)$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Show that $A_n = 136\\,000 - 100\\,000(1.005)^n$.",
+          "marks": 2
+        },
+        {
+          "label": "(c)",
+          "text": "Hence show that Mai first owes less than half of the amount she borrowed immediately after her 34th repayment.",
+          "marks": 2
+        }
+      ],
+      "marks": 5,
+      "answerLines": 16,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "show-that",
+        "setting": "context"
+      },
+      "uses": [
+        "reducing balance loan",
+        "balance term by term",
+        "geometric series sum",
+        "logarithms"
+      ],
+      "outcomes": [
+        "MAV-12-08"
+      ],
+      "expectFlag": false,
+      "answerTex": "A_n = 136\\,000 - 100\\,000(1.005)^n,\\quad A_{33} > 18\\,000 > A_{34}",
+      "solution": [
+        {
+          "tex": "A_1 = 36\\,000(1.005) - 680,\\ A_2 = 36\\,000(1.005)^2 - 680(1.005) - 680,\\ A_3 = 1.005A_2 - 680 = 36\\,000(1.005)^3 - 680(1 + 1.005 + 1.005^2)",
+          "mark": "1 mark: (a) builds $A_1$, $A_2$ and $A_3$ term by term"
+        },
+        {
+          "tex": "A_n = 36\\,000(1.005)^n - 680(1 + 1.005 + \\dots + 1.005^{n-1}) = 36\\,000(1.005)^n - 680 \\cdot \\dfrac{1.005^n - 1}{0.005}",
+          "mark": "1 mark: (b) generalises and sums the geometric series with $n$ terms"
+        },
+        {
+          "tex": "A_n = 36\\,000(1.005)^n - 136\\,000(1.005^n - 1) = 136\\,000 - 100\\,000(1.005)^n",
+          "mark": "1 mark: (b) simplifies to the printed result"
+        },
+        {
+          "tex": "A_n < 18\\,000 \\iff (1.005)^n > 1.18 \\iff n > \\dfrac{\\ln 1.18}{\\ln 1.005} \\approx 33.19",
+          "mark": "1 mark: (c) forms the inequality and solves it with logarithms"
+        },
+        {
+          "tex": "\\text{So } n = 34 \\text{ is the first such repayment: } A_{33} \\approx 18\\,109 > 18\\,000 \\text{ and } A_{34} \\approx 17\\,520 < 18\\,000",
+          "mark": "1 mark: (c) concludes with the 34th repayment"
+        }
+      ],
+      "verify": [
+        "36000*Rational(201,200)**3 - 680*(1 + Rational(201,200) + Rational(201,200)**2) == 136000 - 100000*Rational(201,200)**3",
+        "expand(36000*Rational(201,200)**n - 680*(Rational(201,200)**n - 1)/Rational(1,200) - (136000 - 100000*Rational(201,200)**n)) == 0",
+        "ceiling(log(1.18)/log(1.005)) == 34",
+        "136000 - 100000*1.005**33 > 18000 and 136000 - 100000*1.005**34 < 18000"
+      ]
+    },
+    "context": {
+      "move": "context",
+      "stem": "A surf club invests a gift of \\$150 000 to pay for junior coaching. Interest of 0.6% per month is added to the fund at the end of each month, and the club then withdraws \\$1500. Let $B_n$ be the balance of the fund, in dollars, immediately after the $n$th withdrawal.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that $B_n = 250\\,000 - 100\\,000(1.006)^n$.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "How many full withdrawals of \\$1500 can the club make?",
+          "marks": 2
+        },
+        {
+          "label": "(c)",
+          "text": "The treasurer wants the fund to last indefinitely. What is the largest monthly withdrawal for which the balance never falls?",
+          "marks": 1
+        }
+      ],
+      "marks": 5,
+      "answerLines": 15,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "context",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "annuity with withdrawals",
+        "geometric series sum",
+        "logarithms",
+        "integer decision"
+      ],
+      "outcomes": [
+        "MAV-12-08"
+      ],
+      "expectFlag": false,
+      "answerTex": "153 \\text{ full withdrawals};\\quad \\$900 \\text{ per month}",
+      "solution": [
+        {
+          "tex": "B_n = 150\\,000(1.006)^n - 1500(1 + 1.006 + \\dots + 1.006^{n-1})",
+          "mark": "1 mark: (a) lump sum minus a geometric series with $n$ terms"
+        },
+        {
+          "tex": "B_n = 150\\,000(1.006)^n - 1500 \\cdot \\dfrac{1.006^n - 1}{0.006} = 250\\,000 - 100\\,000(1.006)^n",
+          "mark": "1 mark: (a) applies the sum formula and simplifies to the printed result"
+        },
+        {
+          "tex": "B_n = 0 \\Rightarrow (1.006)^n = 2.5 \\Rightarrow n = \\dfrac{\\ln 2.5}{\\ln 1.006} \\approx 153.2",
+          "mark": "1 mark: (b) solves $B_n = 0$ using logarithms"
+        },
+        {
+          "tex": "\\text{The club can make } 153 \\text{ full withdrawals}",
+          "mark": "1 mark: (b) takes the number of full withdrawals"
+        },
+        {
+          "tex": "150\\,000 \\times 0.006 = 900, \\text{ so the largest withdrawal is } \\$900 \\text{ per month}",
+          "mark": "1 mark: (c) withdrawal equal to one month's interest"
+        }
+      ],
+      "verify": [
+        "expand(150000*Rational(503,500)**n - 1500*(Rational(503,500)**n - 1)/Rational(3,500) - (250000 - 100000*Rational(503,500)**n)) == 0",
+        "floor(log(2.5)/log(1.006)) == 153",
+        "solve(150000*Rational(503,500) - m - 150000, m) == [900]"
+      ]
+    },
+    "graph": {
+      "move": "graph",
+      "stem": "Mai borrows \\$36 000. Interest of 0.5% per month is charged on the amount owing at the end of each month, just before her repayment. The graph shows the amount owing over time for two possible monthly repayments, \\$480 and \\$680.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Which curve, $P$ or $Q$, shows the \\$680 repayment? Give a reason.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Use the graph to estimate how many months sooner the loan is repaid with the larger repayment.",
+          "marks": 1
+        },
+        {
+          "label": "(c)",
+          "text": "Explain why each curve becomes steeper as time passes.",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 9,
+      "diagram": "diagrams/graph.svg",
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "graph",
+        "setting": "context",
+        "answer": "rounded"
+      },
+      "uses": [
+        "reducing balance loan",
+        "reading a given graph",
+        "effect of repayment amount"
+      ],
+      "outcomes": [
+        "MAV-12-08"
+      ],
+      "expectFlag": false,
+      "answerTex": "Q;\\quad \\text{about } 33 \\text{ months sooner}",
+      "solution": [
+        {
+          "tex": "Q: \\text{ the larger repayment reduces the amount owing faster, so its curve is lower and reaches zero first}",
+          "mark": "1 mark: (a) chooses $Q$ with a reason"
+        },
+        {
+          "tex": "Q \\text{ reaches zero at about } 62 \\text{ months and } P \\text{ at about } 94 \\text{ months, so about } 33 \\text{ months sooner (accept 30 to 35)}",
+          "mark": "1 mark: (b) reads both intercepts and subtracts"
+        },
+        {
+          "tex": "\\text{As the amount owing falls, the monthly interest falls, so more of each fixed repayment reduces the amount owing}",
+          "mark": "1 mark: (c) links falling interest to a faster fall in the amount owing"
+        }
+      ],
+      "verify": [
+        "floor(log(1.36)/log(1.005)) == 61",
+        "floor(log(1.6)/log(1.005)) == 94",
+        "abs(log(1.6)/log(1.005) - log(1.36)/log(1.005) - 33) < 1"
+      ]
+    },
+    "explain": {
+      "move": "explain",
+      "stem": "Mai borrows \\$36 000. Interest of 0.5% per month is charged at the end of each month, and she then repays \\$680. The amount owing immediately after the $n$th repayment is $A_n = 136\\,000 - 100\\,000(1.005)^n$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Explain why a loan of \\$136 000 on the same terms, with the same repayment, would never be repaid.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Mai solves $A_n = 0$ and gets $n \\approx 61.65$. She says, \"So I will make 62 repayments of \\$680.\" Explain why this is not correct.",
+          "marks": 1
+        }
+      ],
+      "marks": 2,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "explain",
+        "setting": "context"
+      },
+      "uses": [
+        "reducing balance loan",
+        "interpreting a model",
+        "integer decision"
+      ],
+      "outcomes": [
+        "MAV-12-08"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{Interest on } \\$136\\,000 \\text{ is } \\$680 \\text{ a month};\\quad 61 \\text{ full repayments, then a smaller one}",
+      "solution": [
+        {
+          "tex": "136\\,000 \\times 0.005 = 680, \\text{ so each repayment only pays that month's interest and the amount owing stays at } \\$136\\,000",
+          "mark": "1 mark: (a) shows the repayment equals the monthly interest"
+        },
+        {
+          "tex": "A_{61} > 0 \\text{ but } A_{62} < 0, \\text{ so a 62nd repayment of } \\$680 \\text{ would overpay: there are } 61 \\text{ full repayments and one smaller final repayment}",
+          "mark": "1 mark: (b) explains that the 62nd repayment is smaller than \\$680"
+        }
+      ],
+      "verify": [
+        "136000*Rational(201,200) - 680 == 136000",
+        "floor(log(1.36)/log(1.005)) == 61",
+        "136000 - 100000*1.005**61 > 0 and 136000 - 100000*1.005**62 < 0"
+      ]
+    },
+    "multiple-choice": {
+      "move": "multiple-choice",
+      "stem": "Mai borrows \\$36 000 at 6% per annum, compounded monthly. Interest is charged at the end of each month, and she then repays \\$680. Which expression gives the amount owing, in dollars, immediately after the 12th repayment?",
+      "parts": [
+        {
+          "label": "A",
+          "text": "$36\\,000(1.06)^{12} - 680 \\cdot \\dfrac{1.06^{12} - 1}{0.06}$"
+        },
+        {
+          "label": "B",
+          "text": "$36\\,000(1.005)^{12} - 680 \\cdot \\dfrac{1.005^{13} - 1}{0.005}$"
+        },
+        {
+          "label": "C",
+          "text": "$36\\,000(1.005)^{12} - 680 \\cdot \\dfrac{1.005^{12} - 1}{0.005}$"
+        },
+        {
+          "label": "D",
+          "text": "$36\\,000(1.005)^{12} - 680 \\cdot \\dfrac{1.005(1.005^{12} - 1)}{0.005}$"
+        }
+      ],
+      "marks": 1,
+      "answerLines": 0,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "multiple-choice",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "reducing balance loan",
+        "geometric series sum",
+        "monthly rate conversion"
+      ],
+      "outcomes": [
+        "MAV-12-08"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{C}",
+      "solution": [
+        {
+          "tex": "0.06 \\div 12 = 0.005 \\text{ per month; the 12 end-of-month repayments give } 680(1 + 1.005 + \\dots + 1.005^{11})",
+          "mark": "Working: monthly rate and a series with 12 terms"
+        },
+        {
+          "tex": "\\text{C}",
+          "mark": "1 mark: C"
+        },
+        {
+          "tex": "\\text{A uses the annual rate each month; B has 13 terms; D treats the repayments as made at the start of each month}",
+          "mark": "Distractors: the error behind each wrong option"
+        }
+      ],
+      "verify": [
+        "36000*Rational(201,200)**12 - 680*(Rational(201,200)**12 - 1)/Rational(1,200) == 136000 - 100000*Rational(201,200)**12",
+        "Rational(6,100)/12 == Rational(1,200)"
+      ]
+    },
+    "easier": {
+      "move": "easier",
+      "stem": "Mai borrows \\$36 000. Interest of 0.5% per month is charged on the amount owing at the end of each month, and Mai then makes a repayment of \\$680.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that Mai owes \\$35 500 immediately after her first repayment.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Find the amount Mai owes immediately after her second repayment.",
+          "marks": 1
+        }
+      ],
+      "marks": 2,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "easier",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "reducing balance loan",
+        "balance term by term"
+      ],
+      "outcomes": [
+        "MAV-12-08"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\$34\\,997.50",
+      "solution": [
+        {
+          "tex": "36\\,000 \\times 1.005 - 680 = 36\\,180 - 680 = 35\\,500",
+          "mark": "1 mark: (a) adds the interest, then subtracts the repayment"
+        },
+        {
+          "tex": "35\\,500 \\times 1.005 - 680 = 35\\,677.50 - 680 = \\$34\\,997.50",
+          "mark": "1 mark: (b) repeats the step from \\$35 500"
+        }
+      ],
+      "verify": [
+        "36000*Rational(201,200) - 680 == 35500",
+        "35500*Rational(201,200) - 680 == Rational(69995,2)"
+      ]
+    },
+    "harder": {
+      "move": "harder",
+      "stem": "Mai borrows \\$36 000. Interest of 0.5% per month is charged at the end of each month, and she then repays \\$680, so the amount owing satisfies $A_0 = 36\\,000$ and $A_{n+1} = 1.005A_n - 680$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Use mathematical induction to prove that $A_n = 136\\,000 - 100\\,000(1.005)^n$ for all integers $n \\ge 0$.",
+          "marks": 3
+        },
+        {
+          "label": "(b)",
+          "text": "One month after her last full repayment of \\$680, Mai makes a smaller final repayment that clears the loan. Find the final repayment, correct to the nearest cent.",
+          "marks": 3
+        }
+      ],
+      "marks": 6,
+      "answerLines": 20,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "harder",
+        "setting": "context",
+        "answer": "rounded"
+      },
+      "uses": [
+        "proof by mathematical induction",
+        "reducing balance loan",
+        "logarithms",
+        "final payment"
+      ],
+      "outcomes": [
+        "MAV-12-08"
+      ],
+      "expectFlag": true,
+      "answerTex": "\\$442.76",
+      "solution": [
+        {
+          "tex": "n = 0:\\ 136\\,000 - 100\\,000(1.005)^0 = 36\\,000 = A_0",
+          "mark": "1 mark: (a) verifies the base case"
+        },
+        {
+          "tex": "\\text{Assume } A_k = 136\\,000 - 100\\,000(1.005)^k. \\text{ Then } A_{k+1} = 1.005\\left(136\\,000 - 100\\,000(1.005)^k\\right) - 680 = 136\\,680 - 680 - 100\\,000(1.005)^{k+1} = 136\\,000 - 100\\,000(1.005)^{k+1}",
+          "mark": "2 marks: (a) uses the assumption in the recurrence and reaches the statement for $k+1$, with a conclusion"
+        },
+        {
+          "tex": "A_n = 0 \\Rightarrow n = \\dfrac{\\ln 1.36}{\\ln 1.005} \\approx 61.65, \\text{ so } 61 \\text{ full repayments}",
+          "mark": "1 mark: (b) finds the number of full repayments"
+        },
+        {
+          "tex": "A_{61} = 136\\,000 - 100\\,000(1.005)^{61} \\approx 440.56",
+          "mark": "1 mark: (b) amount owing after the last full repayment"
+        },
+        {
+          "tex": "\\text{Final repayment} = 440.56 \\times 1.005 \\approx \\$442.76",
+          "mark": "1 mark: (b) adds the last month's interest"
+        }
+      ],
+      "verify": [
+        "136000 - 100000*Rational(201,200)**0 == 36000",
+        "Rational(201,200)*(136000 - 100000*Rational(201,200)**7) - 680 == 136000 - 100000*Rational(201,200)**8",
+        "floor(log(1.36)/log(1.005)) == 61",
+        "abs((136000 - 100000*1.005**61)*1.005 - 442.76) < 0.01"
+      ]
+    }
+  },
+  "greyed": {
+    "hence": "The show-that version already ends with a Hence part, so a separate hence version would repeat it.",
+    "decide": "Choosing between options needs a second financial product, such as a lump sum against an annuity, which would replace this loan question.",
+    "prove": "A formal proof of the balance formula needs mathematical induction, which is Extension 1 content and appears only in the harder version.",
+    "combine": "Every version already combines geometric series with logarithms, so there is no further Advanced topic to add without leaving the loan."
+  },
+  "ghost": {
+    "stem": "A student was asked to find the amount owing after 2 years on a loan of \\$36 000 at 6% per annum, compounded monthly, with a repayment of \\$680 at the end of each month. Their working is shown.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "i = 0.06 \\div 12 = 0.005 \\text{ per month}"
+      },
+      {
+        "tex": "n = 2"
+      },
+      {
+        "tex": "A_2 = 36\\,000(1.005)^{2} - 680 \\cdot \\dfrac{1.005^{2} - 1}{0.005}"
+      },
+      {
+        "tex": "A_2 = 36\\,360.90 - 1363.40"
+      },
+      {
+        "tex": "A_2 = \\$34\\,997.50"
+      }
+    ],
+    "badLine": 1,
+    "errorName": "Converting rates and periods: the annual rate must be matched to the compounding period (monthly, quarterly), and $n$ counts periods, not years",
+    "wrongCircleNote": "That line follows correctly from the one above it.",
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Substitutes the monthly rate into a correct lump sum minus geometric sum expression with an incorrect number of periods, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Converts the rate to 0.5% per month, or writes a correct term of the series"
+      }
+    ],
+    "awarded": 2,
+    "markerNote": "The last mark is lost because $n$ must count the 24 monthly periods, not the 2 years.",
+    "fix": [
+      {
+        "line": 1,
+        "tex": "n = 2 \\times 12 = 24 \\text{ months}"
+      },
+      {
+        "line": 2,
+        "tex": "A_{24} = 36\\,000(1.005)^{24} - 680 \\cdot \\dfrac{1.005^{24} - 1}{0.005}"
+      },
+      {
+        "line": 3,
+        "tex": "A_{24} \\approx 40\\,577.75 - 17\\,293.73"
+      },
+      {
+        "line": 4,
+        "tex": "A_{24} \\approx \\$23\\,284.02"
+      }
+    ],
+    "verify": [
+      "36000*Rational(201,200)**2 - 680*(Rational(201,200)**2 - 1)/Rational(1,200) == Rational(69995,2)",
+      "abs(36000*1.005**24 - 40577.75) < 0.01",
+      "abs(680*(1.005**24 - 1)/0.005 - 17293.73) < 0.01",
+      "abs(36000*1.005**24 - 680*(1.005**24 - 1)/0.005 - 23284.02) < 0.01"
+    ]
+  },
+  "plant": {
+    "stem": "Mai borrows \\$36 000. Interest of 0.5% per month is charged at the end of each month, and she then repays \\$680. One month after the last full repayment of \\$680, a smaller final repayment clears the loan. Find the total amount Mai repays.",
+    "marks": 5,
+    "lines": [
+      {
+        "tex": "A_n = 36\\,000(1.005)^n - 680 \\cdot \\dfrac{1.005^n - 1}{0.005} = 136\\,000 - 100\\,000(1.005)^n",
+        "mark": "1 mark: amount owing as a lump sum minus a geometric sum"
+      },
+      {
+        "tex": "A_n = 0 \\Rightarrow n = \\dfrac{\\ln 1.36}{\\ln 1.005} \\approx 61.65, \\text{ so } 61 \\text{ full repayments}",
+        "mark": "1 mark: solves with logarithms and takes the number of full repayments"
+      },
+      {
+        "tex": "A_{61} = 136\\,000 - 100\\,000(1.005)^{61} \\approx 440.56",
+        "mark": "1 mark: amount owing after the last full repayment"
+      },
+      {
+        "tex": "\\text{Final repayment} = 440.56 \\times 1.005 \\approx 442.76",
+        "mark": "1 mark: adds the last month's interest"
+      },
+      {
+        "tex": "\\text{Total} = 61 \\times 680 + 442.76 = \\$41\\,922.76",
+        "mark": "1 mark: total amount repaid"
+      }
+    ],
+    "finalLine": 4,
+    "options": [
+      {
+        "line": 1,
+        "errorName": "Rounding $n$ up (overpaying) instead of taking the number of full payments",
+        "brokenTex": "A_n = 0 \\Rightarrow n = \\dfrac{\\ln 1.36}{\\ln 1.005} \\approx 61.65, \\text{ so } 62 \\text{ full repayments}",
+        "followOn": [
+          {
+            "line": 2,
+            "tex": "A_{62} = 136\\,000 - 100\\,000(1.005)^{62} \\approx -237.24 \\text{ (taken as repaid)}"
+          },
+          {
+            "line": 3,
+            "tex": "\\text{Final repayment} = \\$680 \\text{ (the 62nd)}"
+          },
+          {
+            "line": 4,
+            "tex": "\\text{Total} = 62 \\times 680 = \\$42\\,160.00"
+          }
+        ],
+        "finals": [
+          "\\text{Total} = 61 \\times 680 + 442.76 = \\$41\\,922.76",
+          "\\text{Total} = 62 \\times 680 = \\$42\\,160.00",
+          "\\text{Total} = 62 \\times 680 + 442.76 = \\$42\\,602.76",
+          "\\text{Total} = 61 \\times 680 = \\$41\\,480.00"
+        ],
+        "finalsCorrect": 1,
+        "markerQuote": "A 62nd repayment of \\$680 overpays: n = 61.65 means 61 full repayments.",
+        "awarded": 2,
+        "markerNote": "The marks for the integer decision, the amount still owing and the final repayment are lost; the model and a total consistent with the working are credited.",
+        "verify": [
+          "ceiling(log(1.36)/log(1.005)) == 62",
+          "62*680 == 42160",
+          "abs(136000 - 100000*1.005**62 + 237.24) < 0.01"
+        ]
+      },
+      {
+        "line": 3,
+        "errorName": "forgetting the last month's interest in the final payment",
+        "brokenTex": "\\text{Final repayment} = \\$440.56",
+        "followOn": [
+          {
+            "line": 4,
+            "tex": "\\text{Total} = 61 \\times 680 + 440.56 = \\$41\\,920.56"
+          }
+        ],
+        "finals": [
+          "\\text{Total} = 61 \\times 680 = \\$41\\,480.00",
+          "\\text{Total} = 61 \\times 680 + 442.76 = \\$41\\,922.76",
+          "\\text{Total} = 61 \\times 680 + 440.56 = \\$41\\,920.56",
+          "\\text{Total} = 62 \\times 680 + 440.56 = \\$42\\,600.56"
+        ],
+        "finalsCorrect": 2,
+        "markerQuote": "Interest is charged for one more month before the final repayment.",
+        "awarded": 4,
+        "markerNote": "The mark for the final repayment is lost because the last month's interest on \\$440.56 was not added; the total follows from the working.",
+        "verify": [
+          "abs(136000 - 100000*1.005**61 - 440.56) < 0.01",
+          "61*680 + Rational(44056,100) == Rational(4192056,100)"
+        ]
+      },
+      {
+        "line": 2,
+        "errorName": "rounding intermediate values",
+        "brokenTex": "A_{61} = 136\\,000 - 100\\,000(1.356) = 400",
+        "followOn": [
+          {
+            "line": 3,
+            "tex": "\\text{Final repayment} = 400 \\times 1.005 = 402.00"
+          },
+          {
+            "line": 4,
+            "tex": "\\text{Total} = 61 \\times 680 + 402.00 = \\$41\\,882.00"
+          }
+        ],
+        "finals": [
+          "\\text{Total} = 61 \\times 680 + 402.00 = \\$41\\,882.00",
+          "\\text{Total} = 61 \\times 680 + 400.00 = \\$41\\,880.00",
+          "\\text{Total} = 61 \\times 680 + 442.76 = \\$41\\,922.76",
+          "\\text{Total} = 61 \\times 680 + 440.56 = \\$41\\,920.56"
+        ],
+        "finalsCorrect": 0,
+        "markerQuote": "Rounding 1.005^61 to 1.356 changes the answer by about \\$40. Keep the full calculator value.",
+        "awarded": 4,
+        "markerNote": "The mark for the amount owing after the last full repayment is lost because the power was rounded too early; later lines follow from the working.",
+        "verify": [
+          "136000 - 100000*Rational(1356,1000) == 400",
+          "400*Rational(201,200) == 402",
+          "61*680 + 402 == 41882"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "marks": 5,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 4,
+        "text": "Finds the final repayment including the last month's interest, or equivalent merit"
+      },
+      {
+        "marks": 3,
+        "text": "Finds the amount owing after the last full repayment, or equivalent merit"
+      },
+      {
+        "marks": 2,
+        "text": "Solves for the time using logarithms and identifies 61 full repayments, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Writes the amount owing as a lump sum minus a geometric sum, or writes a correct term"
+      }
+    ],
+    "verify": [
+      "expand(36000*Rational(201,200)**n - 680*(Rational(201,200)**n - 1)/Rational(1,200) - (136000 - 100000*Rational(201,200)**n)) == 0",
+      "floor(log(1.36)/log(1.005)) == 61",
+      "abs(136000 - 100000*1.005**61 - 440.56) < 0.01",
+      "abs((136000 - 100000*1.005**61)*1.005 - 442.76) < 0.01",
+      "abs(61*680 + (136000 - 100000*1.005**61)*1.005 - 41922.76) < 0.01"
+    ]
+  }
+}

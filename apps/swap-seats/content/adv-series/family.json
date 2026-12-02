@@ -1,0 +1,732 @@
+{
+  "id": "adv-series",
+  "course": "advanced",
+  "courseName": "Mathematics Advanced",
+  "topic": "Sequences and series",
+  "outcome": "MAV-12-03",
+  "questionNumber": 7,
+  "moveOrder": [
+    "direct",
+    "reverse",
+    "parameter",
+    "show-that",
+    "context",
+    "graph",
+    "explain",
+    "error",
+    "multiple-choice",
+    "harder",
+    "easier",
+    "hence",
+    "decide",
+    "prove",
+    "combine"
+  ],
+  "base": {
+    "move": "direct",
+    "stem": "Consider the arithmetic series $11 + 17 + 23 + \\cdots + 185$. Find the number of terms in the series and hence find its sum.",
+    "marks": 3,
+    "answerLines": 6,
+    "tags": {
+      "difficulty": "medium",
+      "demand": "routine",
+      "move": "direct",
+      "setting": "pure",
+      "answer": "exact"
+    },
+    "uses": [
+      "arithmetic nth term",
+      "arithmetic series sum"
+    ],
+    "outcomes": [
+      "MAV-12-03"
+    ],
+    "expectFlag": false,
+    "answerTex": "n = 30,\\ S_{30} = 2940",
+    "solution": [
+      {
+        "tex": "11 + 6(n-1) = 185",
+        "mark": "1 mark: uses the nth term formula with a = 11 and d = 6"
+      },
+      {
+        "tex": "n = 30",
+        "mark": "1 mark: finds the number of terms"
+      },
+      {
+        "tex": "S_{30} = \\frac{30}{2}(11 + 185) = 2940",
+        "mark": "1 mark: finds the sum"
+      }
+    ],
+    "verify": [
+      "solve(11 + 6*(n-1) - 185, n) == [30]",
+      "Rational(30,2)*(11 + 185) == 2940"
+    ]
+  },
+  "versions": {
+    "reverse": {
+      "move": "reverse",
+      "stem": "The sum of the first $n$ terms of the arithmetic series $11 + 17 + 23 + \\cdots$ is 2940. Find the value of $n$.",
+      "marks": 3,
+      "answerLines": 7,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "reverse",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "arithmetic series sum",
+        "quadratic equation",
+        "positive integer check"
+      ],
+      "outcomes": [
+        "MAV-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "n = 30",
+      "solution": [
+        {
+          "tex": "\\frac{n}{2}[2(11) + 6(n-1)] = 2940",
+          "mark": "1 mark: forms an equation in n from the sum formula"
+        },
+        {
+          "tex": "3n^2 + 8n - 2940 = 0 \\Rightarrow (3n + 98)(n - 30) = 0",
+          "mark": "1 mark: solves the quadratic"
+        },
+        {
+          "tex": "n = 30 \\text{ since } n \\text{ is a positive integer}",
+          "mark": "1 mark: keeps only the positive integer solution"
+        }
+      ],
+      "verify": [
+        "set(solve(3*n**2 + 8*n - 2940, n)) == {Rational(-98,3), 30}",
+        "expand((3*n + 98)*(n - 30) - (3*n**2 + 8*n - 2940)) == 0",
+        "15*(2*11 + 29*6) == 2940"
+      ]
+    },
+    "parameter": {
+      "move": "parameter",
+      "stem": "The first three terms of an arithmetic sequence are $k + 3$, $3k - 1$ and $4k + 1$. Find the value of $k$ and the sum of the first 30 terms of the sequence.",
+      "marks": 3,
+      "answerLines": 7,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "parameter",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "common difference",
+        "arithmetic series sum"
+      ],
+      "outcomes": [
+        "MAV-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "k = 6,\\ S_{30} = 3750",
+      "solution": [
+        {
+          "tex": "(3k - 1) - (k + 3) = (4k + 1) - (3k - 1)",
+          "mark": "1 mark: equates the two differences"
+        },
+        {
+          "tex": "2k - 4 = k + 2 \\Rightarrow k = 6",
+          "mark": "1 mark: finds k"
+        },
+        {
+          "tex": "a = 9,\\ d = 8,\\ S_{30} = \\frac{30}{2}[2(9) + 29(8)] = 3750",
+          "mark": "1 mark: finds the sum of the first 30 terms"
+        }
+      ],
+      "verify": [
+        "solve((3*k - 1) - (k + 3) - ((4*k + 1) - (3*k - 1)), k) == [6]",
+        "15*(2*9 + 29*8) == 3750"
+      ]
+    },
+    "show-that": {
+      "move": "show-that",
+      "stem": "Consider the arithmetic series $11 + 17 + 23 + \\cdots$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that the sum of the first $n$ terms is $S_n = n(3n + 8)$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Hence find the least value of $n$ for which the sum of the first $n$ terms exceeds 5000.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "show-that",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "arithmetic series sum",
+        "inequality in n",
+        "integer rounding decision"
+      ],
+      "outcomes": [
+        "MAV-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "n = 40",
+      "solution": [
+        {
+          "tex": "S_n = \\frac{n}{2}[2(11) + (n-1)(6)] = \\frac{n}{2}(6n + 16) = n(3n + 8)",
+          "mark": "1 mark: substitutes a = 11 and d = 6 and simplifies to the printed result"
+        },
+        {
+          "tex": "3n^2 + 8n - 5000 = 0 \\Rightarrow n = \\frac{-8 + \\sqrt{60\\,064}}{6} \\approx 39.5",
+          "mark": "1 mark: finds the positive solution of the related equation"
+        },
+        {
+          "tex": "S_{39} = 4875,\\ S_{40} = 5120,\\ \\text{so } n = 40",
+          "mark": "1 mark: gives the least integer, justified"
+        }
+      ],
+      "verify": [
+        "simplify(n/2*(2*11 + (n - 1)*6) - n*(3*n + 8)) == 0",
+        "39*(3*39 + 8) < 5000 < 40*(3*40 + 8)",
+        "floor((-8 + sqrt(60064))/6) == 39"
+      ]
+    },
+    "context": {
+      "move": "context",
+      "stem": "A pile driver hammers a post into the ground. The first strike drives the post 60 cm into the ground. Each strike after that drives the post 80% of the distance of the previous strike.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the total depth of the post after 6 strikes, correct to the nearest centimetre.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "Explain why the post can never reach a depth of 3.2 m.",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "context",
+        "setting": "context",
+        "answer": "rounded"
+      },
+      "uses": [
+        "geometric series sum",
+        "limiting sum",
+        "exponential decay"
+      ],
+      "outcomes": [
+        "MAV-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "S_6 \\approx 221 \\text{ cm},\\ S_\\infty = 300 \\text{ cm}",
+      "solution": [
+        {
+          "tex": "a = 60,\\ r = 0.8",
+          "mark": "1 mark: identifies a geometric series with its first term and ratio"
+        },
+        {
+          "tex": "S_6 = \\frac{60(1 - 0.8^6)}{1 - 0.8} \\approx 221 \\text{ cm}",
+          "mark": "1 mark: finds the depth after 6 strikes"
+        },
+        {
+          "tex": "S_\\infty = \\frac{60}{1 - 0.8} = 300 \\text{ cm} < 320 \\text{ cm}",
+          "mark": "1 mark: uses the limiting sum to explain that the depth stays below 3 m"
+        }
+      ],
+      "verify": [
+        "round(60*(1 - Rational(4,5)**6)/(1 - Rational(4,5))) == 221",
+        "Rational(60)/(1 - Rational(4,5)) == 300",
+        "300 < 320"
+      ]
+    },
+    "graph": {
+      "move": "graph",
+      "stem": "The diagram shows the first five terms of an arithmetic sequence $a_n$ plotted against $n$. The points $(2, 17)$ and $(5, 35)$ are labelled.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find a formula for $a_n$ in terms of $n$.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "Find the sum of the first 30 terms of the sequence.",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 7,
+      "diagram": "diagrams/graph.svg",
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "graph",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "linear function of n",
+        "arithmetic nth term",
+        "arithmetic series sum"
+      ],
+      "outcomes": [
+        "MAV-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "a_n = 6n + 5,\\ S_{30} = 2940",
+      "solution": [
+        {
+          "tex": "d = \\frac{35 - 17}{5 - 2} = 6",
+          "mark": "1 mark: finds the common difference from the two labelled points"
+        },
+        {
+          "tex": "a_n = 17 + 6(n - 2) = 6n + 5",
+          "mark": "1 mark: finds the formula for the nth term"
+        },
+        {
+          "tex": "S_{30} = \\frac{30}{2}(11 + 185) = 2940",
+          "mark": "1 mark: finds the sum of the first 30 terms"
+        }
+      ],
+      "verify": [
+        "Rational(35 - 17, 5 - 2) == 6",
+        "simplify(17 + 6*(n - 2) - (6*n + 5)) == 0",
+        "6*2 + 5 == 17 and 6*5 + 5 == 35",
+        "15*((6*1 + 5) + (6*30 + 5)) == 2940"
+      ]
+    },
+    "explain": {
+      "move": "explain",
+      "stem": "The $n$th term of a sequence is $a_n = 6n + 5$, which is a linear function of $n$. Explain, using the definition of an arithmetic sequence, why this sequence is arithmetic.",
+      "marks": 2,
+      "answerLines": 5,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "explain",
+        "setting": "pure"
+      },
+      "uses": [
+        "definition of arithmetic sequence",
+        "linear function of n"
+      ],
+      "outcomes": [
+        "MAV-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "a_n - a_{n-1} = 6 \\text{ for all } n \\ge 2",
+      "solution": [
+        {
+          "tex": "a_n - a_{n-1} = (6n + 5) - [6(n-1) + 5] = 6",
+          "mark": "1 mark: finds the difference of successive terms in general"
+        },
+        {
+          "tex": "\\text{The difference is the same constant for every } n \\ge 2, \\text{ so the sequence is arithmetic with } d = 6",
+          "mark": "1 mark: links the constant difference to the definition"
+        }
+      ],
+      "verify": [
+        "simplify((6*n + 5) - (6*(n - 1) + 5) - 6) == 0"
+      ]
+    },
+    "multiple-choice": {
+      "move": "multiple-choice",
+      "stem": "What is the value of $\\displaystyle\\sum_{k=4}^{30}(6k + 5)$?",
+      "parts": [
+        {
+          "label": "A",
+          "text": "$2782$"
+        },
+        {
+          "label": "B",
+          "text": "$2889$"
+        },
+        {
+          "label": "C",
+          "text": "$2940$"
+        },
+        {
+          "label": "D",
+          "text": "$3210$"
+        }
+      ],
+      "marks": 1,
+      "answerLines": 0,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "multiple-choice",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "summation notation",
+        "counting terms",
+        "arithmetic series sum"
+      ],
+      "outcomes": [
+        "MAV-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{B}",
+      "solution": [
+        {
+          "tex": "\\text{Terms run from } 29 \\text{ to } 185, \\text{ and there are } 30 - 4 + 1 = 27 \\text{ of them}",
+          "mark": ""
+        },
+        {
+          "tex": "\\frac{27}{2}(29 + 185) = 2889, \\text{ so B}",
+          "mark": "1 mark: B (A counts 26 terms, C starts at k = 1, D counts 30 terms)"
+        }
+      ],
+      "verify": [
+        "Sum(6*k + 5, (k, 4, 30)).doit() == 2889",
+        "Rational(27,2)*(29 + 185) == 2889",
+        "13*(29 + 185) == 2782",
+        "15*(11 + 185) == 2940",
+        "15*(29 + 185) == 3210"
+      ]
+    },
+    "easier": {
+      "move": "easier",
+      "stem": "Consider the arithmetic sequence $11, 17, 23, \\ldots$",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the 30th term of the sequence.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Hence find the sum of the first 30 terms.",
+          "marks": 1
+        }
+      ],
+      "marks": 2,
+      "answerLines": 4,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "easier",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "arithmetic nth term",
+        "arithmetic series sum"
+      ],
+      "outcomes": [
+        "MAV-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "a_{30} = 185,\\ S_{30} = 2940",
+      "solution": [
+        {
+          "tex": "a_{30} = 11 + 29(6) = 185",
+          "mark": "1 mark: finds the 30th term"
+        },
+        {
+          "tex": "S_{30} = \\frac{30}{2}(11 + 185) = 2940",
+          "mark": "1 mark: finds the sum"
+        }
+      ],
+      "verify": [
+        "11 + 29*6 == 185",
+        "15*(11 + 185) == 2940"
+      ]
+    },
+    "harder": {
+      "move": "harder",
+      "stem": "Use mathematical induction to prove that, for all integers $n \\ge 1$, $\\displaystyle\\sum_{j=1}^{n}(6j + 5)\\,2^{j-1} = (6n - 1)\\,2^n + 1$.",
+      "marks": 3,
+      "answerLines": 10,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "harder",
+        "setting": "pure"
+      },
+      "uses": [
+        "mathematical induction",
+        "summation notation",
+        "geometric terms"
+      ],
+      "outcomes": [
+        "MAV-12-03"
+      ],
+      "expectFlag": true,
+      "answerTex": "\\text{Proof by mathematical induction}",
+      "solution": [
+        {
+          "tex": "n = 1:\\ \\text{LHS} = 11 \\times 2^0 = 11,\\ \\text{RHS} = 5 \\times 2 + 1 = 11",
+          "mark": "1 mark: proves the result for n = 1"
+        },
+        {
+          "tex": "\\text{Assume true for } n = k:\\ \\sum_{j=1}^{k+1}(6j+5)\\,2^{j-1} = (6k - 1)2^k + 1 + (6k + 11)2^k",
+          "mark": "1 mark: uses the assumption in the sum to k + 1 terms"
+        },
+        {
+          "tex": "= (12k + 10)2^k + 1 = (6(k+1) - 1)2^{k+1} + 1, \\text{ so the result holds for all } n \\ge 1 \\text{ by induction}",
+          "mark": "1 mark: reaches the required form and concludes"
+        }
+      ],
+      "verify": [
+        "all(sum((6*j + 5)*2**(j - 1) for j in range(1, N + 1)) == (6*N - 1)*2**N + 1 for N in range(1, 13))",
+        "expand((6*k - 1)*2**k + 1 + (6*k + 11)*2**k - ((6*(k + 1) - 1)*2**(k + 1) + 1)) == 0"
+      ]
+    }
+  },
+  "greyed": {
+    "hence": "The show-that version already carries the hence step, so a separate hence version would repeat it.",
+    "decide": "There is only one series here, so there are no two plans or models to choose between.",
+    "prove": "The only proof in this topic is the expansion identity for a geometric sum, which does not grow out of this arithmetic series question.",
+    "combine": "Joining this series to finance, calculus or probability would turn it into a different question rather than a version of this one."
+  },
+  "ghost": {
+    "stem": "A student was asked to find the sum of the arithmetic series $14 + 21 + 28 + \\cdots + 210$. Their working is shown.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "a = 14,\\ d = 7,\\ a_n = 210"
+      },
+      {
+        "tex": "a_n = a + (n-1)d"
+      },
+      {
+        "tex": "14 + n - 1 \\times 7 = 210"
+      },
+      {
+        "tex": "n = 203"
+      },
+      {
+        "tex": "S_{203} = \\frac{203}{2}(14 + 210)"
+      },
+      {
+        "tex": "= 22\\,736"
+      }
+    ],
+    "badLine": 2,
+    "errorName": "missing brackets when substituting",
+    "wrongCircleNote": "That line follows correctly from the one above it.",
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Finds the number of terms, or finds a sum consistent with an incorrect number of terms, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Identifies the first term and common difference and attempts to use the nth term formula, or equivalent merit"
+      }
+    ],
+    "awarded": 2,
+    "markerNote": "The mark for the number of terms was lost because the brackets around $n - 1$ were dropped; the sum was then found correctly from the student's value of $n$.",
+    "fix": [
+      {
+        "line": 2,
+        "tex": "14 + (n - 1) \\times 7 = 210"
+      },
+      {
+        "line": 3,
+        "tex": "n = 29"
+      },
+      {
+        "line": 4,
+        "tex": "S_{29} = \\frac{29}{2}(14 + 210)"
+      },
+      {
+        "line": 5,
+        "tex": "= 3248"
+      }
+    ],
+    "verify": [
+      "solve(14 + (n - 1)*7 - 210, n) == [29]",
+      "Rational(29,2)*(14 + 210) == 3248",
+      "solve(14 + n - 1*7 - 210, n) == [203]",
+      "Rational(203,2)*(14 + 210) == 22736"
+    ]
+  },
+  "plant": {
+    "stem": "The first term of an arithmetic sequence is 11 and the common difference is 6. Find the least number of terms needed for the sum of the sequence to exceed 5000.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "a = 11,\\ d = 6",
+        "mark": ""
+      },
+      {
+        "tex": "S_n = \\frac{n}{2}[2(11) + (n-1)(6)] = n(3n + 8)",
+        "mark": "1 mark: obtains a correct expression for the sum"
+      },
+      {
+        "tex": "3n^2 + 8n - 5000 = 0 \\Rightarrow n = \\frac{-8 + \\sqrt{60\\,064}}{6} \\approx 39.5",
+        "mark": "1 mark: finds the positive solution of the quadratic"
+      },
+      {
+        "tex": "n(3n + 8) > 5000 \\text{ when } n > 39.5\\ldots",
+        "mark": ""
+      },
+      {
+        "tex": "n = 40",
+        "mark": "1 mark: gives the least integer value of n"
+      }
+    ],
+    "finalLine": 4,
+    "options": [
+      {
+        "line": 1,
+        "errorName": "Using $T_n$ when \"total\" asks for $S_n$",
+        "brokenTex": "a_n = 11 + (n-1)(6) = 6n + 5",
+        "followOn": [
+          {
+            "line": 2,
+            "tex": "6n + 5 = 5000 \\Rightarrow n = 832.5"
+          },
+          {
+            "line": 3,
+            "tex": "6n + 5 > 5000 \\text{ when } n > 832.5"
+          },
+          {
+            "line": 4,
+            "tex": "n = 833"
+          }
+        ],
+        "finals": [
+          "n = 39",
+          "n = 40",
+          "n = 833",
+          "n = 834"
+        ],
+        "finalsCorrect": 2,
+        "markerQuote": "This is the nth term. The question asks about the sum.",
+        "awarded": 1,
+        "markerNote": "The marks for the sum expression and for solving the quadratic were lost because the term formula was used in place of the sum; one mark is kept for choosing the least integer from the student's own inequality.",
+        "verify": [
+          "simplify(11 + (n - 1)*6 - (6*n + 5)) == 0",
+          "solve(6*n + 5 - 5000, n) == [Rational(1665,2)]",
+          "6*832 + 5 < 5000 < 6*833 + 5"
+        ]
+      },
+      {
+        "line": 1,
+        "errorName": "missing brackets when substituting",
+        "brokenTex": "S_n = \\frac{n}{2}[2(11) + n - 1(6)] = \\frac{n}{2}(n + 16)",
+        "followOn": [
+          {
+            "line": 2,
+            "tex": "n^2 + 16n - 10\\,000 = 0 \\Rightarrow n = -8 + \\sqrt{10\\,064} \\approx 92.3"
+          },
+          {
+            "line": 3,
+            "tex": "\\frac{n}{2}(n + 16) > 5000 \\text{ when } n > 92.3\\ldots"
+          },
+          {
+            "line": 4,
+            "tex": "n = 93"
+          }
+        ],
+        "finals": [
+          "n = 93",
+          "n = 40",
+          "n = 92",
+          "n = 94"
+        ],
+        "finalsCorrect": 0,
+        "markerQuote": "Brackets needed around n - 1 before multiplying by 6.",
+        "awarded": 2,
+        "markerNote": "The mark for the sum expression was lost because $(n-1)(6)$ was written without brackets; the quadratic and the rounding were then done correctly for the student's expression.",
+        "verify": [
+          "simplify(n/2*(2*11 + n - 1*6) - n/2*(n + 16)) == 0",
+          "floor(-8 + sqrt(10064)) == 92",
+          "92*(92 + 16)/2 < 5000 < 93*(93 + 16)/2"
+        ]
+      },
+      {
+        "line": 3,
+        "errorName": "rounding $n$ the wrong way for \"exceeds\"",
+        "brokenTex": "n \\approx 39.5 \\text{ rounds down to } 39",
+        "followOn": [
+          {
+            "line": 4,
+            "tex": "n = 39"
+          }
+        ],
+        "finals": [
+          "n = 39",
+          "n = 40",
+          "n = 41",
+          "n = 39.5"
+        ],
+        "finalsCorrect": 0,
+        "markerQuote": "Check: the sum of 39 terms is 4875, which does not exceed 5000.",
+        "awarded": 2,
+        "markerNote": "The final mark was lost because $n$ was rounded down, and 39 terms give a sum below 5000.",
+        "verify": [
+          "39*(3*39 + 8) == 4875",
+          "39*(3*39 + 8) < 5000"
+        ]
+      },
+      {
+        "line": 3,
+        "errorName": "Not checking that $n$ is a positive integer",
+        "brokenTex": "\\text{The sum reaches } 5000 \\text{ when } n = 39.5",
+        "followOn": [
+          {
+            "line": 4,
+            "tex": "n = 39.5"
+          }
+        ],
+        "finals": [
+          "n = 40",
+          "n = 39",
+          "n = 39.5",
+          "n = 41"
+        ],
+        "finalsCorrect": 2,
+        "markerQuote": "A number of terms must be a whole number.",
+        "awarded": 2,
+        "markerNote": "The final mark was lost because the number of terms was left as a decimal instead of the least positive integer above it.",
+        "verify": [
+          "floor((-8 + sqrt(60064))/6) == 39",
+          "40*(3*40 + 8) == 5120"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Finds the positive solution of the quadratic in n, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Obtains a correct expression for the sum of n terms, or equivalent merit"
+      }
+    ],
+    "verify": [
+      "simplify(n/2*(2*11 + (n - 1)*6) - n*(3*n + 8)) == 0",
+      "floor((-8 + sqrt(60064))/6) == 39",
+      "39*(3*39 + 8) < 5000 < 40*(3*40 + 8)"
+    ]
+  }
+}

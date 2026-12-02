@@ -1,0 +1,717 @@
+{
+  "id": "adv-randvars",
+  "course": "advanced",
+  "courseName": "Mathematics Advanced",
+  "topic": "Random variables",
+  "outcome": "MAV-12-07",
+  "questionNumber": 7,
+  "moveOrder": [
+    "direct",
+    "reverse",
+    "parameter",
+    "show-that",
+    "context",
+    "graph",
+    "explain",
+    "error",
+    "multiple-choice",
+    "harder",
+    "easier",
+    "hence",
+    "decide",
+    "prove",
+    "combine"
+  ],
+  "base": {
+    "move": "direct",
+    "stem": "A continuous random variable $X$ has probability density function $f(x)=\\dfrac{2x+1}{12}$ for $0\\le x\\le 3$, and $f(x)=0$ otherwise.",
+    "parts": [
+      {
+        "label": "(a)",
+        "text": "Find the cumulative distribution function $F(x)$ for $0\\le x\\le 3$.",
+        "marks": 1
+      },
+      {
+        "label": "(b)",
+        "text": "Hence find the median of $X$.",
+        "marks": 2
+      }
+    ],
+    "marks": 3,
+    "answerLines": 8,
+    "tags": {
+      "difficulty": "medium",
+      "demand": "routine",
+      "move": "direct",
+      "setting": "pure",
+      "answer": "exact"
+    },
+    "uses": [
+      "PDF",
+      "CDF by integration",
+      "median",
+      "quadratic equation"
+    ],
+    "outcomes": [
+      "MAV-12-07"
+    ],
+    "expectFlag": false,
+    "answerTex": "F(x)=\\dfrac{x^2+x}{12},\\quad \\text{median}=2",
+    "solution": [
+      {
+        "tex": "F(x)=\\int_0^x \\dfrac{2t+1}{12}\\,dt=\\dfrac{x^2+x}{12}",
+        "mark": "1 mark: correct CDF"
+      },
+      {
+        "tex": "\\dfrac{m^2+m}{12}=\\dfrac12 \\implies m^2+m-6=0",
+        "mark": "1 mark: sets F(m) equal to one half"
+      },
+      {
+        "tex": "(m+3)(m-2)=0,\\quad m=2 \\ \\text{ since } 0\\le m\\le 3",
+        "mark": "1 mark: median 2, rejecting the root outside the domain"
+      }
+    ],
+    "verify": [
+      "simplify(integrate((2*t+1)/12, (t, 0, x)) - (x**2+x)/12) == 0",
+      "integrate((2*x+1)/12, (x, 0, 3)) == 1",
+      "set(solve((x**2+x)/12 - Rational(1,2), x)) == {-3, 2}"
+    ]
+  },
+  "versions": {
+    "reverse": {
+      "move": "reverse",
+      "stem": "A continuous random variable $X$ has probability density function $f(x)=\\dfrac{2x+1}{12}$ for $0\\le x\\le 3$, and $f(x)=0$ otherwise. Given that $P(X>c)=\\dfrac34$, find the exact value of $c$.",
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "reverse",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "PDF",
+        "CDF",
+        "solving F(c)=p",
+        "quadratic formula"
+      ],
+      "outcomes": [
+        "MAV-12-07"
+      ],
+      "expectFlag": false,
+      "answerTex": "c=\\dfrac{\\sqrt{13}-1}{2}",
+      "solution": [
+        {
+          "tex": "P(X\\le c)=1-\\dfrac34=\\dfrac14,\\quad \\text{so } \\int_0^c \\dfrac{2x+1}{12}\\,dx=\\dfrac14",
+          "mark": "1 mark: uses the complement to set up F(c) = 1/4"
+        },
+        {
+          "tex": "\\dfrac{c^2+c}{12}=\\dfrac14 \\implies c^2+c-3=0",
+          "mark": "1 mark: correct quadratic in c"
+        },
+        {
+          "tex": "c=\\dfrac{-1\\pm\\sqrt{13}}{2},\\quad c=\\dfrac{\\sqrt{13}-1}{2} \\ \\text{ since } 0\\le c\\le 3",
+          "mark": "1 mark: exact value, rejecting the negative root"
+        }
+      ],
+      "verify": [
+        "simplify(integrate((2*x+1)/12, (x, (sqrt(13)-1)/2, 3)) - Rational(3,4)) == 0",
+        "bool((sqrt(13)-1)/2 > 0) and bool((sqrt(13)-1)/2 < 3)"
+      ]
+    },
+    "parameter": {
+      "move": "parameter",
+      "stem": "The function $f(x)=\\dfrac{2x+1}{a^2+a}$ for $0\\le x\\le a$ (and $f(x)=0$ otherwise), where $a>0$, is the probability density function of a random variable $X$. Given that $P(X\\le 1)=\\dfrac{1}{10}$, find the value of $a$.",
+      "marks": 2,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "parameter",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "PDF",
+        "probability by integration",
+        "quadratic equation"
+      ],
+      "outcomes": [
+        "MAV-12-07"
+      ],
+      "expectFlag": false,
+      "answerTex": "a=4",
+      "solution": [
+        {
+          "tex": "P(X\\le 1)=\\int_0^1 \\dfrac{2x+1}{a^2+a}\\,dx=\\dfrac{2}{a^2+a}=\\dfrac{1}{10}",
+          "mark": "1 mark: correct equation in a from the integral"
+        },
+        {
+          "tex": "a^2+a-20=0,\\quad (a+5)(a-4)=0,\\quad a=4 \\ \\text{ since } a>0",
+          "mark": "1 mark: a = 4, rejecting a = -5"
+        }
+      ],
+      "verify": [
+        "set(solve(a**2 + a - 20, a)) == {-5, 4}",
+        "integrate((2*x+1)/20, (x, 0, 1)) == Rational(1,10)",
+        "integrate((2*x+1)/20, (x, 0, 4)) == 1"
+      ]
+    },
+    "show-that": {
+      "move": "show-that",
+      "stem": "A continuous random variable $X$ has probability density function $f(x)=k(2x+1)$ for $0\\le x\\le 3$, and $f(x)=0$ otherwise.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that $k=\\dfrac{1}{12}$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Hence find $E(X)$.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "routine",
+        "move": "show-that",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "PDF",
+        "total area 1",
+        "expected value by integration"
+      ],
+      "outcomes": [
+        "MAV-12-07"
+      ],
+      "expectFlag": false,
+      "answerTex": "E(X)=\\dfrac{15}{8}",
+      "solution": [
+        {
+          "tex": "\\int_0^3 k(2x+1)\\,dx=k\\left[x^2+x\\right]_0^3=12k=1,\\quad \\text{so } k=\\dfrac{1}{12}",
+          "mark": "1 mark: sets the integral equal to 1 and reaches the given value"
+        },
+        {
+          "tex": "E(X)=\\int_0^3 \\dfrac{x(2x+1)}{12}\\,dx=\\dfrac{1}{12}\\left[\\dfrac{2x^3}{3}+\\dfrac{x^2}{2}\\right]_0^3",
+          "mark": "1 mark: correct integral for E(X) with a correct primitive"
+        },
+        {
+          "tex": "E(X)=\\dfrac{1}{12}\\left(18+\\dfrac92\\right)=\\dfrac{15}{8}",
+          "mark": "1 mark: correct value"
+        }
+      ],
+      "verify": [
+        "solve(k*integrate(2*x+1, (x, 0, 3)) - 1, k) == [Rational(1,12)]",
+        "integrate(x*(2*x+1)/12, (x, 0, 3)) == Rational(15,8)"
+      ]
+    },
+    "context": {
+      "move": "context",
+      "stem": "A kayak hire business models the time, $X$ hours, for which a kayak is hired by the probability density function $f(x)=\\dfrac{2x+1}{12}$ for $0\\le x\\le 3$, and $f(x)=0$ otherwise.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the probability that a kayak is hired for more than 1.5 hours.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "One quarter of all hires are shorter than $T$ hours. Find $T$, giving your answer in minutes, correct to the nearest minute.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 9,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "context",
+        "setting": "context",
+        "answer": "rounded"
+      },
+      "uses": [
+        "PDF",
+        "probability by integration",
+        "CDF",
+        "lower quartile"
+      ],
+      "outcomes": [
+        "MAV-12-07"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{(a) } \\dfrac{11}{16} \\qquad \\text{(b) } 78 \\text{ minutes}",
+      "solution": [
+        {
+          "tex": "P(X>1.5)=\\int_{1.5}^{3} \\dfrac{2x+1}{12}\\,dx=\\dfrac{12-3.75}{12}=\\dfrac{11}{16}",
+          "mark": "1 mark: correct probability"
+        },
+        {
+          "tex": "\\dfrac{T^2+T}{12}=\\dfrac14 \\implies T^2+T-3=0",
+          "mark": "1 mark: sets F(T) equal to one quarter"
+        },
+        {
+          "tex": "T=\\dfrac{-1+\\sqrt{13}}{2}\\approx 1.3028 \\text{ hours} \\approx 78 \\text{ minutes}",
+          "mark": "1 mark: positive root converted to the nearest minute"
+        }
+      ],
+      "verify": [
+        "integrate((2*x+1)/12, (x, Rational(3,2), 3)) == Rational(11,16)",
+        "simplify(integrate((2*x+1)/12, (x, 0, (sqrt(13)-1)/2)) - Rational(1,4)) == 0",
+        "round(60*(sqrt(13)-1)/2) == 78"
+      ]
+    },
+    "graph": {
+      "move": "graph",
+      "stem": "The graph shows the probability density function $y=f(x)$ of a continuous random variable $X$. The graph is a straight line segment from $\\left(0,\\dfrac{1}{12}\\right)$ to $(3,h)$, and $f(x)=0$ elsewhere.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Use the area under the graph to find the value of $h$.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "State the mode of $X$, giving a reason.",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "diagram": "diagrams/graph.svg",
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "graph",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "PDF graph",
+        "area of a trapezium",
+        "total area 1",
+        "mode"
+      ],
+      "outcomes": [
+        "MAV-12-07"
+      ],
+      "expectFlag": false,
+      "answerTex": "h=\\dfrac{7}{12},\\quad \\text{mode}=3",
+      "solution": [
+        {
+          "tex": "\\text{Area}=\\dfrac{3}{2}\\left(\\dfrac{1}{12}+h\\right)=1",
+          "mark": "1 mark: sets the trapezium area equal to 1"
+        },
+        {
+          "tex": "\\dfrac{1}{12}+h=\\dfrac23,\\quad h=\\dfrac{7}{12}",
+          "mark": "1 mark: correct value of h"
+        },
+        {
+          "tex": "\\text{Mode}=3, \\text{ since } f \\text{ is increasing on } [0,3] \\text{ so its maximum is at the right endpoint}",
+          "mark": "1 mark: mode with a valid reason"
+        }
+      ],
+      "verify": [
+        "solve(Rational(3,2)*(Rational(1,12) + h) - 1, h) == [Rational(7,12)]",
+        "(2*3+1)*Rational(1,12) == Rational(7,12)"
+      ]
+    },
+    "explain": {
+      "move": "explain",
+      "stem": "A continuous random variable $X$ has probability density function $f(x)=\\dfrac{2x+1}{12}$ for $0\\le x\\le 3$, and $f(x)=0$ otherwise. Without finding the median, explain why the median of $X$ is greater than $1.5$.",
+      "marks": 2,
+      "answerLines": 5,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "explain",
+        "setting": "pure"
+      },
+      "uses": [
+        "PDF",
+        "area as probability",
+        "median"
+      ],
+      "outcomes": [
+        "MAV-12-07"
+      ],
+      "expectFlag": false,
+      "answerTex": "P(X<1.5)<\\dfrac12, \\text{ so the median lies to the right of } 1.5",
+      "solution": [
+        {
+          "tex": "f \\text{ is increasing on } [0,3], \\text{ so the area under } f \\text{ on } [0,1.5] \\text{ is less than the area on } [1.5,3]",
+          "mark": "1 mark: compares the two areas using the fact that f is increasing"
+        },
+        {
+          "tex": "\\text{The areas add to } 1, \\text{ so } P(X<1.5)<\\dfrac12 \\text{ and the median, where } P(X<m)=\\dfrac12, \\text{ is greater than } 1.5",
+          "mark": "1 mark: links the area to the definition of the median"
+        }
+      ],
+      "verify": [
+        "bool(diff((2*x+1)/12, x) > 0)",
+        "bool(integrate((2*x+1)/12, (x, 0, Rational(3,2))) < Rational(1,2))"
+      ]
+    },
+    "multiple-choice": {
+      "move": "multiple-choice",
+      "stem": "A continuous random variable $X$ has probability density function $f(x)=\\dfrac{2x+1}{12}$ for $0\\le x\\le 3$, and $f(x)=0$ otherwise. What is the mode of $X$?",
+      "parts": [
+        {
+          "label": "A",
+          "text": "$\\dfrac{7}{12}$"
+        },
+        {
+          "label": "B",
+          "text": "$\\dfrac{3}{2}$"
+        },
+        {
+          "label": "C",
+          "text": "$2$"
+        },
+        {
+          "label": "D",
+          "text": "$3$"
+        }
+      ],
+      "marks": 1,
+      "answerLines": 0,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "multiple-choice",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "PDF",
+        "mode at an endpoint"
+      ],
+      "outcomes": [
+        "MAV-12-07"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{D}",
+      "solution": [
+        {
+          "tex": "f'(x)=\\dfrac16>0, \\text{ so } f \\text{ is increasing and its maximum is at } x=3",
+          "mark": "1 mark: D"
+        },
+        {
+          "tex": "\\text{A is the maximum height } f(3),\\ \\text{B is the midpoint of the domain},\\ \\text{C is the median}",
+          "mark": ""
+        }
+      ],
+      "verify": [
+        "bool(diff((2*x+1)/12, x) > 0)",
+        "(2*3+1)*Rational(1,12) == Rational(7,12)",
+        "integrate((2*x+1)/12, (x, 0, 2)) == Rational(1,2)"
+      ]
+    },
+    "easier": {
+      "move": "easier",
+      "stem": "A continuous random variable $X$ has cumulative distribution function $F(x)=\\dfrac{x^2+x}{12}$ for $0\\le x\\le 3$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find $P(X\\le 1)$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Show that the median of $X$ is $2$.",
+          "marks": 1
+        }
+      ],
+      "marks": 2,
+      "answerLines": 5,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "easier",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "CDF",
+        "median"
+      ],
+      "outcomes": [
+        "MAV-12-07"
+      ],
+      "expectFlag": false,
+      "answerTex": "P(X\\le 1)=\\dfrac16",
+      "solution": [
+        {
+          "tex": "P(X\\le 1)=F(1)=\\dfrac{1+1}{12}=\\dfrac16",
+          "mark": "1 mark: correct probability"
+        },
+        {
+          "tex": "F(2)=\\dfrac{4+2}{12}=\\dfrac12, \\text{ so the median is } 2",
+          "mark": "1 mark: shows F(2) = 1/2"
+        }
+      ],
+      "verify": [
+        "Rational(1**2 + 1, 12) == Rational(1,6)",
+        "Rational(2**2 + 2, 12) == Rational(1,2)"
+      ]
+    },
+    "harder": {
+      "move": "harder",
+      "stem": "A continuous random variable $X$ has probability density function $f(x)=\\dfrac{2x+1}{12}$ for $0\\le x\\le 3$, and $f(x)=0$ otherwise.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that $P(X>1)=\\dfrac56$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Four independent observations of $X$ are taken. Find the probability that at least three of them are greater than $1$.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 9,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "harder",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "PDF",
+        "probability by integration",
+        "Binomial distributions"
+      ],
+      "outcomes": [
+        "MAV-12-07"
+      ],
+      "expectFlag": true,
+      "answerTex": "\\dfrac{125}{144}",
+      "solution": [
+        {
+          "tex": "P(X>1)=\\int_1^3 \\dfrac{2x+1}{12}\\,dx=\\dfrac{12-2}{12}=\\dfrac56",
+          "mark": "1 mark: correct integral reaching the given value"
+        },
+        {
+          "tex": "P(\\text{at least } 3)=\\binom{4}{3}\\left(\\dfrac56\\right)^3\\left(\\dfrac16\\right)+\\left(\\dfrac56\\right)^4",
+          "mark": "1 mark: correct binomial expression with p = 5/6"
+        },
+        {
+          "tex": "=\\dfrac{500+625}{1296}=\\dfrac{125}{144}",
+          "mark": "1 mark: correct exact value"
+        }
+      ],
+      "verify": [
+        "integrate((2*x+1)/12, (x, 1, 3)) == Rational(5,6)",
+        "binomial(4,3)*Rational(5,6)**3*Rational(1,6) + Rational(5,6)**4 == Rational(125,144)"
+      ]
+    }
+  },
+  "greyed": {
+    "hence": "The base question already runs on a hence step from the CDF to the median, so a separate hence version would repeat it.",
+    "decide": "There is only one distribution here, so there is no real choice between two options for a student to decide on.",
+    "prove": "Advanced has no proof content for random variables beyond the short show-that already used.",
+    "combine": "Every PDF question already combines with integral calculus, so a combine version would not bring in a new topic."
+  },
+  "ghost": {
+    "stem": "A student was asked to find the median of a continuous random variable $X$ with probability density function $f(x)=\\dfrac{2x+1}{12}$ for $0\\le x\\le 3$. Their working is shown.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "F(x)=\\int_0^x \\dfrac{2t+1}{12}\\,dt"
+      },
+      {
+        "tex": "F(x)=\\dfrac{x^2+x}{12}"
+      },
+      {
+        "tex": "\\text{Median}=F(0.5)"
+      },
+      {
+        "tex": "=\\dfrac{0.5^2+0.5}{12}"
+      },
+      {
+        "tex": "=\\dfrac{1}{16}"
+      }
+    ],
+    "badLine": 2,
+    "errorName": "Confusing PDF and CDF: integrating a CDF, substituting into $F$ instead of solving $F(x)=p$, using $F(0.5)$ for the median",
+    "wrongCircleNote": "That line follows correctly from the one above it.",
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Finds the CDF and sets $F(m)=\\dfrac12$, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Finds the CDF, or equivalent merit"
+      }
+    ],
+    "awarded": 1,
+    "markerNote": "The CDF mark is earned, but both median marks are lost because the student evaluated $F(0.5)$ instead of solving $F(m)=0.5$.",
+    "fix": [
+      {
+        "line": 2,
+        "tex": "F(m)=\\dfrac12:\\quad \\dfrac{m^2+m}{12}=\\dfrac12"
+      },
+      {
+        "line": 3,
+        "tex": "m^2+m-6=0,\\quad (m+3)(m-2)=0"
+      },
+      {
+        "line": 4,
+        "tex": "m=2 \\ \\text{ since } 0\\le m\\le 3"
+      }
+    ],
+    "verify": [
+      "simplify(integrate((2*t+1)/12, (t, 0, x)) - (x**2+x)/12) == 0",
+      "(Rational(1,2)**2 + Rational(1,2))/12 == Rational(1,16)",
+      "set(solve(x**2 + x - 6, x)) == {-3, 2}"
+    ]
+  },
+  "plant": {
+    "stem": "The masses of jars of honey filled by a machine are normally distributed with mean 500 g and standard deviation 8 g. Using $P(Z<1.5)=0.9332$, find how many jars in a batch of 2000 are expected to have a mass less than 488 g.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "z=\\dfrac{488-500}{8}=-1.5",
+        "mark": "1 mark: correct z-score"
+      },
+      {
+        "tex": "P(Z<-1.5)=1-P(Z<1.5)",
+        "mark": ""
+      },
+      {
+        "tex": "P(X<488)=1-0.9332=0.0668",
+        "mark": "1 mark: correct probability using the table value and symmetry"
+      },
+      {
+        "tex": "2000\\times 0.0668=133.6",
+        "mark": ""
+      },
+      {
+        "tex": "\\text{Answer: } 134 \\text{ jars}",
+        "mark": "1 mark: expected number of jars"
+      }
+    ],
+    "finalLine": 4,
+    "options": [
+      {
+        "line": 1,
+        "errorName": "ignoring symmetry",
+        "brokenTex": "P(Z<-1.5)=P(Z<1.5)",
+        "followOn": [
+          {
+            "line": 2,
+            "tex": "P(X<488)=0.9332"
+          },
+          {
+            "line": 3,
+            "tex": "2000\\times 0.9332=1866.4"
+          },
+          {
+            "line": 4,
+            "tex": "\\text{Answer: } 1866 \\text{ jars}"
+          }
+        ],
+        "finals": [
+          "\\text{Answer: } 134 \\text{ jars}",
+          "\\text{Answer: } 185 \\text{ jars}",
+          "\\text{Answer: } 1866 \\text{ jars}",
+          "\\text{Answer: } 0.0668"
+        ],
+        "finalsCorrect": 2,
+        "markerQuote": "A negative z-score is in the lower tail: this area must be less than 0.5.",
+        "awarded": 2,
+        "markerNote": "The probability mark is lost because the table value was used for the lower tail without symmetry; the z-score and the carried-through count earn their marks.",
+        "verify": [
+          "round(2000*Rational(9332,10000)) == 1866"
+        ]
+      },
+      {
+        "line": 1,
+        "errorName": "Using the empirical rule when a table is given or $z$ is not an integer",
+        "brokenTex": "P(Z<-1.5)\\approx\\tfrac12\\left(2.5\\%+16\\%\\right)",
+        "followOn": [
+          {
+            "line": 2,
+            "tex": "P(X<488)\\approx 0.0925"
+          },
+          {
+            "line": 3,
+            "tex": "2000\\times 0.0925=185"
+          },
+          {
+            "line": 4,
+            "tex": "\\text{Answer: } 185 \\text{ jars}"
+          }
+        ],
+        "finals": [
+          "\\text{Answer: } 134 \\text{ jars}",
+          "\\text{Answer: } 185 \\text{ jars}",
+          "\\text{Answer: } 1866 \\text{ jars}",
+          "\\text{Answer: } 0.0668"
+        ],
+        "finalsCorrect": 1,
+        "markerQuote": "No evidence of using the table: the empirical rule only works at whole-number z-scores.",
+        "awarded": 2,
+        "markerNote": "The probability mark is lost because the empirical rule was averaged at a non-integer z-score when a table value was given; the z-score and the carried-through count earn their marks.",
+        "verify": [
+          "2000*(Rational(25,1000) + Rational(16,100))/2 == 185"
+        ]
+      },
+      {
+        "line": 3,
+        "errorName": "Giving a probability when the question asks for a number out of a total",
+        "brokenTex": "\\text{The proportion below } 488 \\text{ g is } 0.0668",
+        "followOn": [
+          {
+            "line": 4,
+            "tex": "\\text{Answer: } 0.0668"
+          }
+        ],
+        "finals": [
+          "\\text{Answer: } 134 \\text{ jars}",
+          "\\text{Answer: } 185 \\text{ jars}",
+          "\\text{Answer: } 1866 \\text{ jars}",
+          "\\text{Answer: } 0.0668"
+        ],
+        "finalsCorrect": 3,
+        "markerQuote": "The question asks how many jars out of 2000, not the probability.",
+        "awarded": 2,
+        "markerNote": "The final mark is lost because the probability was never multiplied by 2000 to give a number of jars.",
+        "verify": [
+          "1 - Rational(9332,10000) == Rational(668,10000)"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Finds the probability 0.0668 with evidence of using the table, or multiplies their probability by 2000 after a correct z-score, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Finds the z-score, or equivalent merit"
+      }
+    ],
+    "verify": [
+      "Rational(488 - 500, 8) == Rational(-3,2)",
+      "round(2000*(1 - Rational(9332,10000))) == 134"
+    ]
+  }
+}

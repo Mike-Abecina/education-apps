@@ -1,0 +1,690 @@
+{
+  "id": "ext2-introduction-complex-numbers",
+  "course": "extension-2",
+  "courseName": "Mathematics Extension 2",
+  "topic": "Introduction to complex numbers",
+  "outcome": "ME2-12-03",
+  "questionNumber": 7,
+  "moveOrder": [
+    "direct",
+    "reverse",
+    "parameter",
+    "show-that",
+    "context",
+    "graph",
+    "explain",
+    "error",
+    "multiple-choice",
+    "harder",
+    "easier",
+    "hence",
+    "decide",
+    "prove",
+    "combine"
+  ],
+  "base": {
+    "move": "direct",
+    "stem": "Let $z = -\\sqrt{3} + i$.",
+    "parts": [
+      {
+        "label": "(a)",
+        "text": "Write $z$ in polar form, using the principal argument.",
+        "marks": 1
+      },
+      {
+        "label": "(b)",
+        "text": "Hence find $z^5$ in the form $a + ib$.",
+        "marks": 2
+      }
+    ],
+    "marks": 3,
+    "answerLines": 8,
+    "tags": {
+      "difficulty": "medium",
+      "demand": "routine",
+      "move": "direct",
+      "setting": "pure",
+      "answer": "exact"
+    },
+    "uses": [
+      "polar form",
+      "principal argument",
+      "de Moivre's theorem"
+    ],
+    "outcomes": [
+      "ME2-12-03"
+    ],
+    "expectFlag": false,
+    "answerTex": "z = 2\\left(\\cos\\dfrac{5\\pi}{6}+i\\sin\\dfrac{5\\pi}{6}\\right),\\quad z^5 = 16\\sqrt{3}+16i",
+    "solution": [
+      {
+        "tex": "|z| = 2,\\ \\text{Arg}(z) = \\dfrac{5\\pi}{6},\\ \\text{so } z = 2\\left(\\cos\\dfrac{5\\pi}{6}+i\\sin\\dfrac{5\\pi}{6}\\right)",
+        "mark": "1 mark: polar form with the second-quadrant argument"
+      },
+      {
+        "tex": "z^5 = 2^5\\left(\\cos\\dfrac{25\\pi}{6}+i\\sin\\dfrac{25\\pi}{6}\\right)",
+        "mark": "1 mark: de Moivre's theorem"
+      },
+      {
+        "tex": "z^5 = 32\\left(\\cos\\dfrac{\\pi}{6}+i\\sin\\dfrac{\\pi}{6}\\right) = 16\\sqrt{3}+16i",
+        "mark": "1 mark: exact Cartesian form"
+      }
+    ],
+    "verify": [
+      "simplify(2*(cos(5*pi/6)+I*sin(5*pi/6)) - (-sqrt(3)+I)) == 0",
+      "simplify(expand((-sqrt(3)+I)**5) - (16*sqrt(3)+16*I)) == 0"
+    ]
+  },
+  "versions": {
+    "reverse": {
+      "move": "reverse",
+      "stem": "The complex number $z$ satisfies $z^3 = -8i$. Find the three possible values of $z$, giving each in the form $a + ib$.",
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "reverse",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "polar form",
+        "de Moivre's theorem",
+        "roots of complex numbers"
+      ],
+      "outcomes": [
+        "ME2-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "z = 2i,\\ \\sqrt{3}-i,\\ -\\sqrt{3}-i",
+      "solution": [
+        {
+          "tex": "-8i = 8\\left(\\cos\\left(-\\dfrac{\\pi}{2}+2k\\pi\\right)+i\\sin\\left(-\\dfrac{\\pi}{2}+2k\\pi\\right)\\right)",
+          "mark": "1 mark: polar form of $-8i$ with the general argument"
+        },
+        {
+          "tex": "z = 2\\left(\\cos\\theta+i\\sin\\theta\\right),\\quad \\theta = -\\dfrac{\\pi}{6}+\\dfrac{2k\\pi}{3} = -\\dfrac{5\\pi}{6},\\ -\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{2}",
+          "mark": "1 mark: modulus 2 and the three arguments"
+        },
+        {
+          "tex": "z = -\\sqrt{3}-i,\\ \\sqrt{3}-i,\\ 2i",
+          "mark": "1 mark: all three roots in Cartesian form"
+        }
+      ],
+      "verify": [
+        "simplify(expand((2*I)**3) + 8*I) == 0",
+        "simplify(expand((sqrt(3)-I)**3) + 8*I) == 0",
+        "simplify(expand((-sqrt(3)-I)**3) + 8*I) == 0"
+      ]
+    },
+    "parameter": {
+      "move": "parameter",
+      "stem": "Find the least positive integer $n$ for which $(-1+i)^n$ is a positive real number, and state the value of $(-1+i)^n$ for this $n$.",
+      "marks": 2,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "parameter",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "polar form",
+        "de Moivre's theorem",
+        "principal argument"
+      ],
+      "outcomes": [
+        "ME2-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "n = 8,\\quad (-1+i)^8 = 16",
+      "solution": [
+        {
+          "tex": "-1+i = \\sqrt{2}\\left(\\cos\\dfrac{3\\pi}{4}+i\\sin\\dfrac{3\\pi}{4}\\right),\\ \\text{so } (-1+i)^n = (\\sqrt{2})^n\\left(\\cos\\dfrac{3n\\pi}{4}+i\\sin\\dfrac{3n\\pi}{4}\\right)",
+          "mark": "1 mark: polar form and de Moivre's theorem"
+        },
+        {
+          "tex": "\\dfrac{3n\\pi}{4} \\text{ must be a multiple of } 2\\pi,\\ \\text{so } 3n \\text{ is a multiple of } 8:\\ n = 8,\\ (-1+i)^8 = (\\sqrt{2})^8 = 16",
+          "mark": "1 mark: least $n$ with the value"
+        }
+      ],
+      "verify": [
+        "simplify(expand((-1+I)**8) - 16) == 0",
+        "simplify(expand((-1+I)**4) + 4) == 0"
+      ]
+    },
+    "show-that": {
+      "move": "show-that",
+      "stem": "Use polar form to show that $\\dfrac{(-\\sqrt{3}+i)^5}{(1+i)^6} = -2+2\\sqrt{3}\\,i$.",
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "show-that",
+        "setting": "pure"
+      },
+      "uses": [
+        "polar form",
+        "de Moivre's theorem",
+        "division in polar form"
+      ],
+      "outcomes": [
+        "ME2-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\dfrac{(-\\sqrt{3}+i)^5}{(1+i)^6} = 4\\left(\\cos\\dfrac{2\\pi}{3}+i\\sin\\dfrac{2\\pi}{3}\\right) = -2+2\\sqrt{3}\\,i",
+      "solution": [
+        {
+          "tex": "-\\sqrt{3}+i = 2\\left(\\cos\\dfrac{5\\pi}{6}+i\\sin\\dfrac{5\\pi}{6}\\right),\\quad 1+i = \\sqrt{2}\\left(\\cos\\dfrac{\\pi}{4}+i\\sin\\dfrac{\\pi}{4}\\right)",
+          "mark": "1 mark: both numbers in polar form"
+        },
+        {
+          "tex": "\\dfrac{32\\left(\\cos\\frac{25\\pi}{6}+i\\sin\\frac{25\\pi}{6}\\right)}{8\\left(\\cos\\frac{3\\pi}{2}+i\\sin\\frac{3\\pi}{2}\\right)} = 4\\left(\\cos\\dfrac{8\\pi}{3}+i\\sin\\dfrac{8\\pi}{3}\\right)",
+          "mark": "1 mark: de Moivre's theorem, then divides moduli and subtracts arguments"
+        },
+        {
+          "tex": "= 4\\left(\\cos\\dfrac{2\\pi}{3}+i\\sin\\dfrac{2\\pi}{3}\\right) = 4\\left(-\\dfrac{1}{2}+\\dfrac{\\sqrt{3}}{2}i\\right) = -2+2\\sqrt{3}\\,i",
+          "mark": "1 mark: reaches the printed result with every step shown"
+        }
+      ],
+      "verify": [
+        "expand((-sqrt(3)+I)**5 - (1+I)**6*(-2+2*sqrt(3)*I)) == 0",
+        "simplify(expand((1+I)**6) + 8*I) == 0"
+      ]
+    },
+    "context": {
+      "move": "context",
+      "stem": "A graphics program stores each point on the screen as a complex number, with distances measured in centimetres from the origin $O$. In each frame of an animation, the program multiplies the position of a marker by $w = 1+\\sqrt{3}\\,i$. The marker starts at the point representing $\\dfrac{1}{2}$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Describe geometrically what one frame does to the position of the marker.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Find the position of the marker after 4 frames in the form $a+ib$, and its distance from $O$ in centimetres.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "context",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "polar form",
+        "rotation and dilation",
+        "de Moivre's theorem"
+      ],
+      "outcomes": [
+        "ME2-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{rotation of } \\dfrac{\\pi}{3} \\text{ anticlockwise about } O \\text{ with enlargement factor } 2;\\quad -4-4\\sqrt{3}\\,i,\\ 8 \\text{ cm}",
+      "solution": [
+        {
+          "tex": "w = 2\\left(\\cos\\dfrac{\\pi}{3}+i\\sin\\dfrac{\\pi}{3}\\right):\\ \\text{rotation of } \\dfrac{\\pi}{3} \\text{ anticlockwise about } O,\\ \\text{distance from } O \\text{ doubled}",
+          "mark": "1 mark: rotation and enlargement both described"
+        },
+        {
+          "tex": "w^4 = 16\\left(\\cos\\dfrac{4\\pi}{3}+i\\sin\\dfrac{4\\pi}{3}\\right) = -8-8\\sqrt{3}\\,i",
+          "mark": "1 mark: de Moivre's theorem for four frames"
+        },
+        {
+          "tex": "\\tfrac{1}{2}w^4 = -4-4\\sqrt{3}\\,i,\\quad \\text{distance from } O = \\tfrac{1}{2}\\times 16 = 8 \\text{ cm}",
+          "mark": "1 mark: position and distance"
+        }
+      ],
+      "verify": [
+        "simplify(2*(cos(pi/3)+I*sin(pi/3)) - (1+sqrt(3)*I)) == 0",
+        "expand(Rational(1,2)*(1+sqrt(3)*I)**4 - (-4-4*sqrt(3)*I)) == 0",
+        "sqrt(4**2 + (4*sqrt(3))**2) == 8"
+      ]
+    },
+    "graph": {
+      "move": "graph",
+      "stem": "The diagram shows the point $P$ representing the complex number $z$ on the complex plane. The length $OP$ is 2 and $OP$ makes an angle of $\\dfrac{2\\pi}{3}$ with the positive real axis.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find $z^4$ in the form $a+ib$.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "Write down the modulus and the principal argument of $\\dfrac{1}{z}$.",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "diagram": "diagrams/graph.svg",
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "graph",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "complex plane",
+        "polar form",
+        "de Moivre's theorem",
+        "principal argument"
+      ],
+      "outcomes": [
+        "ME2-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "z^4 = -8+8\\sqrt{3}\\,i;\\quad \\left|\\dfrac{1}{z}\\right| = \\dfrac{1}{2},\\ \\text{Arg}\\left(\\dfrac{1}{z}\\right) = -\\dfrac{2\\pi}{3}",
+      "solution": [
+        {
+          "tex": "z = 2\\left(\\cos\\dfrac{2\\pi}{3}+i\\sin\\dfrac{2\\pi}{3}\\right),\\ \\text{so } z^4 = 16\\left(\\cos\\dfrac{8\\pi}{3}+i\\sin\\dfrac{8\\pi}{3}\\right)",
+          "mark": "1 mark: reads the polar form from the diagram and applies de Moivre's theorem"
+        },
+        {
+          "tex": "z^4 = 16\\left(\\cos\\dfrac{2\\pi}{3}+i\\sin\\dfrac{2\\pi}{3}\\right) = -8+8\\sqrt{3}\\,i",
+          "mark": "1 mark: exact Cartesian form"
+        },
+        {
+          "tex": "\\left|\\dfrac{1}{z}\\right| = \\dfrac{1}{2},\\quad \\text{Arg}\\left(\\dfrac{1}{z}\\right) = -\\dfrac{2\\pi}{3}",
+          "mark": "1 mark: modulus and principal argument of the reciprocal"
+        }
+      ],
+      "verify": [
+        "simplify(2*(cos(2*pi/3)+I*sin(2*pi/3)) - (-1+sqrt(3)*I)) == 0",
+        "expand((-1+sqrt(3)*I)**4 - (-8+8*sqrt(3)*I)) == 0",
+        "simplify(expand(Rational(1,2)*(cos(-2*pi/3)+I*sin(-2*pi/3))*(-1+sqrt(3)*I)) - 1) == 0"
+      ]
+    },
+    "explain": {
+      "move": "explain",
+      "stem": "Let $z = -\\sqrt{3}+i$. Without expanding, explain why $z^6$ is a real number, and state whether it is positive or negative.",
+      "marks": 2,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "explain",
+        "setting": "pure"
+      },
+      "uses": [
+        "principal argument",
+        "argument of a power",
+        "de Moivre's theorem"
+      ],
+      "outcomes": [
+        "ME2-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\arg(z^6) = 5\\pi,\\ \\text{which is the direction of the negative real axis, so } z^6 = -64 \\text{ is real and negative}",
+      "solution": [
+        {
+          "tex": "\\text{Arg}(z) = \\dfrac{5\\pi}{6},\\ \\text{so } \\arg(z^6) = 6\\times\\dfrac{5\\pi}{6} = 5\\pi",
+          "mark": "1 mark: argument of $z$ and of $z^6$"
+        },
+        {
+          "tex": "5\\pi = \\pi + 4\\pi,\\ \\text{so } z^6 \\text{ lies on the negative real axis: } z^6 = 2^6\\cos 5\\pi = -64 \\text{ (real, negative)}",
+          "mark": "1 mark: links the argument to the negative real axis"
+        }
+      ],
+      "verify": [
+        "simplify(expand((-sqrt(3)+I)**6) + 64) == 0",
+        "simplify(2*(cos(5*pi/6)+I*sin(5*pi/6)) - (-sqrt(3)+I)) == 0"
+      ]
+    },
+    "multiple-choice": {
+      "move": "multiple-choice",
+      "stem": "What is the principal argument of $(-1-i)^3$?",
+      "parts": [
+        {
+          "label": "A",
+          "text": "$-\\dfrac{9\\pi}{4}$"
+        },
+        {
+          "label": "B",
+          "text": "$-\\dfrac{\\pi}{4}$"
+        },
+        {
+          "label": "C",
+          "text": "$\\dfrac{3\\pi}{4}$"
+        },
+        {
+          "label": "D",
+          "text": "$\\dfrac{7\\pi}{4}$"
+        }
+      ],
+      "marks": 1,
+      "answerLines": 0,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "multiple-choice",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "principal argument",
+        "argument of a power"
+      ],
+      "outcomes": [
+        "ME2-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{B}",
+      "solution": [
+        {
+          "tex": "\\text{Arg}(-1-i) = -\\dfrac{3\\pi}{4} \\text{ (third quadrant)},\\quad 3\\times\\left(-\\dfrac{3\\pi}{4}\\right) = -\\dfrac{9\\pi}{4}"
+        },
+        {
+          "tex": "-\\dfrac{9\\pi}{4}+2\\pi = -\\dfrac{\\pi}{4}:\\ \\text{B. (A is not reduced; C uses } \\tfrac{\\pi}{4} \\text{ for } -1-i\\text{; D is reduced into } [0,2\\pi))",
+          "mark": "1 mark: B"
+        }
+      ],
+      "verify": [
+        "simplify(expand((-1-I)**3) - (2-2*I)) == 0",
+        "simplify(atan2(-2, 2) + pi/4) == 0"
+      ]
+    },
+    "easier": {
+      "move": "easier",
+      "stem": "Let $z = 2\\left(\\cos\\dfrac{3\\pi}{4}+i\\sin\\dfrac{3\\pi}{4}\\right)$. Use de Moivre's theorem to find $z^2$ in the form $a+ib$.",
+      "marks": 2,
+      "answerLines": 5,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "easier",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "polar form",
+        "de Moivre's theorem"
+      ],
+      "outcomes": [
+        "ME2-12-03"
+      ],
+      "expectFlag": false,
+      "answerTex": "z^2 = -4i",
+      "solution": [
+        {
+          "tex": "z^2 = 2^2\\left(\\cos\\dfrac{3\\pi}{2}+i\\sin\\dfrac{3\\pi}{2}\\right)",
+          "mark": "1 mark: squares the modulus and doubles the argument"
+        },
+        {
+          "tex": "z^2 = 4(0-i) = -4i",
+          "mark": "1 mark: Cartesian form"
+        }
+      ],
+      "verify": [
+        "simplify(expand((2*(cos(3*pi/4)+I*sin(3*pi/4)))**2) + 4*I) == 0"
+      ]
+    },
+    "harder": {
+      "move": "harder",
+      "stem": "It is given that $e^{i\\theta} = \\cos\\theta+i\\sin\\theta$ for all real $\\theta$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that $1+e^{i\\theta} = 2\\cos\\dfrac{\\theta}{2}\\,e^{i\\theta/2}$.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "Hence find the exact value of $\\left(1+e^{i\\pi/3}\\right)^6$.",
+          "marks": 2
+        }
+      ],
+      "marks": 4,
+      "answerLines": 10,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "harder",
+        "setting": "unfamiliar",
+        "answer": "exact"
+      },
+      "uses": [
+        "exponential form",
+        "Euler form",
+        "complex exponentials",
+        "de Moivre's theorem"
+      ],
+      "outcomes": [
+        "ME2-12-03"
+      ],
+      "answerTex": "\\left(1+e^{i\\pi/3}\\right)^6 = -27",
+      "solution": [
+        {
+          "tex": "1+e^{i\\theta} = e^{i\\theta/2}\\left(e^{-i\\theta/2}+e^{i\\theta/2}\\right)",
+          "mark": "1 mark: factors out $e^{i\\theta/2}$"
+        },
+        {
+          "tex": "e^{-i\\theta/2}+e^{i\\theta/2} = 2\\cos\\dfrac{\\theta}{2},\\ \\text{so } 1+e^{i\\theta} = 2\\cos\\dfrac{\\theta}{2}\\,e^{i\\theta/2}",
+          "mark": "1 mark: the sine terms cancel, giving the result"
+        },
+        {
+          "tex": "\\theta = \\dfrac{\\pi}{3}:\\quad 1+e^{i\\pi/3} = 2\\cos\\dfrac{\\pi}{6}\\,e^{i\\pi/6} = \\sqrt{3}\\,e^{i\\pi/6}",
+          "mark": "1 mark: uses part (a) with $\\theta = \\dfrac{\\pi}{3}$"
+        },
+        {
+          "tex": "\\left(1+e^{i\\pi/3}\\right)^6 = (\\sqrt{3})^6 e^{i\\pi} = -27",
+          "mark": "1 mark: sixth power in exact form"
+        }
+      ],
+      "verify": [
+        "expand(1 + cos(pi/3) + I*sin(pi/3) - 2*cos(pi/6)*(cos(pi/6) + I*sin(pi/6))) == 0",
+        "simplify(expand((Rational(3,2) + sqrt(3)*I/2)**6) + 27) == 0",
+        "simplify(1 + cos(x) - 2*cos(x/2)**2) == 0"
+      ]
+    }
+  },
+  "greyed": {
+    "hence": "The base question is already a hence chain (polar form, then the power), so a separate hence version would repeat it.",
+    "decide": "Raising a number in polar form to a power has one method and one answer, so there is nothing for the student to decide between.",
+    "prove": "Proving de Moivre's theorem by induction is a different question from using it to find a power, not a version of this one.",
+    "combine": "Joining this with another topic, such as trigonometric identities from de Moivre's theorem, would turn a short power question into a long late-paper chain."
+  },
+  "ghost": {
+    "stem": "A student was asked to express $(-\\sqrt{3}-i)^3$ in the form $a+ib$ using polar form. Their working is shown.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "|z| = \\sqrt{(-\\sqrt{3})^2+(-1)^2} = 2"
+      },
+      {
+        "tex": "\\text{Arg}(z) = \\tan^{-1}\\dfrac{-1}{-\\sqrt{3}} = \\dfrac{\\pi}{6}"
+      },
+      {
+        "tex": "z = 2\\left(\\cos\\dfrac{\\pi}{6}+i\\sin\\dfrac{\\pi}{6}\\right)"
+      },
+      {
+        "tex": "z^3 = 2^3\\left(\\cos\\dfrac{\\pi}{2}+i\\sin\\dfrac{\\pi}{2}\\right)"
+      },
+      {
+        "tex": "z^3 = 8i"
+      }
+    ],
+    "badLine": 1,
+    "errorName": "**Argument**: wrong quadrant from $\\tan^{-1}\\dfrac ba$",
+    "wrongCircleNote": "That line follows correctly from the one above it.",
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Writes $z$ in correct polar form, or applies de Moivre's theorem correctly to their polar form and converts to Cartesian form, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Finds the modulus of $z$, or attempts to use de Moivre's theorem, or equivalent merit"
+      }
+    ],
+    "awarded": 2,
+    "markerNote": "The polar form mark was lost because $-\\sqrt{3}-i$ is in the third quadrant, so its principal argument is $-\\dfrac{5\\pi}{6}$, not $\\dfrac{\\pi}{6}$; the later steps follow correctly from the error.",
+    "fix": [
+      {
+        "line": 1,
+        "tex": "\\text{Arg}(z) = -\\pi+\\tan^{-1}\\dfrac{1}{\\sqrt{3}} = -\\dfrac{5\\pi}{6} \\quad \\text{(third quadrant)}"
+      },
+      {
+        "line": 2,
+        "tex": "z = 2\\left(\\cos\\left(-\\dfrac{5\\pi}{6}\\right)+i\\sin\\left(-\\dfrac{5\\pi}{6}\\right)\\right)"
+      },
+      {
+        "line": 3,
+        "tex": "z^3 = 2^3\\left(\\cos\\left(-\\dfrac{5\\pi}{2}\\right)+i\\sin\\left(-\\dfrac{5\\pi}{2}\\right)\\right) = 8\\left(\\cos\\left(-\\dfrac{\\pi}{2}\\right)+i\\sin\\left(-\\dfrac{\\pi}{2}\\right)\\right)"
+      },
+      {
+        "line": 4,
+        "tex": "z^3 = -8i"
+      }
+    ],
+    "verify": [
+      "simplify(expand((-sqrt(3)-I)**3) + 8*I) == 0",
+      "simplify(2*(cos(-5*pi/6)+I*sin(-5*pi/6)) - (-sqrt(3)-I)) == 0",
+      "simplify(expand((sqrt(3)+I)**3) - 8*I) == 0"
+    ]
+  },
+  "plant": {
+    "stem": "Find the four roots of $z^4 = -16$, giving each in the form $a+ib$.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "-16 = 16\\left(\\cos(\\pi+2k\\pi)+i\\sin(\\pi+2k\\pi)\\right)",
+        "mark": "1 mark: polar form of $-16$ with the general argument"
+      },
+      {
+        "tex": "z = 2\\left(\\cos\\dfrac{(2k+1)\\pi}{4}+i\\sin\\dfrac{(2k+1)\\pi}{4}\\right),\\quad k=0,1,2,3",
+        "mark": "1 mark: modulus 2 and arguments from de Moivre's theorem"
+      },
+      {
+        "tex": "\\arg z = \\dfrac{\\pi}{4},\\ \\dfrac{3\\pi}{4},\\ \\dfrac{5\\pi}{4},\\ \\dfrac{7\\pi}{4}"
+      },
+      {
+        "tex": "z = \\sqrt2+\\sqrt2\\,i,\\ -\\sqrt2+\\sqrt2\\,i,\\ -\\sqrt2-\\sqrt2\\,i,\\ \\sqrt2-\\sqrt2\\,i",
+        "mark": "1 mark: all four roots in Cartesian form"
+      }
+    ],
+    "finalLine": 3,
+    "options": [
+      {
+        "line": 0,
+        "errorName": "the general argument of $-1$ written as $2k\\pi$",
+        "brokenTex": "-16 = 16\\left(\\cos 2k\\pi+i\\sin 2k\\pi\\right)",
+        "followOn": [
+          {
+            "line": 1,
+            "tex": "z = 2\\left(\\cos\\dfrac{k\\pi}{2}+i\\sin\\dfrac{k\\pi}{2}\\right),\\quad k=0,1,2,3"
+          },
+          {
+            "line": 2,
+            "tex": "\\arg z = 0,\\ \\dfrac{\\pi}{2},\\ \\pi,\\ \\dfrac{3\\pi}{2}"
+          },
+          {
+            "line": 3,
+            "tex": "z = 2,\\ 2i,\\ -2,\\ -2i"
+          }
+        ],
+        "finals": [
+          "z = \\sqrt2+\\sqrt2\\,i,\\ -\\sqrt2+\\sqrt2\\,i,\\ -\\sqrt2-\\sqrt2\\,i,\\ \\sqrt2-\\sqrt2\\,i",
+          "z = 2,\\ 2i,\\ -2,\\ -2i",
+          "z = 1,\\ i,\\ -1,\\ -i",
+          "z = \\dfrac{1+i}{\\sqrt2},\\ \\dfrac{-1+i}{\\sqrt2},\\ \\dfrac{-1-i}{\\sqrt2},\\ \\dfrac{1-i}{\\sqrt2}"
+        ],
+        "finalsCorrect": 1,
+        "markerQuote": "This is the argument of $+16$. The argument of $-16$ is $\\pi+2k\\pi$.",
+        "awarded": 2,
+        "markerNote": "The first mark was lost because $-16$ has argument $\\pi+2k\\pi$, so the answers are the fourth roots of $16$; the later marks are awarded for correct follow-through.",
+        "verify": [
+          "(2*I)**4 == 16",
+          "(-2)**4 == 16"
+        ]
+      },
+      {
+        "line": 1,
+        "errorName": "**Roots of numbers**: arguments listed without the modulus",
+        "brokenTex": "z = \\cos\\dfrac{(2k+1)\\pi}{4}+i\\sin\\dfrac{(2k+1)\\pi}{4},\\quad k=0,1,2,3",
+        "followOn": [
+          {
+            "line": 3,
+            "tex": "z = \\dfrac{1+i}{\\sqrt2},\\ \\dfrac{-1+i}{\\sqrt2},\\ \\dfrac{-1-i}{\\sqrt2},\\ \\dfrac{1-i}{\\sqrt2}"
+          }
+        ],
+        "finals": [
+          "z = 2,\\ 2i,\\ -2,\\ -2i",
+          "z = \\sqrt2+\\sqrt2\\,i,\\ -\\sqrt2+\\sqrt2\\,i,\\ -\\sqrt2-\\sqrt2\\,i,\\ \\sqrt2-\\sqrt2\\,i",
+          "z = \\dfrac{1+i}{\\sqrt2},\\ \\dfrac{-1+i}{\\sqrt2},\\ \\dfrac{-1-i}{\\sqrt2},\\ \\dfrac{1-i}{\\sqrt2}",
+          "z = 1,\\ i,\\ -1,\\ -i"
+        ],
+        "finalsCorrect": 2,
+        "markerQuote": "Where is the modulus? $|z|^4 = 16$ gives $|z| = 2$.",
+        "awarded": 2,
+        "markerNote": "The second mark was lost because the modulus $16^{1/4} = 2$ was left out, so the answers are the fourth roots of $-1$ and lie on the unit circle.",
+        "verify": [
+          "simplify(expand(((1+I)/sqrt(2))**4) + 1) == 0"
+        ]
+      },
+      {
+        "line": 1,
+        "errorName": "roots not equally spaced",
+        "brokenTex": "z = 2\\left(\\cos\\left(\\dfrac{\\pi}{4}+\\dfrac{k\\pi}{4}\\right)+i\\sin\\left(\\dfrac{\\pi}{4}+\\dfrac{k\\pi}{4}\\right)\\right),\\quad k=0,1,2,3",
+        "followOn": [
+          {
+            "line": 2,
+            "tex": "\\arg z = \\dfrac{\\pi}{4},\\ \\dfrac{\\pi}{2},\\ \\dfrac{3\\pi}{4},\\ \\pi"
+          },
+          {
+            "line": 3,
+            "tex": "z = \\sqrt2+\\sqrt2\\,i,\\ 2i,\\ -\\sqrt2+\\sqrt2\\,i,\\ -2"
+          }
+        ],
+        "finals": [
+          "z = \\sqrt2+\\sqrt2\\,i,\\ 2i,\\ -\\sqrt2+\\sqrt2\\,i,\\ -2",
+          "z = \\sqrt2+\\sqrt2\\,i,\\ -\\sqrt2+\\sqrt2\\,i,\\ -\\sqrt2-\\sqrt2\\,i,\\ \\sqrt2-\\sqrt2\\,i",
+          "z = 2,\\ 2i,\\ -2,\\ -2i",
+          "z = \\dfrac{1+i}{\\sqrt2},\\ \\dfrac{-1+i}{\\sqrt2},\\ \\dfrac{-1-i}{\\sqrt2},\\ \\dfrac{1-i}{\\sqrt2}"
+        ],
+        "finalsCorrect": 0,
+        "markerQuote": "Four fourth roots are $\\dfrac{2\\pi}{4}$ apart, at the vertices of a square. These are only $\\dfrac{\\pi}{4}$ apart.",
+        "awarded": 1,
+        "markerNote": "The second and third marks were lost because $2k\\pi$ was divided by 8 instead of 4, so the roots are not spread evenly around the circle and two of them ($2i$ and $-2$) do not satisfy the equation.",
+        "verify": [
+          "(2*I)**4 + 16 == 32",
+          "(-2)**4 + 16 == 32"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Finds the modulus and the four arguments of the roots, or gives four correct Cartesian roots of their equation, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Writes $-16$ in polar form with a correct argument, or finds the modulus of the roots, or equivalent merit"
+      }
+    ],
+    "verify": [
+      "simplify(expand((sqrt(2)+sqrt(2)*I)**4) + 16) == 0",
+      "simplify(expand((-sqrt(2)+sqrt(2)*I)**4) + 16) == 0",
+      "simplify(expand((-sqrt(2)-sqrt(2)*I)**4) + 16) == 0",
+      "simplify(expand((sqrt(2)-sqrt(2)*I)**4) + 16) == 0"
+    ]
+  }
+}

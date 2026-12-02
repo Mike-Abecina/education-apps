@@ -1,0 +1,720 @@
+{
+  "id": "std2-trigonometry",
+  "course": "standard-2",
+  "courseName": "Mathematics Standard 2",
+  "topic": "Trigonometry",
+  "outcome": "MST-12-S2-04",
+  "questionNumber": 7,
+  "moveOrder": [
+    "direct",
+    "reverse",
+    "parameter",
+    "show-that",
+    "context",
+    "graph",
+    "explain",
+    "error",
+    "multiple-choice",
+    "harder",
+    "easier",
+    "hence",
+    "decide",
+    "prove",
+    "combine"
+  ],
+  "base": {
+    "move": "direct",
+    "stem": "In triangle $ABC$, $AB = 9.2$ cm, $AC = 12.5$ cm and $\\angle BAC = 48^\\circ$.",
+    "parts": [
+      {
+        "label": "(a)",
+        "text": "Find the area of triangle $ABC$, correct to 1 decimal place.",
+        "marks": 1
+      },
+      {
+        "label": "(b)",
+        "text": "Find the length of $BC$, correct to 1 decimal place.",
+        "marks": 2
+      }
+    ],
+    "marks": 3,
+    "answerLines": 6,
+    "tags": {
+      "difficulty": "medium",
+      "demand": "routine",
+      "move": "direct",
+      "setting": "pure",
+      "answer": "rounded"
+    },
+    "uses": [
+      "area rule",
+      "cosine rule"
+    ],
+    "outcomes": [
+      "MST-12-S2-04"
+    ],
+    "answerTex": "\\text{(a) } 42.7\\ \\text{cm}^2 \\qquad \\text{(b) } BC \\approx 9.3\\ \\text{cm}",
+    "solution": [
+      {
+        "tex": "\\text{Area} = \\tfrac12(9.2)(12.5)\\sin 48^\\circ = 42.73\\ldots \\approx 42.7\\ \\text{cm}^2",
+        "mark": "1 mark: area rule with the included angle"
+      },
+      {
+        "tex": "BC^2 = 9.2^2 + 12.5^2 - 2(9.2)(12.5)\\cos 48^\\circ",
+        "mark": "1 mark: correct substitution into the cosine rule"
+      },
+      {
+        "tex": "BC^2 = 86.98\\ldots"
+      },
+      {
+        "tex": "BC = \\sqrt{86.98\\ldots} = 9.32\\ldots \\approx 9.3\\ \\text{cm}",
+        "mark": "1 mark: length of BC"
+      }
+    ],
+    "verify": [
+      "bool(abs(N(Rational(1,2)*Rational(92,10)*Rational(125,10)*sin(48*pi/180)) - 42.7) < 0.05)",
+      "bool(abs(N(sqrt(Rational(92,10)**2 + Rational(125,10)**2 - 2*Rational(92,10)*Rational(125,10)*cos(48*pi/180))) - 9.3) < 0.05)"
+    ]
+  },
+  "versions": {
+    "reverse": {
+      "move": "reverse",
+      "stem": "Triangle $ABC$ has $AB = 9.2$ cm and $AC = 12.5$ cm. Its area is $40\\ \\text{cm}^2$ and $\\angle BAC$ is obtuse. Find the size of $\\angle BAC$, correct to the nearest minute.",
+      "marks": 3,
+      "answerLines": 5,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "reverse",
+        "setting": "pure",
+        "answer": "rounded"
+      },
+      "uses": [
+        "area rule",
+        "inverse sine",
+        "obtuse angle"
+      ],
+      "outcomes": [
+        "MST-12-S2-04"
+      ],
+      "answerTex": "\\angle BAC = 135^\\circ 55'",
+      "solution": [
+        {
+          "tex": "\\tfrac12(9.2)(12.5)\\sin A = 40",
+          "mark": "1 mark: area rule set equal to 40"
+        },
+        {
+          "tex": "\\sin A = \\dfrac{80}{115} = 0.6956\\ldots"
+        },
+        {
+          "tex": "\\sin^{-1}(0.6956\\ldots) = 44^\\circ 5'\\ \\text{(acute value)}",
+          "mark": "1 mark: acute value from the calculator"
+        },
+        {
+          "tex": "\\angle BAC = 180^\\circ - 44^\\circ 5' = 135^\\circ 55'",
+          "mark": "1 mark: obtuse angle"
+        }
+      ],
+      "verify": [
+        "bool(abs(N(asin(Rational(80,115))*180/pi) - N(44 + Rational(5,60))) < Rational(1,120))",
+        "bool(abs(N(180 - asin(Rational(80,115))*180/pi) - N(135 + Rational(55,60))) < Rational(1,120))"
+      ]
+    },
+    "parameter": {
+      "move": "parameter",
+      "stem": "A triangle has two sides of lengths $x$ cm and $2x$ cm, and the angle between these two sides is $48^\\circ$. The area of the triangle is $50\\ \\text{cm}^2$. Find the value of $x$, correct to 1 decimal place.",
+      "marks": 2,
+      "answerLines": 4,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "parameter",
+        "setting": "pure",
+        "answer": "rounded"
+      },
+      "uses": [
+        "area rule",
+        "solving x^2 = k"
+      ],
+      "outcomes": [
+        "MST-12-S2-04"
+      ],
+      "answerTex": "x \\approx 8.2",
+      "solution": [
+        {
+          "tex": "\\tfrac12(x)(2x)\\sin 48^\\circ = 50",
+          "mark": "1 mark: area rule in terms of x"
+        },
+        {
+          "tex": "x^2 = \\dfrac{50}{\\sin 48^\\circ} = 67.28\\ldots"
+        },
+        {
+          "tex": "x = \\sqrt{67.28\\ldots} = 8.20\\ldots \\approx 8.2\\quad (x > 0)",
+          "mark": "1 mark: value of x"
+        }
+      ],
+      "verify": [
+        "simplify(Rational(1,2)*x*(2*x)*sin(48*pi/180) - x**2*sin(48*pi/180)) == 0",
+        "bool(abs(N(sqrt(50/sin(48*pi/180))) - 8.2) < 0.05)"
+      ]
+    },
+    "show-that": {
+      "move": "show-that",
+      "stem": "In triangle $ABC$, $AB = 9.2$ cm, $AC = 12.5$ cm and $\\angle BAC = 48^\\circ$. The point $D$ lies on $AC$ so that $BD$ is perpendicular to $AC$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that the area of triangle $ABC$ is $42.7\\ \\text{cm}^2$, correct to 1 decimal place.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Hence, find the length of $BD$, correct to 1 decimal place.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 5,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "routine",
+        "move": "show-that",
+        "setting": "pure",
+        "answer": "rounded"
+      },
+      "uses": [
+        "area rule",
+        "area as half base times height"
+      ],
+      "outcomes": [
+        "MST-12-S2-04"
+      ],
+      "answerTex": "\\text{(b) } BD \\approx 6.8\\ \\text{cm}",
+      "solution": [
+        {
+          "tex": "\\text{Area} = \\tfrac12(9.2)(12.5)\\sin 48^\\circ = 42.73\\ldots \\approx 42.7\\ \\text{cm}^2",
+          "mark": "1 mark: substitution shown with the value beyond 1 decimal place"
+        },
+        {
+          "tex": "\\tfrac12 \\times 12.5 \\times BD = 42.7",
+          "mark": "1 mark: area as half base times height with base AC"
+        },
+        {
+          "tex": "BD = \\dfrac{2 \\times 42.7}{12.5} = 6.83\\ldots \\approx 6.8\\ \\text{cm}",
+          "mark": "1 mark: length of BD"
+        }
+      ],
+      "verify": [
+        "bool(abs(N(Rational(1,2)*Rational(92,10)*Rational(125,10)*sin(48*pi/180)) - 42.7) < 0.05)",
+        "bool(abs(2*Rational(427,10)/Rational(125,10) - Rational(68,10)) < Rational(5,100))",
+        "bool(abs(N(Rational(92,10)*sin(48*pi/180)) - 6.8) < 0.05)"
+      ]
+    },
+    "context": {
+      "move": "context",
+      "stem": "A triangular shade sail is fixed to three posts. Two edges of the sail are 4.6 m and 5.8 m long, and the angle between them is $71^\\circ$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the length of the third edge of the sail, correct to 1 decimal place.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "Cord is sewn along all three edges of the sail. The cord is sold only in whole metres. How many metres of cord must be bought?",
+          "marks": 1
+        }
+      ],
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "context",
+        "setting": "context",
+        "answer": "rounded"
+      },
+      "uses": [
+        "cosine rule",
+        "perimeter",
+        "rounding up"
+      ],
+      "outcomes": [
+        "MST-12-S2-04"
+      ],
+      "answerTex": "\\text{(a) } 6.1\\ \\text{m} \\qquad \\text{(b) } 17\\ \\text{m}",
+      "solution": [
+        {
+          "tex": "c^2 = 4.6^2 + 5.8^2 - 2(4.6)(5.8)\\cos 71^\\circ",
+          "mark": "1 mark: correct substitution into the cosine rule"
+        },
+        {
+          "tex": "c = \\sqrt{37.42\\ldots} = 6.11\\ldots \\approx 6.1\\ \\text{m}",
+          "mark": "1 mark: length of the third edge"
+        },
+        {
+          "tex": "\\text{Perimeter} = 4.6 + 5.8 + 6.11\\ldots = 16.51\\ldots\\ \\text{m}"
+        },
+        {
+          "tex": "\\text{Buy } 17\\ \\text{m of cord (round up so there is enough)}",
+          "mark": "1 mark: perimeter rounded up to whole metres"
+        }
+      ],
+      "verify": [
+        "bool(abs(N(sqrt(Rational(46,10)**2 + Rational(58,10)**2 - 2*Rational(46,10)*Rational(58,10)*cos(71*pi/180))) - 6.1) < 0.05)",
+        "ceiling(N(Rational(46,10) + Rational(58,10) + sqrt(Rational(46,10)**2 + Rational(58,10)**2 - 2*Rational(46,10)*Rational(58,10)*cos(71*pi/180)))) == 17"
+      ]
+    },
+    "graph": {
+      "move": "graph",
+      "stem": "The diagram shows a compass radial survey from the point $O$. Point $A$ is 50 m from $O$ and point $B$ is 64 m from $O$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Write down the true bearing of $B$ from $O$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Find the size of $\\angle AOB$.",
+          "marks": 1
+        },
+        {
+          "label": "(c)",
+          "text": "Find the distance $AB$, correct to the nearest metre.",
+          "marks": 2
+        }
+      ],
+      "marks": 4,
+      "answerLines": 7,
+      "diagram": "diagrams/graph.svg",
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "graph",
+        "setting": "context",
+        "answer": "rounded"
+      },
+      "uses": [
+        "compass bearings",
+        "angles from a radial survey",
+        "cosine rule"
+      ],
+      "outcomes": [
+        "MST-12-S2-04"
+      ],
+      "answerTex": "\\text{(a) } 140^\\circ\\text{T} \\qquad \\text{(b) } 105^\\circ \\qquad \\text{(c) } AB \\approx 91\\ \\text{m}",
+      "solution": [
+        {
+          "tex": "\\text{Bearing of } B \\text{ from } O = 180^\\circ - 40^\\circ = 140^\\circ\\text{T}",
+          "mark": "1 mark: true bearing of B"
+        },
+        {
+          "tex": "\\angle AOB = 180^\\circ - 35^\\circ - 40^\\circ = 105^\\circ",
+          "mark": "1 mark: angle between the rays"
+        },
+        {
+          "tex": "AB^2 = 50^2 + 64^2 - 2(50)(64)\\cos 105^\\circ",
+          "mark": "1 mark: correct substitution into the cosine rule"
+        },
+        {
+          "tex": "AB = \\sqrt{8252.4\\ldots} = 90.8\\ldots \\approx 91\\ \\text{m}",
+          "mark": "1 mark: distance AB"
+        }
+      ],
+      "verify": [
+        "180 - 40 == 140",
+        "180 - 35 - 40 == 105",
+        "bool(abs(N(sqrt(50**2 + 64**2 - 2*50*64*cos(105*pi/180))) - 91) < 0.5)"
+      ]
+    },
+    "explain": {
+      "move": "explain",
+      "stem": "In triangle $ABC$, $AB = 9.2$ cm, $AC = 12.5$ cm and $BC = 16.5$ cm. Without finding the size of any angle, explain why $\\angle BAC$ is obtuse.",
+      "marks": 2,
+      "answerLines": 4,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "explain",
+        "setting": "pure"
+      },
+      "uses": [
+        "cosine rule for an angle",
+        "sign of cosine"
+      ],
+      "outcomes": [
+        "MST-12-S2-04"
+      ],
+      "answerTex": "\\cos A = -\\dfrac{31.36}{230} < 0,\\ \\text{so } \\angle BAC \\text{ is obtuse}",
+      "solution": [
+        {
+          "tex": "\\cos A = \\dfrac{9.2^2 + 12.5^2 - 16.5^2}{2(9.2)(12.5)} = \\dfrac{-31.36}{230}",
+          "mark": "1 mark: cosine rule with BC opposite A (or showing BC^2 > AB^2 + AC^2)"
+        },
+        {
+          "tex": "\\cos A \\approx -0.136 < 0,\\ \\text{and cosine is negative only for angles between } 90^\\circ \\text{ and } 180^\\circ",
+          "mark": "1 mark: negative cosine gives an obtuse angle"
+        }
+      ],
+      "verify": [
+        "simplify((Rational(92,10)**2 + Rational(125,10)**2 - Rational(165,10)**2)/(2*Rational(92,10)*Rational(125,10)) + Rational(3136,23000)) == 0",
+        "bool(Rational(92,10)**2 + Rational(125,10)**2 - Rational(165,10)**2 < 0)"
+      ]
+    },
+    "multiple-choice": {
+      "move": "multiple-choice",
+      "stem": "In triangle $ABC$, $AB = 9.2$ cm, $AC = 12.5$ cm and $\\angle BAC = 48^\\circ$. Which expression gives the length of $BC$ in centimetres?",
+      "parts": [
+        {
+          "label": "A",
+          "text": "$\\sqrt{9.2^2 + 12.5^2}$"
+        },
+        {
+          "label": "B",
+          "text": "$9.2^2 + 12.5^2 - 2(9.2)(12.5)\\cos 48^\\circ$"
+        },
+        {
+          "label": "C",
+          "text": "$\\sqrt{9.2^2 + 12.5^2 - 2(9.2)(12.5)\\cos 48^\\circ}$"
+        },
+        {
+          "label": "D",
+          "text": "$\\sqrt{9.2^2 + 12.5^2 - 2(9.2)(12.5)\\sin 48^\\circ}$"
+        }
+      ],
+      "marks": 1,
+      "answerLines": 2,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "multiple-choice",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "cosine rule"
+      ],
+      "outcomes": [
+        "MST-12-S2-04"
+      ],
+      "answerTex": "\\text{C}",
+      "solution": [
+        {
+          "tex": "BC^2 = 9.2^2 + 12.5^2 - 2(9.2)(12.5)\\cos 48^\\circ"
+        },
+        {
+          "tex": "BC = \\sqrt{9.2^2 + 12.5^2 - 2(9.2)(12.5)\\cos 48^\\circ}\\ \\Rightarrow\\ \\text{C}",
+          "mark": "1 mark: C (A uses Pythagoras in a non-right triangle, B leaves out the square root, D uses sine for cosine)"
+        }
+      ],
+      "verify": [
+        "bool(abs(N(sqrt(Rational(92,10)**2 + Rational(125,10)**2 - 2*Rational(92,10)*Rational(125,10)*cos(48*pi/180))) - 9.327) < 0.001)",
+        "bool(abs(N(sqrt(Rational(92,10)**2 + Rational(125,10)**2)) - 9.327) > 1)"
+      ]
+    },
+    "harder": {
+      "move": "harder",
+      "stem": "In triangle $PQR$, $PQ = 14.2$ cm, $QR = 9.5$ cm and $\\angle QPR = 38^\\circ$. The angle $\\angle PRQ$ is obtuse. Find the length of $PR$, correct to 1 decimal place.",
+      "marks": 4,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "harder",
+        "setting": "pure",
+        "answer": "rounded"
+      },
+      "uses": [
+        "sine rule for an obtuse angle",
+        "angle sum of a triangle",
+        "sine rule for a side"
+      ],
+      "outcomes": [
+        "MST-12-S2-04"
+      ],
+      "answerTex": "PR \\approx 7.5\\ \\text{cm}",
+      "solution": [
+        {
+          "tex": "\\dfrac{\\sin R}{14.2} = \\dfrac{\\sin 38^\\circ}{9.5},\\quad \\sin R = 0.9202\\ldots",
+          "mark": "1 mark: sine rule for angle R"
+        },
+        {
+          "tex": "R = 180^\\circ - 66^\\circ 58' = 113^\\circ 2'",
+          "mark": "1 mark: obtuse angle R"
+        },
+        {
+          "tex": "Q = 180^\\circ - 38^\\circ - 113^\\circ 2' = 28^\\circ 58'",
+          "mark": "1 mark: third angle Q"
+        },
+        {
+          "tex": "PR = \\dfrac{9.5\\sin 28^\\circ 58'}{\\sin 38^\\circ} = 7.47\\ldots \\approx 7.5\\ \\text{cm}",
+          "mark": "1 mark: length of PR"
+        }
+      ],
+      "verify": [
+        "bool(abs(N(180 - asin(Rational(142,10)*sin(38*pi/180)/Rational(95,10))*180/pi) - N(113 + Rational(2,60))) < Rational(1,120))",
+        "bool(abs(N(Rational(95,10)*sin(asin(Rational(142,10)*sin(38*pi/180)/Rational(95,10)) - 38*pi/180)/sin(38*pi/180)) - 7.5) < 0.05)"
+      ]
+    },
+    "easier": {
+      "move": "easier",
+      "stem": "In triangle $ABC$, $AB = 8$ cm, $AC = 10$ cm and $\\angle BAC = 60^\\circ$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Use the cosine rule $a^2 = b^2 + c^2 - 2bc\\cos A$ to show that $BC^2 = 84$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Hence, find the length of $BC$, correct to 1 decimal place.",
+          "marks": 1
+        }
+      ],
+      "marks": 2,
+      "answerLines": 4,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "easier",
+        "setting": "pure",
+        "answer": "rounded"
+      },
+      "uses": [
+        "cosine rule"
+      ],
+      "outcomes": [
+        "MST-12-S2-04"
+      ],
+      "answerTex": "BC \\approx 9.2\\ \\text{cm}",
+      "solution": [
+        {
+          "tex": "BC^2 = 10^2 + 8^2 - 2(10)(8)\\cos 60^\\circ"
+        },
+        {
+          "tex": "BC^2 = 100 + 64 - 160 \\times 0.5 = 84",
+          "mark": "1 mark: substitution reaching 84"
+        },
+        {
+          "tex": "BC = \\sqrt{84} = 9.16\\ldots \\approx 9.2\\ \\text{cm}",
+          "mark": "1 mark: length of BC"
+        }
+      ],
+      "verify": [
+        "simplify(10**2 + 8**2 - 2*10*8*cos(pi/3) - 84) == 0",
+        "bool(abs(N(sqrt(84)) - 9.2) < 0.05)"
+      ]
+    }
+  },
+  "greyed": {
+    "hence": "The show-that version already carries its area forward into a Hence part, so a separate hence version would only repeat it.",
+    "decide": "With two sides and the included angle given there is only one sensible rule at each step, so there is no real choice left for a student to decide.",
+    "prove": "Standard 2 students do not prove the sine, cosine or area rules, so there is nothing in this question for them to prove.",
+    "combine": "Linking this triangle to costs or rates would only add arithmetic, and the context version already carries the measurement decision."
+  },
+  "ghost": {
+    "stem": "A student was asked to find the perimeter of triangle $ABC$, correct to 1 decimal place, where $AB = 9.2$ cm, $AC = 12.5$ cm and $\\angle BAC = 48^\\circ$. Their working is shown.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "BC^2 = 9.2^2 + 12.5^2 - 2(9.2)(12.5)\\cos 48^\\circ"
+      },
+      {
+        "tex": "BC^2 = 86.989\\ldots"
+      },
+      {
+        "tex": "BC = 86.989\\ldots\\ \\text{cm}"
+      },
+      {
+        "tex": "\\text{Perimeter} = 9.2 + 12.5 + 86.989\\ldots"
+      },
+      {
+        "tex": "\\text{Perimeter} \\approx 108.7\\ \\text{cm}"
+      }
+    ],
+    "badLine": 2,
+    "errorName": "Forgetting the square root in the cosine rule",
+    "wrongCircleNote": "That line follows correctly from the one above it.",
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Finds the length of $BC$, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Substitutes correctly into the cosine rule, or equivalent merit"
+      }
+    ],
+    "awarded": 1,
+    "markerNote": "The marks for $BC$ and the perimeter were lost because $BC^2 = 86.989\\ldots$ was used as the length without taking the square root.",
+    "fix": [
+      {
+        "line": 2,
+        "tex": "BC = \\sqrt{86.989\\ldots} = 9.326\\ldots\\ \\text{cm}"
+      },
+      {
+        "line": 3,
+        "tex": "\\text{Perimeter} = 9.2 + 12.5 + 9.326\\ldots"
+      },
+      {
+        "line": 4,
+        "tex": "\\text{Perimeter} \\approx 31.0\\ \\text{cm}"
+      }
+    ],
+    "verify": [
+      "bool(abs(N(Rational(92,10) + Rational(125,10) + sqrt(Rational(92,10)**2 + Rational(125,10)**2 - 2*Rational(92,10)*Rational(125,10)*cos(48*pi/180))) - 31.0) < 0.05)",
+      "bool(abs(N(Rational(92,10) + Rational(125,10) + Rational(92,10)**2 + Rational(125,10)**2 - 2*Rational(92,10)*Rational(125,10)*cos(48*pi/180)) - 108.7) < 0.05)"
+    ]
+  },
+  "plant": {
+    "stem": "In triangle $XYZ$, $XY = 11.6$ cm, $YZ = 8.3$ cm and $\\angle YXZ = 41^\\circ$. The angle $\\angle XZY$ is obtuse. Find the area of triangle $XYZ$, correct to 1 decimal place.",
+    "marks": 4,
+    "lines": [
+      {
+        "tex": "\\dfrac{\\sin Z}{11.6} = \\dfrac{\\sin 41^\\circ}{8.3}",
+        "mark": "1 mark: sine rule with each side opposite its angle"
+      },
+      {
+        "tex": "\\sin Z = 0.9169\\ldots,\\ \\text{acute value } 66^\\circ 29'"
+      },
+      {
+        "tex": "Z = 180^\\circ - 66^\\circ 29' = 113^\\circ 31'",
+        "mark": "1 mark: the obtuse angle Z"
+      },
+      {
+        "tex": "Y = 180^\\circ - 41^\\circ - 113^\\circ 31' = 25^\\circ 29'",
+        "mark": "1 mark: the third angle Y"
+      },
+      {
+        "tex": "\\text{Area} = \\tfrac12(11.6)(8.3)\\sin 25^\\circ 29'"
+      },
+      {
+        "tex": "\\text{Area} \\approx 20.7\\ \\text{cm}^2",
+        "mark": "1 mark: area using the included angle"
+      }
+    ],
+    "finalLine": 5,
+    "options": [
+      {
+        "line": 1,
+        "errorName": "rounding intermediate angles early",
+        "brokenTex": "\\sin Z = 0.9169\\ldots,\\ \\text{acute value } 66^\\circ",
+        "followOn": [
+          {
+            "line": 2,
+            "tex": "Z = 180^\\circ - 66^\\circ = 114^\\circ"
+          },
+          {
+            "line": 3,
+            "tex": "Y = 180^\\circ - 41^\\circ - 114^\\circ = 25^\\circ"
+          },
+          {
+            "line": 4,
+            "tex": "\\text{Area} = \\tfrac12(11.6)(8.3)\\sin 25^\\circ"
+          },
+          {
+            "line": 5,
+            "tex": "\\text{Area} \\approx 20.3\\ \\text{cm}^2"
+          }
+        ],
+        "finals": [
+          "\\text{Area} \\approx 20.3\\ \\text{cm}^2",
+          "\\text{Area} \\approx 20.7\\ \\text{cm}^2",
+          "\\text{Area} \\approx 31.6\\ \\text{cm}^2",
+          "\\text{Area} \\approx 45.9\\ \\text{cm}^2"
+        ],
+        "finalsCorrect": 0,
+        "markerQuote": "Rounded too early: carry the full angle to the end.",
+        "awarded": 3,
+        "markerNote": "The final mark was lost because rounding the acute angle to $66^\\circ$ before using it moved the area from $20.7$ to $20.3\\ \\text{cm}^2$.",
+        "verify": [
+          "bool(abs(N(asin(Rational(116,10)*sin(41*pi/180)/Rational(83,10))*180/pi) - 66) < 0.5)",
+          "bool(abs(N(Rational(1,2)*Rational(116,10)*Rational(83,10)*sin(25*pi/180)) - 20.3) < 0.05)"
+        ]
+      },
+      {
+        "line": 2,
+        "errorName": "not converting the acute result to the obtuse angle",
+        "brokenTex": "Z = 66^\\circ 29'",
+        "followOn": [
+          {
+            "line": 3,
+            "tex": "Y = 180^\\circ - 41^\\circ - 66^\\circ 29' = 72^\\circ 31'"
+          },
+          {
+            "line": 4,
+            "tex": "\\text{Area} = \\tfrac12(11.6)(8.3)\\sin 72^\\circ 31'"
+          },
+          {
+            "line": 5,
+            "tex": "\\text{Area} \\approx 45.9\\ \\text{cm}^2"
+          }
+        ],
+        "finals": [
+          "\\text{Area} \\approx 20.7\\ \\text{cm}^2",
+          "\\text{Area} \\approx 31.6\\ \\text{cm}^2",
+          "\\text{Area} \\approx 43.5\\ \\text{cm}^2",
+          "\\text{Area} \\approx 45.9\\ \\text{cm}^2"
+        ],
+        "finalsCorrect": 3,
+        "markerQuote": "$Z$ is given as obtuse: use $180^\\circ - 66^\\circ 29'$.",
+        "awarded": 1,
+        "markerNote": "Every mark after the sine rule was lost because the stated obtuse angle needs $180^\\circ - 66^\\circ 29'$, so the rest of the working describes a different triangle.",
+        "verify": [
+          "bool(abs(N(Rational(1,2)*Rational(116,10)*Rational(83,10)*sin(pi - 41*pi/180 - asin(Rational(116,10)*sin(41*pi/180)/Rational(83,10)))) - 45.9) < 0.05)"
+        ]
+      },
+      {
+        "line": 4,
+        "errorName": "using a non-included angle in the area rule",
+        "brokenTex": "\\text{Area} = \\tfrac12(11.6)(8.3)\\sin 41^\\circ",
+        "followOn": [
+          {
+            "line": 5,
+            "tex": "\\text{Area} \\approx 31.6\\ \\text{cm}^2"
+          }
+        ],
+        "finals": [
+          "\\text{Area} \\approx 20.3\\ \\text{cm}^2",
+          "\\text{Area} \\approx 20.7\\ \\text{cm}^2",
+          "\\text{Area} \\approx 31.6\\ \\text{cm}^2",
+          "\\text{Area} \\approx 45.9\\ \\text{cm}^2"
+        ],
+        "finalsCorrect": 2,
+        "markerQuote": "$41^\\circ$ is not between these two sides.",
+        "awarded": 3,
+        "markerNote": "The final mark was lost because $41^\\circ$ is not the angle between $XY$ and $YZ$; the included angle is $Y$.",
+        "verify": [
+          "bool(abs(N(Rational(1,2)*Rational(116,10)*Rational(83,10)*sin(41*pi/180)) - 31.6) < 0.05)"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "marks": 4,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 3,
+        "text": "Finds angle $Y$, or equivalent merit"
+      },
+      {
+        "marks": 2,
+        "text": "Finds the obtuse angle $Z$, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Uses the sine rule correctly to find $\\sin Z$, or equivalent merit"
+      }
+    ],
+    "verify": [
+      "bool(abs(N(180 - asin(Rational(116,10)*sin(41*pi/180)/Rational(83,10))*180/pi) - N(113 + Rational(31,60))) < Rational(1,120))",
+      "bool(abs(N(Rational(1,2)*Rational(116,10)*Rational(83,10)*sin(asin(Rational(116,10)*sin(41*pi/180)/Rational(83,10)) - 41*pi/180)) - 20.7) < 0.05)"
+    ]
+  }
+}

@@ -1,0 +1,739 @@
+{
+  "id": "ext1-further-calculus-skills",
+  "course": "extension-1",
+  "courseName": "Mathematics Extension 1",
+  "topic": "Further calculus skills",
+  "outcome": "ME1-12-04",
+  "questionNumber": 7,
+  "moveOrder": [
+    "direct",
+    "reverse",
+    "parameter",
+    "show-that",
+    "context",
+    "graph",
+    "explain",
+    "error",
+    "multiple-choice",
+    "harder",
+    "easier",
+    "hence",
+    "decide",
+    "prove",
+    "combine"
+  ],
+  "base": {
+    "move": "direct",
+    "stem": "Use the substitution $u=2x+1$ to evaluate $\\displaystyle\\int_0^4\\frac{x}{\\sqrt{2x+1}}\\,dx$.",
+    "marks": 3,
+    "answerLines": 6,
+    "tags": {
+      "difficulty": "medium",
+      "demand": "routine",
+      "move": "direct",
+      "setting": "pure",
+      "answer": "exact"
+    },
+    "uses": [
+      "integration by substitution",
+      "changing limits"
+    ],
+    "outcomes": [
+      "ME1-12-04"
+    ],
+    "expectFlag": false,
+    "answerTex": "\\dfrac{10}{3}",
+    "solution": [
+      {
+        "tex": "x=\\frac{u-1}{2},\\quad dx=\\tfrac12\\,du,\\quad x=0\\Rightarrow u=1,\\quad x=4\\Rightarrow u=9"
+      },
+      {
+        "tex": "\\int_0^4\\frac{x}{\\sqrt{2x+1}}\\,dx=\\int_1^9\\frac{u-1}{2\\sqrt{u}}\\cdot\\frac12\\,du=\\frac14\\int_1^9\\left(u^{1/2}-u^{-1/2}\\right)du",
+        "mark": "1 mark: integral in terms of u with the new limits"
+      },
+      {
+        "tex": "=\\frac14\\left[\\frac23u^{3/2}-2u^{1/2}\\right]_1^9",
+        "mark": "1 mark: correct primitive"
+      },
+      {
+        "tex": "=\\frac14\\left[(18-6)-\\left(\\frac23-2\\right)\\right]=\\frac{10}{3}",
+        "mark": "1 mark: correct value"
+      }
+    ],
+    "verify": [
+      "simplify(integrate(x/sqrt(2*x + 1), (x, 0, 4)) - Rational(10, 3)) == 0",
+      "simplify(integrate((sqrt(t) - 1/sqrt(t))/4, (t, 1, 9)) - Rational(10, 3)) == 0"
+    ]
+  },
+  "versions": {
+    "reverse": {
+      "move": "reverse",
+      "stem": "The substitution $u=2x+1$ transforms the integral $\\displaystyle\\int_p^q g(x)\\,dx$ into $\\displaystyle\\int_1^{25}\\frac{u+3}{4\\sqrt{u}}\\,du$. Find $p$, $q$ and $g(x)$.",
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "reverse",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "integration by substitution",
+        "changing limits",
+        "expressing du in terms of dx"
+      ],
+      "outcomes": [
+        "ME1-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "p=0,\\ q=12,\\ g(x)=\\frac{x+2}{\\sqrt{2x+1}}",
+      "solution": [
+        {
+          "tex": "u=1\\Rightarrow x=0,\\quad u=25\\Rightarrow x=12,\\quad\\text{so } p=0,\\ q=12",
+          "mark": "1 mark: both limits"
+        },
+        {
+          "tex": "du=2\\,dx,\\quad u+3=2x+4=2(x+2),\\quad \\sqrt{u}=\\sqrt{2x+1}",
+          "mark": "1 mark: du and the numerator in terms of x"
+        },
+        {
+          "tex": "\\frac{u+3}{4\\sqrt{u}}\\,du=\\frac{2(x+2)}{4\\sqrt{2x+1}}\\cdot2\\,dx=\\frac{x+2}{\\sqrt{2x+1}}\\,dx,\\ \\text{so } g(x)=\\frac{x+2}{\\sqrt{2x+1}}",
+          "mark": "1 mark: correct g(x)"
+        }
+      ],
+      "verify": [
+        "solve(2*x + 1 - 1, x) == [0]",
+        "solve(2*x + 1 - 25, x) == [12]",
+        "simplify(((2*x + 1) + 3)/(4*sqrt(2*x + 1))*2 - (x + 2)/sqrt(2*x + 1)) == 0",
+        "simplify(integrate((x + 2)/sqrt(2*x + 1), (x, 0, 12)) - Rational(80, 3)) == 0"
+      ]
+    },
+    "parameter": {
+      "move": "parameter",
+      "stem": "Use the substitution $u=2x+1$ to find the value of $a$, where $a>0$, such that $\\displaystyle\\int_0^a\\frac{x}{\\sqrt{2x+1}}\\,dx=9$.",
+      "marks": 3,
+      "answerLines": 7,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "parameter",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "integration by substitution",
+        "changing limits",
+        "factorising a cubic"
+      ],
+      "outcomes": [
+        "ME1-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "a=\\frac{15}{2}",
+      "solution": [
+        {
+          "tex": "\\int_0^a\\frac{x}{\\sqrt{2x+1}}\\,dx=\\frac14\\int_1^{2a+1}\\left(u^{1/2}-u^{-1/2}\\right)du",
+          "mark": "1 mark: integral in terms of u with limits 1 and 2a + 1"
+        },
+        {
+          "tex": "\\frac14\\left[\\frac23u^{3/2}-2u^{1/2}\\right]_1^{2a+1}=9"
+        },
+        {
+          "tex": "s=\\sqrt{2a+1}:\\quad\\frac14\\left(\\frac23s^3-2s+\\frac43\\right)=9\\ \\Rightarrow\\ s^3-3s-52=0",
+          "mark": "1 mark: correct equation"
+        },
+        {
+          "tex": "(s-4)(s^2+4s+13)=0,\\ \\ s^2+4s+13=(s+2)^2+9>0,\\ \\text{so } s=4,\\ a=\\frac{15}{2}",
+          "mark": "1 mark: a = 15/2 with the other factor rejected"
+        }
+      ],
+      "verify": [
+        "simplify(integrate(x/sqrt(2*x + 1), (x, 0, Rational(15, 2))) - 9) == 0",
+        "solve(t**3 - 3*t - 52, t) == [4]",
+        "expand((t - 4)*(t**2 + 4*t + 13) - (t**3 - 3*t - 52)) == 0"
+      ]
+    },
+    "show-that": {
+      "move": "show-that",
+      "stem": "This question uses the substitution $u=2x+1$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Use the substitution $u=2x+1$ to show that $\\displaystyle\\int\\frac{x}{\\sqrt{2x+1}}\\,dx=\\frac13(x-1)\\sqrt{2x+1}+C$.",
+          "marks": 3
+        },
+        {
+          "label": "(b)",
+          "text": "Hence evaluate $\\displaystyle\\int_4^{12}\\frac{x}{\\sqrt{2x+1}}\\,dx$.",
+          "marks": 1
+        }
+      ],
+      "marks": 4,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "show-that",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "integration by substitution",
+        "back-substitution",
+        "definite integral"
+      ],
+      "outcomes": [
+        "ME1-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{(b) }\\dfrac{46}{3}",
+      "solution": [
+        {
+          "tex": "x=\\frac{u-1}{2},\\ dx=\\tfrac12\\,du:\\quad\\int\\frac{x}{\\sqrt{2x+1}}\\,dx=\\frac14\\int\\left(u^{1/2}-u^{-1/2}\\right)du",
+          "mark": "1 mark: integral in terms of u"
+        },
+        {
+          "tex": "=\\frac14\\left(\\frac23u^{3/2}-2u^{1/2}\\right)+C=\\frac16u^{1/2}(u-3)+C",
+          "mark": "1 mark: correct primitive in u"
+        },
+        {
+          "tex": "=\\frac16\\sqrt{2x+1}\\,(2x+1-3)+C=\\frac13(x-1)\\sqrt{2x+1}+C",
+          "mark": "1 mark: back-substitutes to reach the printed result"
+        },
+        {
+          "tex": "\\text{(b) }\\left[\\frac13(x-1)\\sqrt{2x+1}\\right]_4^{12}=\\frac{55}{3}-3=\\frac{46}{3}",
+          "mark": "1 mark: correct value"
+        }
+      ],
+      "verify": [
+        "simplify(diff((x - 1)*sqrt(2*x + 1)/3, x) - x/sqrt(2*x + 1)) == 0",
+        "simplify((sqrt(t)*(t - 3)/6).subs(t, 2*x + 1) - (x - 1)*sqrt(2*x + 1)/3) == 0",
+        "simplify(integrate(x/sqrt(2*x + 1), (x, 4, 12)) - Rational(46, 3)) == 0"
+      ]
+    },
+    "context": {
+      "move": "context",
+      "stem": "A valve is opened slowly so that water flows into an empty tank. The rate of flow is $R=\\dfrac{60t}{\\sqrt{2t+1}}$ litres per minute, where $t$ is the time in minutes after the valve starts to open. Use the substitution $u=2t+1$ to find the volume of water in the tank after 12 minutes.",
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "routine",
+        "move": "context",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "integration by substitution",
+        "changing limits",
+        "integrating a rate of flow"
+      ],
+      "outcomes": [
+        "ME1-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "1120\\text{ litres}",
+      "solution": [
+        {
+          "tex": "V=\\int_0^{12}\\frac{60t}{\\sqrt{2t+1}}\\,dt=\\int_1^{25}\\frac{30(u-1)}{\\sqrt{u}}\\cdot\\frac12\\,du=15\\int_1^{25}\\left(u^{1/2}-u^{-1/2}\\right)du",
+          "mark": "1 mark: integral in terms of u with limits 1 and 25"
+        },
+        {
+          "tex": "=15\\left[\\frac23u^{3/2}-2u^{1/2}\\right]_1^{25}=15\\left[\\left(\\frac{250}{3}-10\\right)-\\left(\\frac23-2\\right)\\right]",
+          "mark": "1 mark: correct primitive"
+        },
+        {
+          "tex": "=15\\times\\frac{224}{3}=1120\\text{ litres}",
+          "mark": "1 mark: 1120 litres"
+        }
+      ],
+      "verify": [
+        "simplify(integrate(60*t/sqrt(2*t + 1), (t, 0, 12)) - 1120) == 0",
+        "simplify(15*integrate(sqrt(t) - 1/sqrt(t), (t, 1, 25)) - 1120) == 0"
+      ]
+    },
+    "graph": {
+      "move": "graph",
+      "stem": "The diagram shows the curve $y=\\dfrac{x}{\\sqrt{2x+1}}$ and the line $y=\\dfrac{x}{3}$. They meet at the origin $O$ and at the point $P$. The region between the curve and the line, from $O$ to $P$, is shaded.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the coordinates of $P$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Use the substitution $u=2x+1$ to find the area of the shaded region.",
+          "marks": 3
+        }
+      ],
+      "marks": 4,
+      "answerLines": 8,
+      "diagram": "diagrams/graph.svg",
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "graph",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "reading a graph",
+        "intersection of a curve and a line",
+        "integration by substitution",
+        "area between a curve and a line"
+      ],
+      "outcomes": [
+        "ME1-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "P\\left(4,\\tfrac43\\right),\\quad\\text{area }\\tfrac23\\text{ square units}",
+      "solution": [
+        {
+          "tex": "\\frac{x}{\\sqrt{2x+1}}=\\frac{x}{3},\\ x\\ne0\\ \\Rightarrow\\ \\sqrt{2x+1}=3\\ \\Rightarrow\\ x=4,\\quad P\\left(4,\\tfrac43\\right)",
+          "mark": "1 mark: coordinates of P"
+        },
+        {
+          "tex": "A=\\int_0^4\\frac{x}{\\sqrt{2x+1}}\\,dx-\\int_0^4\\frac{x}{3}\\,dx,\\quad\\int_0^4\\frac{x}{\\sqrt{2x+1}}\\,dx=\\frac14\\int_1^9\\left(u^{1/2}-u^{-1/2}\\right)du",
+          "mark": "1 mark: area as a difference of integrals, curve integral in terms of u"
+        },
+        {
+          "tex": "=\\frac14\\left[\\frac23u^{3/2}-2u^{1/2}\\right]_1^9=\\frac{10}{3}",
+          "mark": "1 mark: value of the curve integral"
+        },
+        {
+          "tex": "A=\\frac{10}{3}-\\left[\\frac{x^2}{6}\\right]_0^4=\\frac{10}{3}-\\frac83=\\frac23\\text{ square units}",
+          "mark": "1 mark: correct area"
+        }
+      ],
+      "verify": [
+        "solve(sqrt(2*x + 1) - 3, x) == [4]",
+        "simplify(4/sqrt(2*4 + 1) - Rational(4, 3)) == 0",
+        "simplify(integrate(x/sqrt(2*x + 1) - x/3, (x, 0, 4)) - Rational(2, 3)) == 0"
+      ]
+    },
+    "explain": {
+      "move": "explain",
+      "stem": "To evaluate $\\displaystyle\\int_0^4\\frac{x}{\\sqrt{2x+1}}\\,dx$, the substitution $x=\\dfrac{u^2-1}{2}$, where $u\\ge0$, is used. The integral becomes $\\displaystyle\\frac12\\int_1^3\\left(u^2-1\\right)du$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Explain why the condition $u\\ge0$ is needed to write $\\sqrt{2x+1}$ as $u$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Explain why the new limits of integration are $1$ and $3$, and not $-1$ and $-3$.",
+          "marks": 1
+        }
+      ],
+      "marks": 2,
+      "answerLines": 4,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "explain",
+        "setting": "pure"
+      },
+      "uses": [
+        "integration by substitution",
+        "square root of a square",
+        "changing limits"
+      ],
+      "outcomes": [
+        "ME1-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\sqrt{2x+1}=\\sqrt{u^2}=|u|=u\\text{ only if }u\\ge0;\\quad u=1,\\ u=3",
+      "solution": [
+        {
+          "tex": "2x+1=u^2,\\quad\\sqrt{2x+1}=\\sqrt{u^2}=|u|,\\ \\text{which equals } u \\text{ only when } u\\ge0",
+          "mark": "1 mark: the square root of u squared is |u|"
+        },
+        {
+          "tex": "x=0:\\ u^2=1;\\quad x=4:\\ u^2=9;\\quad u\\ge0\\ \\Rightarrow\\ u=1,\\ u=3\\ (\\text{not }-1,\\ -3)",
+          "mark": "1 mark: limits chosen using u ≥ 0"
+        },
+        {
+          "tex": "\\text{Check: }\\frac12\\int_1^3\\left(u^2-1\\right)du=\\frac12\\left[\\frac{u^3}{3}-u\\right]_1^3=\\frac{10}{3}"
+        }
+      ],
+      "verify": [
+        "simplify(sqrt(2*((Symbol('u', positive=True))**2 - 1)/2 + 1) - Symbol('u', positive=True)) == 0",
+        "[s for s in solve(t**2 - 1, t) if s >= 0] == [1]",
+        "[s for s in solve(t**2 - 9, t) if s >= 0] == [3]",
+        "simplify(integrate((t**2 - 1)/2, (t, 1, 3)) - Rational(10, 3)) == 0"
+      ]
+    },
+    "multiple-choice": {
+      "move": "multiple-choice",
+      "stem": "Which integral results when the substitution $u=2x+1$ is applied to $\\displaystyle\\int_0^4\\frac{x}{\\sqrt{2x+1}}\\,dx$?",
+      "parts": [
+        {
+          "label": "A",
+          "text": "$\\displaystyle\\frac14\\int_0^4\\frac{u-1}{\\sqrt{u}}\\,du$"
+        },
+        {
+          "label": "B",
+          "text": "$\\displaystyle\\frac14\\int_1^9\\frac{u-1}{\\sqrt{u}}\\,du$"
+        },
+        {
+          "label": "C",
+          "text": "$\\displaystyle\\frac12\\int_1^9\\frac{u-1}{\\sqrt{u}}\\,du$"
+        },
+        {
+          "label": "D",
+          "text": "$\\displaystyle\\int_1^9\\frac{u-1}{\\sqrt{u}}\\,du$"
+        }
+      ],
+      "marks": 1,
+      "answerLines": 2,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "multiple-choice",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "integration by substitution",
+        "changing limits"
+      ],
+      "outcomes": [
+        "ME1-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{B}",
+      "solution": [
+        {
+          "tex": "x=\\frac{u-1}{2},\\quad dx=\\tfrac12\\,du,\\quad x=0\\Rightarrow u=1,\\quad x=4\\Rightarrow u=9"
+        },
+        {
+          "tex": "\\int_0^4\\frac{x}{\\sqrt{2x+1}}\\,dx=\\int_1^9\\frac{u-1}{2\\sqrt{u}}\\cdot\\frac12\\,du=\\frac14\\int_1^9\\frac{u-1}{\\sqrt{u}}\\,du\\quad\\text{(B)}",
+          "mark": "1 mark: B"
+        },
+        {
+          "tex": "\\text{A keeps the old limits; C forgets to replace } dx\\text{; D uses } dx=2\\,du"
+        }
+      ],
+      "verify": [
+        "simplify(((2*x + 1) - 1)/(4*sqrt(2*x + 1))*2 - x/sqrt(2*x + 1)) == 0",
+        "simplify(integrate((t - 1)/(4*sqrt(t)), (t, 1, 9)) - Rational(10, 3)) == 0"
+      ]
+    },
+    "easier": {
+      "move": "easier",
+      "stem": "Let $u=2x+1$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that $\\dfrac{x}{\\sqrt{2x+1}}\\,dx=\\dfrac14\\left(u^{1/2}-u^{-1/2}\\right)du$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Hence evaluate $\\displaystyle\\int_0^4\\frac{x}{\\sqrt{2x+1}}\\,dx$, changing the limits to values of $u$.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 6,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "easier",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "integration by substitution",
+        "changing limits"
+      ],
+      "outcomes": [
+        "ME1-12-04"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\dfrac{10}{3}",
+      "solution": [
+        {
+          "tex": "x=\\frac{u-1}{2},\\ dx=\\tfrac12\\,du:\\quad\\frac{x}{\\sqrt{2x+1}}\\,dx=\\frac{u-1}{2\\sqrt{u}}\\cdot\\frac12\\,du=\\frac14\\left(u^{1/2}-u^{-1/2}\\right)du",
+          "mark": "1 mark: (a) substitutes for x and dx correctly"
+        },
+        {
+          "tex": "x=0\\Rightarrow u=1,\\ x=4\\Rightarrow u=9:\\quad\\frac14\\int_1^9\\left(u^{1/2}-u^{-1/2}\\right)du=\\frac14\\left[\\frac23u^{3/2}-2u^{1/2}\\right]_1^9",
+          "mark": "1 mark: new limits and correct primitive"
+        },
+        {
+          "tex": "=\\frac14\\left[(18-6)-\\left(\\frac23-2\\right)\\right]=\\frac{10}{3}",
+          "mark": "1 mark: correct value"
+        }
+      ],
+      "verify": [
+        "simplify((t - 1)/(2*sqrt(t))/2 - (sqrt(t) - 1/sqrt(t))/4) == 0",
+        "simplify(integrate(x/sqrt(2*x + 1), (x, 0, 4)) - Rational(10, 3)) == 0"
+      ]
+    },
+    "harder": {
+      "move": "harder",
+      "stem": "Evaluate $\\displaystyle\\int_0^4\\frac{\\ln(2x+1)}{\\sqrt{2x+1}}\\,dx$.",
+      "marks": 4,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "harder",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "integration by parts",
+        "integration by parts and recurrence relations for integrals",
+        "derivative of a logarithm"
+      ],
+      "outcomes": [
+        "ME1-12-04"
+      ],
+      "expectFlag": true,
+      "answerTex": "6\\ln3-4",
+      "solution": [
+        {
+          "tex": "u=\\ln(2x+1),\\ \\frac{dv}{dx}=\\frac{1}{\\sqrt{2x+1}}\\ \\Rightarrow\\ \\frac{du}{dx}=\\frac{2}{2x+1},\\ v=\\sqrt{2x+1}",
+          "mark": "1 mark: suitable choice of parts with du and v"
+        },
+        {
+          "tex": "I=\\left[\\sqrt{2x+1}\\,\\ln(2x+1)\\right]_0^4-\\int_0^4\\frac{2\\sqrt{2x+1}}{2x+1}\\,dx=3\\ln9-\\int_0^4\\frac{2}{\\sqrt{2x+1}}\\,dx",
+          "mark": "1 mark: correct use of the parts formula"
+        },
+        {
+          "tex": "=3\\ln9-\\left[2\\sqrt{2x+1}\\right]_0^4=6\\ln3-(6-2)",
+          "mark": "1 mark: remaining integral evaluated"
+        },
+        {
+          "tex": "=6\\ln3-4",
+          "mark": "1 mark: exact value"
+        }
+      ],
+      "verify": [
+        "simplify(diff(sqrt(2*x + 1)*log(2*x + 1) - 2*sqrt(2*x + 1), x) - log(2*x + 1)/sqrt(2*x + 1)) == 0",
+        "simplify((sqrt(2*x + 1)*log(2*x + 1) - 2*sqrt(2*x + 1)).subs(x, 4) - (sqrt(2*x + 1)*log(2*x + 1) - 2*sqrt(2*x + 1)).subs(x, 0) - (3*log(9) - 4)) == 0",
+        "simplify(exp(3*log(9)) - exp(6*log(3))) == 0"
+      ]
+    }
+  },
+  "greyed": {
+    "hence": "The show-that version already hands its primitive forward to a hence part, so a separate hence version would repeat it.",
+    "decide": "With the substitution given there is no genuine choice of method or answer for the student to decide between.",
+    "prove": "Evaluating a definite integral produces a value rather than a general statement, so there is nothing here to prove.",
+    "combine": "Joining this integral to volumes or differential equations would turn it into a Further applications of calculus question rather than a Further calculus skills one."
+  },
+  "ghost": {
+    "stem": "A student was asked to use the substitution $u=2x+1$ to evaluate $\\displaystyle\\int_0^4\\frac{x}{\\sqrt{2x+1}}\\,dx$. Their working is shown.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "x=\\frac{u-1}{2},\\quad dx=\\tfrac12\\,du,\\quad x=0\\Rightarrow u=1,\\quad x=4\\Rightarrow u=9"
+      },
+      {
+        "tex": "\\int_0^4\\frac{x}{\\sqrt{2x+1}}\\,dx=\\frac14\\int_1^9\\left(u^{1/2}-u^{-1/2}\\right)du"
+      },
+      {
+        "tex": "=\\frac14\\left[\\frac23u^{3/2}-2u^{1/2}\\right]_1^9"
+      },
+      {
+        "tex": "=\\frac14\\left[\\frac23(2x+1)^{3/2}-2(2x+1)^{1/2}\\right]_1^9"
+      },
+      {
+        "tex": "=\\frac14\\left[\\left(\\frac23\\cdot19\\sqrt{19}-2\\sqrt{19}\\right)-\\left(\\frac23\\cdot3\\sqrt3-2\\sqrt3\\right)\\right]"
+      },
+      {
+        "tex": "=\\frac{8\\sqrt{19}}{3}"
+      }
+    ],
+    "badLine": 3,
+    "errorName": "not changing limits (or changing them and then back-substituting as well)",
+    "wrongCircleNote": "That line follows correctly from the one above it.",
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Obtains a correct primitive in terms of $u$ with the correct limits, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Writes the integral in terms of $u$ with the correct limits, or equivalent merit"
+      }
+    ],
+    "awarded": 2,
+    "markerNote": "The final mark is lost because the student back-substituted $u=2x+1$ but kept the $u$-limits 1 and 9, so the value is wrong.",
+    "fix": [
+      {
+        "line": 3,
+        "tex": "=\\frac14\\left[\\left(\\frac23\\cdot27-2\\cdot3\\right)-\\left(\\frac23\\cdot1-2\\cdot1\\right)\\right]"
+      },
+      {
+        "line": 4,
+        "tex": "=\\frac14\\left(12+\\frac43\\right)"
+      },
+      {
+        "line": 5,
+        "tex": "=\\frac{10}{3}"
+      }
+    ],
+    "verify": [
+      "simplify(Rational(1, 4)*((Rational(2, 3)*19**Rational(3, 2) - 2*sqrt(19)) - (Rational(2, 3)*3**Rational(3, 2) - 2*sqrt(3))) - 8*sqrt(19)/3) == 0",
+      "simplify(Rational(1, 4)*((Rational(2, 3)*27 - 6) - (Rational(2, 3) - 2)) - Rational(10, 3)) == 0",
+      "simplify(integrate(x/sqrt(2*x + 1), (x, 0, 4)) - Rational(10, 3)) == 0"
+    ]
+  },
+  "plant": {
+    "stem": "Use the substitution $u=2x+1$ to evaluate $\\displaystyle\\int_0^{12}\\frac{x}{\\sqrt{2x+1}}\\,dx$.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "x=\\frac{u-1}{2},\\quad dx=\\tfrac12\\,du"
+      },
+      {
+        "tex": "x=0\\Rightarrow u=1,\\quad x=12\\Rightarrow u=25"
+      },
+      {
+        "tex": "\\int_0^{12}\\frac{x}{\\sqrt{2x+1}}\\,dx=\\frac14\\int_1^{25}\\left(u^{1/2}-u^{-1/2}\\right)du",
+        "mark": "1 mark: integral in terms of u with the new limits"
+      },
+      {
+        "tex": "=\\frac14\\left[\\frac23u^{3/2}-2u^{1/2}\\right]_1^{25}",
+        "mark": "1 mark: correct primitive"
+      },
+      {
+        "tex": "=\\frac14\\left[\\left(\\frac{250}{3}-10\\right)-\\left(\\frac23-2\\right)\\right]"
+      },
+      {
+        "tex": "\\frac{56}{3}",
+        "mark": "1 mark: correct value"
+      }
+    ],
+    "finalLine": 5,
+    "options": [
+      {
+        "line": 0,
+        "errorName": "Forgetting to replace $dx$",
+        "brokenTex": "x=\\frac{u-1}{2},\\quad dx=du",
+        "followOn": [
+          {
+            "line": 2,
+            "tex": "\\int_0^{12}\\frac{x}{\\sqrt{2x+1}}\\,dx=\\frac12\\int_1^{25}\\left(u^{1/2}-u^{-1/2}\\right)du"
+          },
+          {
+            "line": 3,
+            "tex": "=\\frac12\\left[\\frac23u^{3/2}-2u^{1/2}\\right]_1^{25}"
+          },
+          {
+            "line": 4,
+            "tex": "=\\frac12\\left[\\left(\\frac{250}{3}-10\\right)-\\left(\\frac23-2\\right)\\right]"
+          },
+          {
+            "line": 5,
+            "tex": "\\frac{112}{3}"
+          }
+        ],
+        "finals": [
+          "3\\sqrt3",
+          "\\frac{56}{3}",
+          "\\frac{112}{3}",
+          "\\frac{89}{2}"
+        ],
+        "finalsCorrect": 2,
+        "markerQuote": "Since $\\frac{du}{dx}=2$, $dx=\\frac12\\,du$, not $du$.",
+        "awarded": 1,
+        "markerNote": "The first mark is lost because the integral in $u$ is missing the factor $\\frac12$ from $dx$; the primitive earns its mark on follow-through, but the value is wrong.",
+        "verify": [
+          "simplify(integrate((t - 1)/(2*sqrt(t)), (t, 1, 25)) - Rational(112, 3)) == 0"
+        ]
+      },
+      {
+        "line": 1,
+        "errorName": "not changing limits (or changing them and then back-substituting as well)",
+        "brokenTex": "\\text{limits kept as }0\\text{ and }12",
+        "followOn": [
+          {
+            "line": 2,
+            "tex": "\\int_0^{12}\\frac{x}{\\sqrt{2x+1}}\\,dx=\\frac14\\int_0^{12}\\left(u^{1/2}-u^{-1/2}\\right)du"
+          },
+          {
+            "line": 3,
+            "tex": "=\\frac14\\left[\\frac23u^{3/2}-2u^{1/2}\\right]_0^{12}"
+          },
+          {
+            "line": 4,
+            "tex": "=\\frac14\\left(16\\sqrt3-4\\sqrt3\\right)"
+          },
+          {
+            "line": 5,
+            "tex": "3\\sqrt3"
+          }
+        ],
+        "finals": [
+          "3\\sqrt3",
+          "\\frac{56}{3}",
+          "\\frac{112}{3}",
+          "\\frac{89}{2}"
+        ],
+        "finalsCorrect": 0,
+        "markerQuote": "When $x=0$, $u=1$, and when $x=12$, $u=25$: the limits must change with the variable.",
+        "awarded": 1,
+        "markerNote": "The first mark is lost because the limits were not changed to $u=1$ and $u=25$; the primitive earns its mark, but the value is wrong.",
+        "verify": [
+          "simplify(Rational(1, 4)*(Rational(2, 3)*12**Rational(3, 2) - 2*sqrt(12)) - 3*sqrt(3)) == 0"
+        ]
+      },
+      {
+        "line": 3,
+        "errorName": "Integrating fractional and negative indices",
+        "brokenTex": "=\\frac14\\left[\\frac32u^{3/2}-2u^{1/2}\\right]_1^{25}",
+        "followOn": [
+          {
+            "line": 4,
+            "tex": "=\\frac14\\left[\\left(\\frac{375}{2}-10\\right)-\\left(\\frac32-2\\right)\\right]"
+          },
+          {
+            "line": 5,
+            "tex": "\\frac{89}{2}"
+          }
+        ],
+        "finals": [
+          "3\\sqrt3",
+          "\\frac{56}{3}",
+          "\\frac{112}{3}",
+          "\\frac{89}{2}"
+        ],
+        "finalsCorrect": 3,
+        "markerQuote": "$\\int u^{1/2}\\,du=\\frac{u^{3/2}}{3/2}=\\frac23u^{3/2}$: divide by the new index.",
+        "awarded": 1,
+        "markerNote": "The integral in $u$ earns the first mark; the primitive mark is lost because $u^{1/2}$ was integrated as $\\frac32u^{3/2}$, and the final value follows from that error.",
+        "verify": [
+          "simplify(Rational(1, 4)*((Rational(3, 2)*125 - 10) - (Rational(3, 2) - 2)) - Rational(89, 2)) == 0"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Obtains a correct primitive in terms of $u$ with the correct limits, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Writes the integral in terms of $u$ with the correct limits, or equivalent merit"
+      }
+    ],
+    "verify": [
+      "simplify(integrate(x/sqrt(2*x + 1), (x, 0, 12)) - Rational(56, 3)) == 0"
+    ]
+  }
+}

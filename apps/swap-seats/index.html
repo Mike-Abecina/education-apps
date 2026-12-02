@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Swap Seats</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Saira+Extra+Condensed:wght@700&amp;family=Cinzel:wght@600;700&amp;family=Kalam:wght@400;700&amp;family=Gochi+Hand&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Mulish:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="snapshot.css">
+<script defer src="vendor/katex.min.js"></script>
+<script>window.SWAP_SNAPSHOT = {"seeds":[1,40],"fonts":["400 16px Tinos","700 16px Tinos","italic 400 16px Tinos","italic 700 16px Tinos","500 16px \"Barlow Condensed\"","600 16px \"Barlow Condensed\"","700 16px \"Saira Extra Condensed\"","600 16px Cinzel","400 16px Kalam","400 16px \"Gochi Hand\"","400 16px \"IBM Plex Mono\"","500 16px \"IBM Plex Mono\"","600 16px \"IBM Plex Mono\"","700 16px \"IBM Plex Mono\"","400 16px Mulish","600 16px Mulish","700 16px Mulish"],"builtAt":"2026-11-28T07:07:17.586Z"};</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="desk" aria-hidden="true"></div>
+
+<div id="stage">
+
+  <header id="rail">
+    <button class="brand" id="home" data-testid="home" title="All courses and topics">
+      <span class="brand-mark">SWAP<i></i>SEATS</span>
+      <span class="brand-sub">sit in the examiner's chair</span>
+    </button>
+    <nav class="scenes" aria-label="Scenes">
+      <button class="scene-tab" data-testid="scene-1" data-scene="1"><span class="sn">1</span><span class="st"><b>The Dial</b><em>I do</em></span></button>
+      <button class="scene-tab" data-testid="scene-2" data-scene="2"><span class="sn">2</span><span class="st"><b>Ghost Student</b><em>We do</em></span></button>
+      <button class="scene-tab" data-testid="scene-3" data-scene="3"><span class="sn">3</span><span class="st"><b>Plant the Bug</b><em>You do</em></span></button>
+      <button class="scene-tab" data-testid="scene-4" data-scene="4"><span class="sn">4</span><span class="st"><b>Print</b><em>Take it away</em></span></button>
+    </nav>
+    <div id="menuTitle" aria-hidden="true"><b>Choose a paper</b><em>a course, a topic, then a question set</em></div>
+    <div class="rail-right">
+      <button id="changeTopic" data-testid="change-topic"><i class="ct-icon"></i><span>Change topic</span></button>
+      <button id="menuBack" data-testid="menu-back" hidden><span>Back to the paper</span><i class="mb-arrow">→</i></button>
+      <div id="menuStatus"><b></b><span></span></div>
+      <div class="course"><span id="courseName">Mathematics</span><span id="topicName"></span><span id="outcomeCode"></span></div>
+    </div>
+  </header>
+
+  <section id="menu" aria-label="Choose a course and a topic">
+    <div id="menuCourses">
+      <div class="board-head"><span>COURSES</span><em>five papers, one MCP</em></div>
+      <div id="mcList"></div>
+    </div>
+    <div id="menuSheet" class="paper">
+      <div id="msInner"></div>
+    </div>
+    <div id="menuSide"></div>
+  </section>
+
+  <aside id="board" aria-label="Question tags">
+    <div class="board-head"><span>TAGS</span><em>all check_exam ever sees</em></div>
+    <div id="flaps"></div>
+  </aside>
+
+  <div id="caption" aria-live="polite"></div>
+
+  <p id="colophon">Questions written by Claude from the MCP's recipes. Every answer checked by SymPy. This shared copy replays saved replies from the MCP; the laptop version calls it live.</p>
+
+  <main id="well">
+    <div id="sheetHolder">
+      <div id="sheet" class="paper">
+        <div id="paperContent"></div>
+        <svg id="ink" aria-hidden="true"></svg>
+        <div id="stamp" aria-hidden="true"><div class="stamp-in"><b id="stampTop">EXTENSION 1 CONTENT</b><span id="stampCode">ME1-12-05</span></div></div>
+        <div class="page-foot">– 7 –</div>
+      </div>
+    </div>
+    <div id="solution" class="paper solution" aria-hidden="true">
+      <div class="sol-head"><b>Model solution</b><span id="solQ">Question 7</span></div>
+      <div id="solLines"></div>
+    </div>
+    <button id="solutionTab" data-testid="solution-toggle" aria-pressed="false"><span>Model solution</span><kbd>S</kbd></button>
+    <div id="printer" aria-hidden="true">
+      <div class="printer-body">
+        <div class="printer-brand">nswexam<b>.cls</b></div>
+        <div class="slot"><i class="slot-light"></i></div>
+        <div id="printerStatus">ready</div>
+      </div>
+      <div id="tray"></div>
+    </div>
+  </main>
+
+  <section id="side">
+    <!-- scene 1 -->
+    <div class="panel" data-scene="1">
+      <div id="recipe"></div>
+      <div id="tree">
+        <div class="tree-head">FAMILY TREE <em>one idea, asked many ways</em></div>
+        <svg id="treeWires"></svg>
+        <div id="treeNodes"></div>
+      </div>
+      <div id="dial">
+        <div class="dial-plate"></div>
+        <svg id="dialTicks" viewBox="-300 -300 600 600"></svg>
+        <div id="dialLabels"></div>
+        <div class="knob-shadow"></div>
+        <div id="knob"><div class="knurl"></div><div class="face"><i class="pointer"></i></div></div>
+        <div class="knob-gloss"></div>
+        <div id="dialTip"></div>
+      </div>
+    </div>
+    <!-- scenes 2 and 3 -->
+    <div class="panel" data-scene="2 3">
+      <div id="charges" class="charge-sheet">
+        <div class="cs-head">
+          <div class="cs-title">CHARGE SHEET</div>
+          <div class="cs-sub">Common errors · <span id="csTopic"></span> · <span class="cs-live">saved reply from question_types</span></div>
+        </div>
+        <ol id="csList"></ol>
+      </div>
+      <div id="finals">
+        <div class="fin-q">Your bug changes everything after it. What does the final answer become?</div>
+        <div id="finOpts"></div>
+        <div id="finNote"></div>
+      </div>
+      <div id="marking">
+        <div class="mk-head">Marking guidelines <span id="mkQ"></span></div>
+        <table class="mk-table">
+          <thead><tr><th>Criteria</th><th>Marks</th></tr></thead>
+          <tbody id="mkBody"></tbody>
+        </table>
+        <div id="mkNote"></div>
+      </div>
+    </div>
+    <!-- scene 4 -->
+    <div class="panel" data-scene="4">
+      <div id="seedBox">
+        <div class="seed-head">SEED <em>plan_exam · topic test · 20 marks · 2 error items</em></div>
+        <div class="seed-row">
+          <div class="seed-wheel"><div id="seedDrum"></div><i class="seed-glass"></i></div>
+          <div class="seed-btns">
+            <button data-testid="seed-up" aria-label="Next seed">▲</button>
+            <button data-testid="seed-down" aria-label="Previous seed">▼</button>
+          </div>
+          <div id="achieved"><b>Achieved</b><span id="achievedText">…</span></div>
+        </div>
+      </div>
+      <div id="blueprint">
+        <div class="bp-head">BLUEPRINT <em id="bpSub">Section II</em></div>
+        <div id="bpBars"></div>
+        <div class="bp-legend"><span><i class="lg easy"></i>easy</span><span><i class="lg medium"></i>medium</span><span><i class="lg hard"></i>hard</span><span><i class="lg err"></i>error item</span><span class="lg-h">height = marks</span></div>
+      </div>
+      <div id="pressRow">
+        <button id="lever" data-testid="print-lever" aria-label="Print the paper"><span class="lever-slot"></span><span class="lever-arm"><i class="lever-ball"></i></span><span class="lever-label">PRINT</span></button>
+        <div class="press-right">
+          <button id="guideToggle" data-testid="guide-toggle" aria-pressed="false" disabled><span class="gt-a">Paper</span><span class="gt-knob"></span><span class="gt-b">Marking guide</span></button>
+          <div id="printNote"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="wire">
+    <div class="wire-label"><b>WIRE</b><span>saved replies from exams.nswmaths.com/mcp</span></div>
+    <div id="wireTrack"></div>
+  </footer>
+</div>
+</body>
+</html>

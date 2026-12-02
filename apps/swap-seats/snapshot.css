@@ -1,0 +1,16 @@
+/* Snapshot mode (server/build-static.mjs): web fonts straight after the macOS faces the app was drawn with. */
+:root {
+  --serif: "Times New Roman", Times, Tinos, "Tex Gyre Termes", serif;
+  --cond: "Avenir Next Condensed", "DIN Condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --sans: "Avenir Next", Mulish, "Helvetica Neue", Arial, sans-serif;
+  --flap: "DIN Condensed", "Saira Extra Condensed", "Avenir Next Condensed", sans-serif;
+  --engrave: Copperplate, Cinzel, "Copperplate Gothic Light", serif;
+  --hand: "Bradley Hand", Kalam, "Noteworthy", "Segoe Print", cursive;
+  --marker: "Marker Felt", "Gochi Hand", "Noteworthy", "Comic Sans MS", cursive;
+  --mono: Menlo, "IBM Plex Mono", "SF Mono", Consolas, monospace;
+}
+/* the wire replays saved replies: no live pulse */
+.wire-label b::before { animation: none; }
+.seed-btns button:disabled { opacity: .3; cursor: default; }
+/* the snapshot's colophon is a line longer: lift it clear of the wire */
+#colophon { top: 896px; }

@@ -1,0 +1,726 @@
+{
+  "id": "adv-trigeq",
+  "course": "advanced",
+  "courseName": "Mathematics Advanced",
+  "topic": "Trigonometric identities and equations",
+  "outcome": "MAV-11-05",
+  "questionNumber": 7,
+  "moveOrder": [
+    "direct",
+    "reverse",
+    "parameter",
+    "show-that",
+    "context",
+    "graph",
+    "explain",
+    "error",
+    "multiple-choice",
+    "harder",
+    "easier",
+    "hence",
+    "decide",
+    "prove",
+    "combine"
+  ],
+  "base": {
+    "move": "direct",
+    "stem": "Solve $2\\sin^2x = 3 + 3\\cos x$ for $0 \\le x \\le 2\\pi$.",
+    "marks": 3,
+    "answerLines": 8,
+    "tags": {
+      "difficulty": "medium",
+      "demand": "routine",
+      "move": "direct",
+      "setting": "pure",
+      "answer": "exact"
+    },
+    "uses": [
+      "Pythagorean identity",
+      "quadratic in cos x",
+      "trig equation restricted domain",
+      "exact values"
+    ],
+    "outcomes": [
+      "MAV-11-05"
+    ],
+    "expectFlag": false,
+    "answerTex": "x = \\frac{2\\pi}{3},\\ \\pi,\\ \\frac{4\\pi}{3}",
+    "solution": [
+      {
+        "tex": "2(1-\\cos^2x) = 3 + 3\\cos x",
+        "mark": "1 mark: uses $\\sin^2x = 1-\\cos^2x$"
+      },
+      {
+        "tex": "2\\cos^2x + 3\\cos x + 1 = 0 \\ \\Rightarrow\\ (2\\cos x+1)(\\cos x+1) = 0",
+        "mark": "1 mark: factorises the quadratic in $\\cos x$"
+      },
+      {
+        "tex": "\\cos x = -\\tfrac12 \\ \\text{ or } \\ \\cos x = -1",
+        "mark": ""
+      },
+      {
+        "tex": "x = \\frac{2\\pi}{3},\\ \\pi,\\ \\frac{4\\pi}{3}",
+        "mark": "1 mark: all three solutions"
+      }
+    ],
+    "verify": [
+      "simplify(2*(1-cos(x)**2) - 3 - 3*cos(x) + (2*cos(x)+1)*(cos(x)+1)) == 0",
+      "simplify(2*sin(2*pi/3)**2 - 3 - 3*cos(2*pi/3)) == 0 and simplify(2*sin(pi)**2 - 3 - 3*cos(pi)) == 0 and simplify(2*sin(4*pi/3)**2 - 3 - 3*cos(4*pi/3)) == 0"
+    ]
+  },
+  "versions": {
+    "reverse": {
+      "move": "reverse",
+      "stem": "The equation $2\\sin^2x = k + 3\\cos x$, where $k$ is a constant, has $x = \\dfrac{2\\pi}{3}$ as one of its solutions.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the value of $k$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Find all the other solutions of the equation for $0 \\le x \\le 2\\pi$.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "reverse",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "substituting a known solution",
+        "Pythagorean identity",
+        "quadratic in cos x",
+        "trig equation restricted domain"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "k = 3;\\quad x = \\pi,\\ \\frac{4\\pi}{3}",
+      "solution": [
+        {
+          "tex": "2\\sin^2\\tfrac{2\\pi}{3} = k + 3\\cos\\tfrac{2\\pi}{3} \\ \\Rightarrow\\ \\tfrac32 = k - \\tfrac32 \\ \\Rightarrow\\ k = 3",
+          "mark": "1 mark: substitutes the solution to find $k$"
+        },
+        {
+          "tex": "2(1-\\cos^2x) = 3 + 3\\cos x \\ \\Rightarrow\\ (2\\cos x+1)(\\cos x+1) = 0",
+          "mark": "1 mark: reduces to a factorised quadratic in $\\cos x$"
+        },
+        {
+          "tex": "\\cos x = -\\tfrac12 \\text{ or } \\cos x = -1, \\text{ so the other solutions are } x = \\pi,\\ \\frac{4\\pi}{3}",
+          "mark": "1 mark: both other solutions"
+        }
+      ],
+      "verify": [
+        "solve(2*sin(2*pi/3)**2 - k - 3*cos(2*pi/3), k) == [3]",
+        "simplify(2*sin(pi)**2 - 3 - 3*cos(pi)) == 0 and simplify(2*sin(4*pi/3)**2 - 3 - 3*cos(4*pi/3)) == 0"
+      ]
+    },
+    "parameter": {
+      "move": "parameter",
+      "stem": "Consider the equation $2\\cos^2x + (1-2k)\\cos x - k = 0$, where $k$ is a constant.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that the equation can be written as $(2\\cos x + 1)(\\cos x - k) = 0$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Find all values of $k$ for which the equation has exactly two solutions for $0 \\le x \\le 2\\pi$.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "parameter",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "quadratic in cos x",
+        "number of solutions",
+        "range of cos x",
+        "trig equation restricted domain"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "k < -1,\\quad k = -\\tfrac12 \\quad \\text{or} \\quad k > 1",
+      "solution": [
+        {
+          "tex": "(2\\cos x+1)(\\cos x-k) = 2\\cos^2x - 2k\\cos x + \\cos x - k = 2\\cos^2x + (1-2k)\\cos x - k",
+          "mark": "1 mark: expands to show the result"
+        },
+        {
+          "tex": "\\cos x = -\\tfrac12 \\text{ already gives two solutions, } x = \\tfrac{2\\pi}{3},\\ \\tfrac{4\\pi}{3}",
+          "mark": "1 mark: recognises that $\\cos x = k$ must give no new solutions"
+        },
+        {
+          "tex": "\\cos x = k \\text{ gives nothing new when } k < -1,\\ k > 1 \\text{ or } k = -\\tfrac12",
+          "mark": "1 mark: all values of $k$"
+        }
+      ],
+      "verify": [
+        "simplify(expand((2*cos(x)+1)*(cos(x)-k)) - (2*cos(x)**2+(1-2*k)*cos(x)-k)) == 0",
+        "simplify((2*cos(x)+1)*(cos(x)+Rational(1,2)) - (2*cos(x)+1)**2/2) == 0",
+        "(2*cos(0)+1)*(cos(0)-1) == 0 and (2*cos(pi)+1)*(cos(pi)+1) == 0",
+        "simplify(2*cos(2*pi/3)+1) == 0 and simplify(2*cos(4*pi/3)+1) == 0"
+      ]
+    },
+    "show-that": {
+      "move": "show-that",
+      "stem": "Consider the expression $\\dfrac{2\\sin^2x}{1+\\cos x}$, where $\\cos x \\ne -1$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Show that $\\dfrac{2\\sin^2x}{1+\\cos x} = 2 - 2\\cos x$.",
+          "marks": 2
+        },
+        {
+          "label": "(b)",
+          "text": "Hence, solve $\\dfrac{2\\sin^2x}{1+\\cos x} = 3$ for $0 \\le x \\le 2\\pi$.",
+          "marks": 2
+        }
+      ],
+      "marks": 4,
+      "answerLines": 10,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "show-that",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "Pythagorean identity",
+        "difference of two squares",
+        "trig equation restricted domain",
+        "exact values"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "x = \\frac{2\\pi}{3},\\ \\frac{4\\pi}{3}",
+      "solution": [
+        {
+          "tex": "\\frac{2\\sin^2x}{1+\\cos x} = \\frac{2(1-\\cos^2x)}{1+\\cos x}",
+          "mark": "1 mark: uses $\\sin^2x = 1-\\cos^2x$"
+        },
+        {
+          "tex": "= \\frac{2(1-\\cos x)(1+\\cos x)}{1+\\cos x} = 2 - 2\\cos x",
+          "mark": "1 mark: factorises and cancels to reach the result"
+        },
+        {
+          "tex": "2 - 2\\cos x = 3 \\ \\Rightarrow\\ \\cos x = -\\tfrac12",
+          "mark": "1 mark: uses part (a) to find $\\cos x$"
+        },
+        {
+          "tex": "x = \\frac{2\\pi}{3},\\ \\frac{4\\pi}{3}",
+          "mark": "1 mark: both solutions"
+        }
+      ],
+      "verify": [
+        "simplify(2*sin(x)**2 - (2-2*cos(x))*(1+cos(x))) == 0",
+        "simplify(2*sin(2*pi/3)**2/(1+cos(2*pi/3)) - 3) == 0 and simplify(2*sin(4*pi/3)**2/(1+cos(4*pi/3)) - 3) == 0"
+      ]
+    },
+    "context": {
+      "move": "context",
+      "stem": "The depth of water at the end of a jetty is modelled by $d = 4 + 1.5\\cos\\dfrac{\\pi t}{6}$, where $d$ is the depth in metres and $t$ is the time in hours after midnight.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Find the depth of the water at 2 am.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Find the times in the first 12 hours after midnight when the depth of the water is 3.25 metres.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "routine",
+        "move": "context",
+        "setting": "context",
+        "answer": "exact"
+      },
+      "uses": [
+        "substitution into a model",
+        "trig equation restricted domain",
+        "adjusting the domain",
+        "exact values"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "4.75 \\text{ m};\\quad t = 4,\\ 8 \\ \\text{(4 am and 8 am)}",
+      "solution": [
+        {
+          "tex": "d = 4 + 1.5\\cos\\tfrac{\\pi}{3} = 4 + 0.75 = 4.75 \\text{ m}",
+          "mark": "1 mark: correct depth"
+        },
+        {
+          "tex": "4 + 1.5\\cos\\tfrac{\\pi t}{6} = 3.25 \\ \\Rightarrow\\ \\cos\\tfrac{\\pi t}{6} = -\\tfrac12, \\quad 0 \\le \\tfrac{\\pi t}{6} \\le 2\\pi",
+          "mark": "1 mark: obtains $\\cos\\frac{\\pi t}{6} = -\\frac12$"
+        },
+        {
+          "tex": "\\tfrac{\\pi t}{6} = \\tfrac{2\\pi}{3},\\ \\tfrac{4\\pi}{3} \\ \\Rightarrow\\ t = 4,\\ 8 \\ \\text{(4 am and 8 am)}",
+          "mark": "1 mark: both times"
+        }
+      ],
+      "verify": [
+        "simplify(4 + Rational(3,2)*cos(pi*2/6) - Rational(19,4)) == 0",
+        "simplify(4 + Rational(3,2)*cos(pi*4/6) - Rational(13,4)) == 0 and simplify(4 + Rational(3,2)*cos(pi*8/6) - Rational(13,4)) == 0"
+      ]
+    },
+    "graph": {
+      "move": "graph",
+      "stem": "The diagram shows the graph of $y = \\cos 2x$ for $0 \\le x \\le 2\\pi$ and the line $y = -\\dfrac12$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Use the graph to state the number of solutions of $\\cos 2x = -\\dfrac12$ for $0 \\le x \\le 2\\pi$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Find these solutions.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 8,
+      "diagram": "diagrams/graph.svg",
+      "tags": {
+        "difficulty": "medium",
+        "demand": "routine",
+        "move": "graph",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "reading intersections from a graph",
+        "adjusting the domain",
+        "trig equation restricted domain",
+        "exact values"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "4 \\text{ solutions: } x = \\frac{\\pi}{3},\\ \\frac{2\\pi}{3},\\ \\frac{4\\pi}{3},\\ \\frac{5\\pi}{3}",
+      "solution": [
+        {
+          "tex": "\\text{The line meets the curve at four points, so there are 4 solutions.}",
+          "mark": "1 mark: correct number from the graph"
+        },
+        {
+          "tex": "0 \\le 2x \\le 4\\pi: \\quad 2x = \\frac{2\\pi}{3},\\ \\frac{4\\pi}{3},\\ \\frac{8\\pi}{3},\\ \\frac{10\\pi}{3}",
+          "mark": "1 mark: adjusts the domain and finds values of $2x$"
+        },
+        {
+          "tex": "x = \\frac{\\pi}{3},\\ \\frac{2\\pi}{3},\\ \\frac{4\\pi}{3},\\ \\frac{5\\pi}{3}",
+          "mark": "1 mark: all four solutions"
+        }
+      ],
+      "verify": [
+        "simplify(cos(2*pi/3) + Rational(1,2)) == 0 and simplify(cos(4*pi/3) + Rational(1,2)) == 0 and simplify(cos(8*pi/3) + Rational(1,2)) == 0 and simplify(cos(10*pi/3) + Rational(1,2)) == 0"
+      ]
+    },
+    "explain": {
+      "move": "explain",
+      "stem": "A student solving $2\\cos^2x + 3\\cos x - 2 = 0$ for $0 \\le x \\le 2\\pi$ correctly obtains $\\cos x = \\dfrac12$ or $\\cos x = -2$. Explain why only one of these equations gives solutions, and write down the solutions.",
+      "marks": 2,
+      "answerLines": 5,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "reasoning",
+        "move": "explain",
+        "setting": "pure"
+      },
+      "uses": [
+        "range of cos x",
+        "quadratic in cos x",
+        "exact values"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\cos x = -2 \\text{ is impossible since } -1 \\le \\cos x \\le 1;\\quad x = \\frac{\\pi}{3},\\ \\frac{5\\pi}{3}",
+      "solution": [
+        {
+          "tex": "-1 \\le \\cos x \\le 1 \\text{ for all } x, \\text{ so } \\cos x = -2 \\text{ has no solutions}",
+          "mark": "1 mark: gives the range of $\\cos x$ as the reason"
+        },
+        {
+          "tex": "\\cos x = \\tfrac12 \\ \\Rightarrow\\ x = \\frac{\\pi}{3},\\ \\frac{5\\pi}{3}",
+          "mark": "1 mark: both solutions"
+        }
+      ],
+      "verify": [
+        "simplify(expand((2*cos(x)-1)*(cos(x)+2)) - (2*cos(x)**2+3*cos(x)-2)) == 0",
+        "simplify(2*cos(pi/3)**2 + 3*cos(pi/3) - 2) == 0 and simplify(2*cos(5*pi/3)**2 + 3*cos(5*pi/3) - 2) == 0"
+      ]
+    },
+    "multiple-choice": {
+      "move": "multiple-choice",
+      "stem": "How many solutions does the equation $\\tan^2 2x = 3$ have for $0 \\le x \\le \\pi$?",
+      "parts": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "4"
+        },
+        {
+          "label": "C",
+          "text": "6"
+        },
+        {
+          "label": "D",
+          "text": "8"
+        }
+      ],
+      "marks": 1,
+      "answerLines": 0,
+      "tags": {
+        "difficulty": "medium",
+        "demand": "reasoning",
+        "move": "multiple-choice",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "counting solutions",
+        "adjusting the domain",
+        "exact values"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "\\text{B}",
+      "solution": [
+        {
+          "tex": "\\tan 2x = \\pm\\sqrt3, \\quad 0 \\le 2x \\le 2\\pi",
+          "mark": ""
+        },
+        {
+          "tex": "2x = \\frac{\\pi}{3},\\ \\frac{2\\pi}{3},\\ \\frac{4\\pi}{3},\\ \\frac{5\\pi}{3} \\ \\Rightarrow\\ 4 \\text{ solutions (B)}",
+          "mark": "1 mark: B. A does not adjust the domain; D doubles the domain twice; C is a miscount."
+        }
+      ],
+      "verify": [
+        "simplify(tan(2*pi/6)**2 - 3) == 0 and simplify(tan(2*pi/3)**2 - 3) == 0 and simplify(tan(2*2*pi/3)**2 - 3) == 0 and simplify(tan(2*5*pi/6)**2 - 3) == 0"
+      ]
+    },
+    "easier": {
+      "move": "easier",
+      "stem": "This question leads you through solving a trigonometric equation that is a quadratic in $\\cos x$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Factorise $2u^2 + 3u + 1$.",
+          "marks": 1
+        },
+        {
+          "label": "(b)",
+          "text": "Hence, solve $2\\cos^2x + 3\\cos x + 1 = 0$ for $0 \\le x \\le 2\\pi$.",
+          "marks": 2
+        }
+      ],
+      "marks": 3,
+      "answerLines": 7,
+      "tags": {
+        "difficulty": "easy",
+        "demand": "routine",
+        "move": "easier",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "factorising a quadratic",
+        "quadratic in cos x",
+        "trig equation restricted domain",
+        "exact values"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": false,
+      "answerTex": "(2u+1)(u+1);\\quad x = \\frac{2\\pi}{3},\\ \\pi,\\ \\frac{4\\pi}{3}",
+      "solution": [
+        {
+          "tex": "2u^2 + 3u + 1 = (2u+1)(u+1)",
+          "mark": "1 mark: correct factorisation"
+        },
+        {
+          "tex": "(2\\cos x+1)(\\cos x+1) = 0 \\ \\Rightarrow\\ \\cos x = -\\tfrac12 \\text{ or } \\cos x = -1",
+          "mark": "1 mark: both values of $\\cos x$"
+        },
+        {
+          "tex": "x = \\frac{2\\pi}{3},\\ \\pi,\\ \\frac{4\\pi}{3}",
+          "mark": "1 mark: all three solutions"
+        }
+      ],
+      "verify": [
+        "simplify(expand((2*a+1)*(a+1)) - (2*a**2+3*a+1)) == 0",
+        "simplify(2*cos(2*pi/3)**2 + 3*cos(2*pi/3) + 1) == 0 and simplify(2*cos(pi)**2 + 3*cos(pi) + 1) == 0 and simplify(2*cos(4*pi/3)**2 + 3*cos(4*pi/3) + 1) == 0"
+      ]
+    },
+    "harder": {
+      "move": "harder",
+      "stem": "Solve $\\cos 2x + 3\\cos x + 2 = 0$ for $0 \\le x \\le 2\\pi$.",
+      "marks": 3,
+      "answerLines": 8,
+      "tags": {
+        "difficulty": "hard",
+        "demand": "reasoning",
+        "move": "harder",
+        "setting": "pure",
+        "answer": "exact"
+      },
+      "uses": [
+        "sum, difference and double angle formulas",
+        "quadratic in cos x",
+        "trig equation restricted domain"
+      ],
+      "outcomes": [
+        "MAV-11-05"
+      ],
+      "expectFlag": true,
+      "answerTex": "x = \\frac{2\\pi}{3},\\ \\pi,\\ \\frac{4\\pi}{3}",
+      "solution": [
+        {
+          "tex": "(2\\cos^2x - 1) + 3\\cos x + 2 = 0",
+          "mark": "1 mark: uses $\\cos 2x = 2\\cos^2x - 1$"
+        },
+        {
+          "tex": "2\\cos^2x + 3\\cos x + 1 = 0 \\ \\Rightarrow\\ (2\\cos x+1)(\\cos x+1) = 0",
+          "mark": "1 mark: factorises the quadratic in $\\cos x$"
+        },
+        {
+          "tex": "\\cos x = -\\tfrac12 \\text{ or } \\cos x = -1 \\ \\Rightarrow\\ x = \\frac{2\\pi}{3},\\ \\pi,\\ \\frac{4\\pi}{3}",
+          "mark": "1 mark: all three solutions"
+        }
+      ],
+      "verify": [
+        "simplify(cos(2*x) + 3*cos(x) + 2 - (2*cos(x)+1)*(cos(x)+1)) == 0",
+        "simplify(cos(4*pi/3) + 3*cos(2*pi/3) + 2) == 0 and simplify(cos(2*pi) + 3*cos(pi) + 2) == 0 and simplify(cos(8*pi/3) + 3*cos(4*pi/3) + 2) == 0"
+      ]
+    }
+  },
+  "greyed": {
+    "hence": "The show-that version already ends with a Hence part, so a separate hence version would repeat it.",
+    "decide": "There is no choice between methods or models to make here, because the equation has one natural route to its solutions.",
+    "prove": "This question is an equation to solve, and its only identity step is already asked for in the show-that version.",
+    "combine": "Combining with another topic would bring in Year 12 calculus or modelling, which moves the question out of this Year 11 topic."
+  },
+  "ghost": {
+    "stem": "A student was asked to solve $2\\cos^2x = \\sqrt3\\cos x$ for $0 \\le x \\le 2\\pi$. Their working is shown.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "2\\cos^2x = \\sqrt3\\cos x"
+      },
+      {
+        "tex": "2\\cos x = \\sqrt3"
+      },
+      {
+        "tex": "\\cos x = \\frac{\\sqrt3}{2}"
+      },
+      {
+        "tex": "x = \\frac{\\pi}{6},\\ \\frac{11\\pi}{6}"
+      }
+    ],
+    "badLine": 1,
+    "errorName": "Dividing by a trig factor that could be zero",
+    "wrongCircleNote": "That line follows correctly from the one above it.",
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Finds all solutions from one value of $\\cos x$, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Factorises the equation, or finds one correct solution"
+      }
+    ],
+    "awarded": 2,
+    "markerNote": "The third mark was lost because dividing by $\\cos x$ threw away the solutions of $\\cos x = 0$, which are $x = \\frac{\\pi}{2}$ and $x = \\frac{3\\pi}{2}$.",
+    "fix": [
+      {
+        "line": 1,
+        "tex": "\\cos x\\,(2\\cos x - \\sqrt3) = 0"
+      },
+      {
+        "line": 2,
+        "tex": "\\cos x = 0 \\ \\text{ or } \\ \\cos x = \\frac{\\sqrt3}{2}"
+      },
+      {
+        "line": 3,
+        "tex": "x = \\frac{\\pi}{6},\\ \\frac{\\pi}{2},\\ \\frac{3\\pi}{2},\\ \\frac{11\\pi}{6}"
+      }
+    ],
+    "verify": [
+      "simplify(2*cos(pi/6)**2 - sqrt(3)*cos(pi/6)) == 0 and simplify(2*cos(pi/2)**2 - sqrt(3)*cos(pi/2)) == 0 and simplify(2*cos(3*pi/2)**2 - sqrt(3)*cos(3*pi/2)) == 0 and simplify(2*cos(11*pi/6)**2 - sqrt(3)*cos(11*pi/6)) == 0",
+      "simplify(2*cos(x)**2 - sqrt(3)*cos(x) - cos(x)*(2*cos(x) - sqrt(3))) == 0"
+    ]
+  },
+  "plant": {
+    "stem": "Solve $2\\sin^2 2x = \\sin 2x$ for $0 \\le x \\le \\pi$.",
+    "marks": 3,
+    "lines": [
+      {
+        "tex": "\\sin 2x\\,(2\\sin 2x - 1) = 0",
+        "mark": "1 mark: factorises"
+      },
+      {
+        "tex": "\\sin 2x = 0 \\ \\text{ or } \\ \\sin 2x = \\tfrac12",
+        "mark": ""
+      },
+      {
+        "tex": "0 \\le 2x \\le 2\\pi",
+        "mark": "1 mark: adjusts the domain for $2x$"
+      },
+      {
+        "tex": "2x = 0,\\ \\frac{\\pi}{6},\\ \\frac{5\\pi}{6},\\ \\pi,\\ 2\\pi",
+        "mark": ""
+      },
+      {
+        "tex": "x = 0,\\ \\frac{\\pi}{12},\\ \\frac{5\\pi}{12},\\ \\frac{\\pi}{2},\\ \\pi",
+        "mark": "1 mark: all five solutions"
+      }
+    ],
+    "finalLine": 4,
+    "options": [
+      {
+        "line": 0,
+        "errorName": "Dividing by a trig factor that could be zero",
+        "brokenTex": "2\\sin 2x = 1",
+        "followOn": [
+          {
+            "line": 1,
+            "tex": "\\sin 2x = \\tfrac12"
+          },
+          {
+            "line": 3,
+            "tex": "2x = \\frac{\\pi}{6},\\ \\frac{5\\pi}{6}"
+          },
+          {
+            "line": 4,
+            "tex": "x = \\frac{\\pi}{12},\\ \\frac{5\\pi}{12}"
+          }
+        ],
+        "finals": [
+          "x = \\frac{\\pi}{6},\\ \\frac{5\\pi}{6}",
+          "x = \\frac{\\pi}{12},\\ \\frac{5\\pi}{12}",
+          "x = 0,\\ \\frac{\\pi}{2},\\ \\pi",
+          "x = 0,\\ \\frac{\\pi}{12},\\ \\frac{5\\pi}{12},\\ \\frac{\\pi}{2},\\ \\pi"
+        ],
+        "finalsCorrect": 1,
+        "markerQuote": "You divided by $\\sin 2x$. What if $\\sin 2x = 0$?",
+        "awarded": 2,
+        "markerNote": "The last mark was lost because dividing by $\\sin 2x$ removed the solutions $x = 0, \\frac{\\pi}{2}, \\pi$ that come from $\\sin 2x = 0$.",
+        "verify": [
+          "simplify(2*sin(2*pi/12) - 1) == 0 and simplify(2*sin(2*5*pi/12) - 1) == 0"
+        ]
+      },
+      {
+        "line": 2,
+        "errorName": "Not adjusting the domain for multiple or shifted angles, so solutions are missed (or extra ones kept)",
+        "brokenTex": "0 \\le 2x \\le \\pi",
+        "followOn": [
+          {
+            "line": 3,
+            "tex": "2x = 0,\\ \\frac{\\pi}{6},\\ \\frac{5\\pi}{6},\\ \\pi"
+          },
+          {
+            "line": 4,
+            "tex": "x = 0,\\ \\frac{\\pi}{12},\\ \\frac{5\\pi}{12},\\ \\frac{\\pi}{2}"
+          }
+        ],
+        "finals": [
+          "x = 0,\\ \\frac{\\pi}{12},\\ \\frac{5\\pi}{12},\\ \\frac{\\pi}{2}",
+          "x = 0,\\ \\frac{\\pi}{6},\\ \\frac{5\\pi}{6},\\ \\pi",
+          "x = \\frac{\\pi}{12},\\ \\frac{5\\pi}{12},\\ \\frac{\\pi}{2},\\ \\pi",
+          "x = 0,\\ \\frac{\\pi}{12},\\ \\frac{5\\pi}{12}"
+        ],
+        "finalsCorrect": 0,
+        "markerQuote": "If $0 \\le x \\le \\pi$, what values can $2x$ take?",
+        "awarded": 2,
+        "markerNote": "The domain mark was lost because $2x$ runs from $0$ to $2\\pi$, so the solution $x = \\pi$ (from $2x = 2\\pi$) was missed.",
+        "verify": [
+          "simplify(2*sin(0)**2 - sin(0)) == 0 and simplify(2*sin(2*pi/12)**2 - sin(2*pi/12)) == 0 and simplify(2*sin(2*5*pi/12)**2 - sin(2*5*pi/12)) == 0 and simplify(2*sin(pi)**2 - sin(pi)) == 0"
+        ]
+      },
+      {
+        "line": 3,
+        "errorName": "Answering in degrees when the domain is in radians, or the reverse",
+        "brokenTex": "2x = 0,\\ 30,\\ 150,\\ 180,\\ 360",
+        "followOn": [
+          {
+            "line": 4,
+            "tex": "x = 0,\\ 15,\\ 75,\\ 90,\\ 180"
+          }
+        ],
+        "finals": [
+          "x = 0,\\ 30,\\ 150,\\ 180,\\ 360",
+          "x = 0,\\ 15,\\ 75,\\ 90",
+          "x = 0,\\ 15,\\ 75,\\ 90,\\ 180",
+          "x = 15,\\ 75"
+        ],
+        "finalsCorrect": 2,
+        "markerQuote": "The domain is given in radians, so the answers must be too.",
+        "awarded": 2,
+        "markerNote": "The final mark was lost because the solutions are given in degrees when the domain $0 \\le x \\le \\pi$ is in radians.",
+        "verify": [
+          "simplify(2*sin(2*15*pi/180)**2 - sin(2*15*pi/180)) == 0 and simplify(2*sin(2*75*pi/180)**2 - sin(2*75*pi/180)) == 0 and simplify(2*sin(2*90*pi/180)**2 - sin(2*90*pi/180)) == 0 and simplify(2*sin(2*180*pi/180)**2 - sin(2*180*pi/180)) == 0"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "marks": 3,
+        "text": "Provides correct solution"
+      },
+      {
+        "marks": 2,
+        "text": "Factorises and finds the solutions from one factor in the correct domain, or equivalent merit"
+      },
+      {
+        "marks": 1,
+        "text": "Factorises the equation, or adjusts the domain for $2x$, or finds one correct solution"
+      }
+    ],
+    "verify": [
+      "simplify(2*sin(2*x)**2 - sin(2*x) - sin(2*x)*(2*sin(2*x) - 1)) == 0",
+      "simplify(2*sin(0)**2 - sin(0)) == 0 and simplify(2*sin(2*pi/12)**2 - sin(2*pi/12)) == 0 and simplify(2*sin(2*5*pi/12)**2 - sin(2*5*pi/12)) == 0 and simplify(2*sin(pi)**2 - sin(pi)) == 0 and simplify(2*sin(2*pi)**2 - sin(2*pi)) == 0"
+    ]
+  }
+}
