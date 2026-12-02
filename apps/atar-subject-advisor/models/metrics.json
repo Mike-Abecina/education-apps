@@ -1,0 +1,242 @@
+{
+  "hsc_mark": {
+    "test_rows": 958,
+    "mae_model": 6.19,
+    "mae_baseline_course_average": 8.89,
+    "interval_coverage_10_90": 0.762,
+    "avg_interval_width": 18.6,
+    "widen_factor": 1.08,
+    "avg_interval_width_calibrated": 20.1
+  },
+  "hsc_mark_by_course": {
+    "ANC": {
+      "mae": 5.72,
+      "n": 15
+    },
+    "BIO": {
+      "mae": 6.24,
+      "n": 40
+    },
+    "BUS": {
+      "mae": 4.64,
+      "n": 38
+    },
+    "CAFS": {
+      "mae": 4.3,
+      "n": 30
+    },
+    "CHE": {
+      "mae": 6.44,
+      "n": 33
+    },
+    "DRAM": {
+      "mae": 4.71,
+      "n": 31
+    },
+    "DT": {
+      "mae": 6.03,
+      "n": 32
+    },
+    "ECO": {
+      "mae": 6.93,
+      "n": 24
+    },
+    "EES": {
+      "mae": 6.93,
+      "n": 15
+    },
+    "EGS": {
+      "mae": 6.47,
+      "n": 23
+    },
+    "ENGA": {
+      "mae": 3.99,
+      "n": 102
+    },
+    "ENGX": {
+      "mae": 6.34,
+      "n": 32
+    },
+    "ENS": {
+      "mae": 6.66,
+      "n": 48
+    },
+    "FOTH": {
+      "mae": 5.6,
+      "n": 25
+    },
+    "FREC": {
+      "mae": 7.07,
+      "n": 11
+    },
+    "GEOH": {
+      "mae": 5.58,
+      "n": 15
+    },
+    "JAPC": {
+      "mae": 6.84,
+      "n": 11
+    },
+    "LEG": {
+      "mae": 5.13,
+      "n": 36
+    },
+    "MAA": {
+      "mae": 8.06,
+      "n": 85
+    },
+    "MAS": {
+      "mae": 9.49,
+      "n": 60
+    },
+    "MATX1": {
+      "mae": 7.54,
+      "n": 31
+    },
+    "MATX2": {
+      "mae": 5.04,
+      "n": 12
+    },
+    "MOD": {
+      "mae": 5.68,
+      "n": 27
+    },
+    "MUS1": {
+      "mae": 5.21,
+      "n": 36
+    },
+    "PDHH": {
+      "mae": 6.23,
+      "n": 44
+    },
+    "PHY": {
+      "mae": 7.11,
+      "n": 27
+    },
+    "SEN": {
+      "mae": 8.28,
+      "n": 31
+    },
+    "SOR": {
+      "mae": 4.8,
+      "n": 11
+    },
+    "VISA": {
+      "mae": 4.86,
+      "n": 33
+    }
+  },
+  "atar": {
+    "test_students": 150,
+    "mae_model": 5.1,
+    "mae_baseline_school_median": 11.7,
+    "interval_coverage_10_90": 0.693,
+    "widen_factor": 1.26
+  },
+  "atar_class": {
+    "labels": [
+      "Below 70",
+      "70-80",
+      "80-90",
+      "90+"
+    ],
+    "accuracy": 0.613,
+    "within_one_range": 0.973,
+    "confusion": [
+      [
+        35,
+        12,
+        2,
+        0
+      ],
+      [
+        9,
+        10,
+        13,
+        0
+      ],
+      [
+        1,
+        4,
+        22,
+        9
+      ],
+      [
+        0,
+        1,
+        7,
+        25
+      ]
+    ]
+  },
+  "feature_importance": {
+    "gpa_9_10": 0.2058,
+    "vec_Core": 0.1063,
+    "course": 0.0573,
+    "vec_ENG": 0.0379,
+    "y10_ENG": 0.0376,
+    "y9_ENG": 0.0318,
+    "vec_MAT": 0.0314,
+    "y10_HIS": 0.0312,
+    "y10_SCI": 0.0281,
+    "maths_pathway": 0.024,
+    "vec_SCI": 0.022,
+    "vec_IND": 0.0215,
+    "y9_SCI": 0.0208,
+    "trend_GEO": 0.0207,
+    "y10_DRA": 0.0206
+  },
+  "clusters": {
+    "Creative & practical": {
+      "ENG": 2.76,
+      "MAT": 2.65,
+      "SCI": 2.48,
+      "PDH": 2.44,
+      "MUS": 3.28,
+      "GEO": 2.76,
+      "IND": 3.12
+    },
+    "Balanced": {
+      "ENG": 3.12,
+      "MAT": 2.84,
+      "SCI": 3.38,
+      "PDH": 3.42,
+      "MUS": 2.32,
+      "GEO": 2.98,
+      "IND": 2.67
+    },
+    "Humanities-leaning": {
+      "ENG": 3.82,
+      "MAT": 2.87,
+      "SCI": 3.51,
+      "PDH": 3.73,
+      "MUS": 3.9,
+      "GEO": 3.82,
+      "IND": 3.75
+    },
+    "High achievers (STEM-leaning)": {
+      "ENG": 3.9,
+      "MAT": 4.05,
+      "SCI": 4.38,
+      "PDH": 3.6,
+      "MUS": 3.56,
+      "GEO": 3.85,
+      "IND": 3.8
+    },
+    "Needs support (STEM-leaning)": {
+      "ENG": 1.93,
+      "MAT": 2.3,
+      "SCI": 2.09,
+      "PDH": 2.32,
+      "MUS": 2.02,
+      "GEO": 2.05,
+      "IND": 2.1
+    }
+  },
+  "pipeline_backtest": {
+    "students": 750,
+    "mae": 4.85,
+    "coverage_10_90": 0.892,
+    "within_5": 0.613
+  }
+}
