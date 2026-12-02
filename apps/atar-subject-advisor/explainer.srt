@@ -1,0 +1,156 @@
+1
+00:00:00,800 --> 00:00:02,780
+Choosing Year 11 subjects is one of
+
+2
+00:00:02,800 --> 00:00:05,380
+the biggest decisions a student makes.
+
+3
+00:00:05,400 --> 00:00:06,540
+So what if they could
+
+4
+00:00:06,560 --> 00:00:08,280
+make it with real evidence?
+
+5
+00:00:08,980 --> 00:00:10,920
+Pick any Year 10 student.
+
+6
+00:00:10,940 --> 00:00:11,640
+Names are hidden,
+
+7
+00:00:11,660 --> 00:00:13,360
+so it's just an ID.
+
+8
+00:00:13,380 --> 00:00:15,080
+For every HSC subject,
+
+9
+00:00:15,100 --> 00:00:16,440
+it predicts their mark,
+
+10
+00:00:16,460 --> 00:00:18,320
+with a lower and upper range,
+
+11
+00:00:18,340 --> 00:00:19,800
+and how much that subject
+
+12
+00:00:19,820 --> 00:00:21,900
+would add to their ATAR.
+
+13
+00:00:22,220 --> 00:00:23,080
+Flip on ranks,
+
+14
+00:00:23,100 --> 00:00:24,560
+and you can see where they'd likely
+
+15
+00:00:24,580 --> 00:00:27,180
+sit against past students at the school.
+
+16
+00:00:27,680 --> 00:00:28,100
+Next,
+
+17
+00:00:28,120 --> 00:00:30,020
+the recommendation tab builds their
+
+18
+00:00:30,040 --> 00:00:31,660
+strongest pattern of study,
+
+19
+00:00:31,680 --> 00:00:33,340
+following NSW rules,
+
+20
+00:00:33,360 --> 00:00:35,780
+and estimates an ATAR range.
+
+21
+00:00:35,800 --> 00:00:37,300
+Want to try a different mix?
+
+22
+00:00:37,320 --> 00:00:37,900
+Go for it,
+
+23
+00:00:37,920 --> 00:00:39,120
+and compare.
+
+24
+00:00:39,500 --> 00:00:40,360
+Under the hood,
+
+25
+00:00:40,380 --> 00:00:43,600
+it uses academic vectors: a weighted picture of
+
+26
+00:00:43,620 --> 00:00:46,420
+each student's strengths from Year 7 to 10.
+
+27
+00:00:46,460 --> 00:00:48,280
+Similar learners are grouped together,
+
+28
+00:00:48,300 --> 00:00:49,080
+so you can see how
+
+29
+00:00:49,100 --> 00:00:50,740
+students like them went.
+
+30
+00:00:51,280 --> 00:00:52,860
+But is it accurate?
+
+31
+00:00:52,880 --> 00:00:53,980
+Tested on a cohort
+
+32
+00:00:54,000 --> 00:00:55,300
+it had never seen,
+
+33
+00:00:55,320 --> 00:00:56,900
+it predicts the ATAR to
+
+34
+00:00:56,920 --> 00:00:58,720
+within about five points.
+
+35
+00:00:59,220 --> 00:01:00,360
+It's all synthetic,
+
+36
+00:01:00,380 --> 00:01:01,720
+anonymised data,
+
+37
+00:01:01,740 --> 00:01:03,260
+built with XGBoost.
+
+38
+00:01:03,380 --> 00:01:05,200
+A great conversation starter for
+
+39
+00:01:05,220 --> 00:01:07,260
+every subject selection meeting.
+
